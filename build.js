@@ -81,7 +81,7 @@ function tiles(list, noun) {
 }
 function subnav(cat, view) {
   const link = (v, text) => `<a href="/${cat}/${v ? v + '/' : ''}"${view === v ? ' aria-current="page"' : ''}>${text}</a>`;
-  return `<div class="sub"><div class="wrap">${link('', 'Latest review')}${link('scoreboard', 'Scoreboard')}${link('all', 'All ' + CATEGORIES[cat].label.toLowerCase())}</div></div>`;
+  return `<div class="sub"><div class="wrap">${link('', 'Latest review')}${link('scoreboard', 'Scoreboard')}${link('ranked', 'Ranked')}${link('all', 'All ' + CATEGORIES[cat].label.toLowerCase())}</div></div>`;
 }
 function hero(m, tag) {
   return `<section class="hero" aria-label="Latest review">
@@ -171,6 +171,21 @@ for (const cat of Object.keys(CATEGORIES)) {
         return `<h2 class="yearhead" id="y${y}">${y}</h2>${tiles(yl, C.label)}
         <div class="tablewrap" style="margin-top:22px"><table><thead><tr><th>RK</th><th>${C.one.toUpperCase()}</th><th class="n">JILL</th><th class="n">CODY</th><th class="n">J&amp;C</th><th class="n">VERDICT</th></tr></thead>
         <tbody>${yl.map((m, i) => `<tr><td>${i + 1}</td><td><a href="${url(m)}">${pic(m)}${esc(m.title)}</a></td><td class="n jt">${f1(m.j)}</td><td class="n ct">${f1(m.c)}</td><td class="n g">${avg(m)}</td><td class="n"><span class="pill">${verdict(m)}</span></td></tr>`).join('')}</tbody></table></div>`;
+      }).join('') : `<p class="empty">No ${lower} reviewed yet.</p>`}</section></div>` });
+
+  // Ranked: one line per review, best first, year by year
+  const byRank = (a, b) => rank(b) - rank(a) || b.date.localeCompare(a.date) || a.title.localeCompare(b.title);
+  const rline = (m, i) => `<a class="rk" href="${url(m)}"><span class="n">${i + 1}</span>${pic(m, 'p', m.title + ' poster')}
+    <span class="t"><b>${esc(m.title)}</b><span>${esc(m.kind)}${m.kind ? ' · ' : ''}${m.year}${both(m) ? '' : ' · ' + verdict(m)}</span></span>
+    <span class="s j${m.j === null ? ' dim' : ''}" aria-label="Jill ${f1(m.j)}">${f1(m.j)}</span><span class="s c${m.c === null ? ' dim' : ''}" aria-label="Cody ${f1(m.c)}">${f1(m.c)}</span>
+    <span class="s jc${both(m) ? '' : ' dim'}" aria-label="J and C ${f1(rank(m))}">${f1(rank(m))}</span></a>`;
+  emit({ pathname: `/${cat}/ranked/`, nav: cat, title: `${C.label} ranked — ${SITE.name}`, description: `Every ${C.one} Jill and Cody have reviewed, ranked best to worst.`,
+    body: subnav(cat, 'ranked') + `<div class="wrap"><section class="sec"><div class="head"><h1 style="font-size:44px">${C.label} ranked</h1><div class="chips">${yrs.map((y) => `<a href="#y${y}">${y}</a>`).join('')}</div></div>
+      ${yrs.length ? yrs.map((y) => {
+        const yl = list.filter((m) => m.year === y).sort(byRank);
+        return `<h2 class="yearhead" id="y${y}">${y} · best to worst · ${yl.length} ${lower}</h2>
+        <div class="rkhead" aria-hidden="true"><span>#</span><span></span><span>${C.one.toUpperCase()}</span><span>JILL</span><span>CODY</span><span>J&amp;C</span></div>
+        <div class="rklist">${yl.map(rline).join('')}</div>`;
       }).join('') : `<p class="empty">No ${lower} reviewed yet.</p>`}</section></div>` });
 
   // All, grouped by year

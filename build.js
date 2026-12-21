@@ -46,7 +46,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '
 // A review is complete once both of them have a final score.
 const both = (m) => m.j !== null && m.c !== null;
 const avg = (m) => both(m) ? r1((m.j + m.c) / 2) : '–';
-// Ranking key: the J&C score, or the one score there is while the other is pending.
+// Ranking key: the JC score, or the one score there is while the other is pending.
 const rank = (m) => both(m) ? (m.j + m.c) / 2 : (m.j ?? m.c ?? 0);
 const verdict = (m) => !both(m) ? (m.j === null ? 'Awaiting Jill' : 'Awaiting Cody') : Math.abs(m.j - m.c) <= 2 ? 'Agreed' : 'Split';
 // Newest first; reviews on the same day show the highest score first.
@@ -106,7 +106,7 @@ function hero(m, tag) {
   return `<section class="hero" aria-label="Latest review">
     <div class="tag"><span>${tag}</span></div>
     <div class="side"><div class="who">Jill</div><div class="num">${f1(m.j)}</div>${m.jq ? `<div class="quote">“${esc(m.jq)}”</div>` : ''}</div>
-    <div class="mid">${pic(m, 'poster', m.title)}<h1>${esc(m.title)}</h1><div class="jc">J&amp;C SCORE <b>${avg(m)}</b></div><a class="btn" href="${url(m)}">Read both reviews →</a></div>
+    <div class="mid">${pic(m, 'poster', m.title)}<h1>${esc(m.title)}</h1><div class="jc">JC SCORE <b>${avg(m)}</b></div><a class="btn" href="${url(m)}">Read both reviews →</a></div>
     <div class="side r"><div class="who">Cody</div><div class="num">${f1(m.c)}</div>${m.cq ? `<div class="quote">“${esc(m.cq)}”</div>` : ''}</div>
   </section>`;
 }
@@ -195,7 +195,7 @@ for (const cat of Object.keys(CATEGORIES)) {
       ${yrs.length ? yrs.map((y) => {
         const yl = list.filter((m) => m.year === y).sort((a, b) => rank(b) - rank(a) || b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
         return `<h2 class="yearhead" id="y${y}">${y}</h2>${tiles(yl, C.label)}
-        <div class="tablewrap" style="margin-top:22px"><table><thead><tr><th>RK</th><th>${C.one.toUpperCase()}</th><th class="n">JILL</th><th class="n">CODY</th><th class="n">J&amp;C</th><th class="n">VERDICT</th></tr></thead>
+        <div class="tablewrap" style="margin-top:22px"><table><thead><tr><th>RK</th><th>${C.one.toUpperCase()}</th><th class="n">JILL</th><th class="n">CODY</th><th class="n">JC</th><th class="n">VERDICT</th></tr></thead>
         <tbody>${yl.map((m, i) => `<tr><td>${i + 1}</td><td><a href="${url(m)}">${pic(m)}${esc(m.title)}</a></td><td class="n jt">${f1(m.j)}</td><td class="n ct">${f1(m.c)}</td><td class="n g">${avg(m)}</td><td class="n"><span class="pill">${verdict(m)}</span></td></tr>`).join('')}</tbody></table></div>`;
       }).join('') : `<p class="empty">No ${lower} reviewed yet.</p>`}</section></div>` });
 
@@ -204,13 +204,13 @@ for (const cat of Object.keys(CATEGORIES)) {
   const rline = (m, i) => `<a class="rk" href="${url(m)}"><span class="n">${i + 1}</span>${pic(m, 'p', m.title + ' poster')}
     <span class="t"><b>${esc(m.title)}</b><span>${esc(m.kind)}${m.kind ? ' · ' : ''}${m.year}${both(m) ? '' : ' · ' + verdict(m)}</span></span>
     <span class="s j${m.j === null ? ' dim' : ''}" aria-label="Jill ${f1(m.j)}">${f1(m.j)}</span><span class="s c${m.c === null ? ' dim' : ''}" aria-label="Cody ${f1(m.c)}">${f1(m.c)}</span>
-    <span class="s jc${both(m) ? '' : ' dim'}" aria-label="J and C ${f1(rank(m))}">${f1(rank(m))}</span></a>`;
+    <span class="s jc${both(m) ? '' : ' dim'}" aria-label="JC ${f1(rank(m))}">${f1(rank(m))}</span></a>`;
   emit({ pathname: `/${cat}/ranked/`, nav: cat, title: `${C.label} ranked — ${SITE.name}`, description: `Every ${C.one} Jill and Cody have reviewed, ranked best to worst.`,
     body: subnav(cat, 'ranked') + `<div class="wrap"><section class="sec"><div class="head"><h1 style="font-size:44px">${C.label} ranked</h1><div class="chips">${yrs.map((y) => `<a href="#y${y}">${y}</a>`).join('')}</div></div>
       ${yrs.length ? yrs.map((y) => {
         const yl = list.filter((m) => m.year === y).sort(byRank);
         return `<h2 class="yearhead" id="y${y}">${y} · best to worst · ${yl.length} ${lower}</h2>
-        <div class="rkhead" aria-hidden="true"><span>#</span><span></span><span>${C.one.toUpperCase()}</span><span>JILL</span><span>CODY</span><span>J&amp;C</span></div>
+        <div class="rkhead" aria-hidden="true"><span>#</span><span></span><span>${C.one.toUpperCase()}</span><span>JILL</span><span>CODY</span><span>JC</span></div>
         <div class="rklist">${yl.map(rline).join('')}</div>`;
       }).join('') : `<p class="empty">No ${lower} reviewed yet.</p>`}</section></div>` });
 
@@ -226,14 +226,14 @@ for (const cat of Object.keys(CATEGORIES)) {
     emit({ pathname: url(m), nav: cat, noindex: m.sample, image: m.img,
       title: `${m.title} review: ${[m.j !== null && 'Jill ' + f1(m.j), m.c !== null && 'Cody ' + f1(m.c)].filter(Boolean).join(', ')} — ${SITE.name}`,
       description: `${m.title}${m.kind ? ' (' + m.kind + ')' : ''}: ` + (both(m)
-        ? `Jill gives it ${f1(m.j)}/10 and Cody gives it ${f1(m.c)}/10, for a J&C score of ${avg(m)}. ${verdict(m) === 'Agreed' ? 'They agreed.' : 'A split decision.'}`
+        ? `Jill gives it ${f1(m.j)}/10 and Cody gives it ${f1(m.c)}/10, for a JC score of ${avg(m)}. ${verdict(m) === 'Agreed' ? 'They agreed.' : 'A split decision.'}`
         : m.j === null ? `Cody gives it ${f1(m.c)}/10. Jill's score is coming soon.` : `Jill gives it ${f1(m.j)}/10. Cody's score is coming soon.`),
       jsonld: m.sample ? null : { '@context': 'https://schema.org', '@type': C.schema, name: m.title, image: m.img ? SITE.url + m.img : undefined,
         review: [m.j !== null && reviewLd('Jill', m.j, m.jr), m.c !== null && reviewLd('Cody', m.c, m.cr)].filter(Boolean) },
       body: subnav(cat, null) + `<div class="wrap"><article class="sec"><div class="detail">${gallery(m)}<div class="info">
         <div class="cond" style="letter-spacing:4px;font-weight:700;color:var(--gold)">${C.one.toUpperCase()}${m.kind ? ' · ' + esc(m.kind).toUpperCase() : ''} · ${m.year} · ${verdict(m).toUpperCase()}</div>
         <h1>${esc(m.title)}${sampleTag(m)}</h1>
-        <div class="big"><div class="bj"><span>JILL</span><b>${f1(m.j)}</b></div><div class="bc"><span>CODY</span><b>${f1(m.c)}</b></div><div class="bb"><span>J&amp;C SCORE</span><b>${avg(m)}</b></div></div>
+        <div class="big"><div class="bj"><span>JILL</span><b>${f1(m.j)}</b></div><div class="bc"><span>CODY</span><b>${f1(m.c)}</b></div><div class="bb"><span>JC SCORE</span><b>${avg(m)}</b></div></div>
         <div class="head"><h2>The fight card</h2></div>${tape(m)}</div></div>
         <div class="rev"><article><h3>Jill's review</h3>${m.jq ? `<p><strong>“${esc(m.jq)}”</strong></p>` : ''}${paragraphs(m.jr, 'Review coming soon.')}</article>
           <article><h3>Cody's review</h3>${m.cq ? `<p><strong>“${esc(m.cq)}”</strong></p>` : ''}${paragraphs(m.cr, 'Review coming soon.')}</article></div></article></div>` + (new Set(m.gallery).size > 1 ? GALLERY_JS : '') });

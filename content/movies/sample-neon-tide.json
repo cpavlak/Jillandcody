@@ -1,0 +1,21 @@
+{
+  "title": "Neon Tide",
+  "kind": "Sci-fi noir",
+  "date": "2026-12-18",
+  "image": "/img/samples/neon.jpg",
+  "jill_score": 9,
+  "cody_score": 10,
+  "jill_story": 9,
+  "cody_story": 10,
+  "jill_acting": 9,
+  "cody_acting": 9,
+  "jill_visuals": 10,
+  "cody_visuals": 10,
+  "jill_rewatch": 8,
+  "cody_rewatch": 9,
+  "jill_verdict": "",
+  "cody_verdict": "",
+  "jill_review": "",
+  "cody_review": "",
+  "sample": true
+}

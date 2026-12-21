@@ -1,0 +1,21 @@
+{
+  "title": "Moonbeam Diner",
+  "kind": "Diner",
+  "date": "2025-07-19",
+  "image": "/img/samples/r_diner.jpg",
+  "jill_score": 6,
+  "cody_score": 8,
+  "jill_food": 6,
+  "cody_food": 8,
+  "jill_service": 7,
+  "cody_service": 9,
+  "jill_atmosphere": 8,
+  "cody_atmosphere": 9,
+  "jill_value": 7,
+  "cody_value": 9,
+  "jill_verdict": "",
+  "cody_verdict": "",
+  "jill_review": "",
+  "cody_review": "",
+  "sample": true
+}

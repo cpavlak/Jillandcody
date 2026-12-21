@@ -1,0 +1,190 @@
+// Builds the Jill & Cody Reviews site into ./dist. No dependencies: run `node build.js`.
+// Each review is one JSON file in content/<category>/, created by the admin (Pages CMS).
+const fs = require('fs');
+const path = require('path');
+
+const SITE = JSON.parse(fs.readFileSync('site.json', 'utf8'));
+const CATEGORIES = {
+  movies:      { label: 'Movies',      one: 'movie',      schema: 'Movie',      rows: [['story', 'Story'], ['acting', 'Acting'], ['visuals', 'Visuals'], ['rewatch', 'Watch again?']] },
+  restaurants: { label: 'Restaurants', one: 'restaurant', schema: 'Restaurant', rows: [['food', 'Food'], ['service', 'Service'], ['atmosphere', 'Atmosphere'], ['value', 'Value']] },
+  cruises:     { label: 'Cruises',     one: 'cruise',     schema: 'Product',    rows: [['ship', 'Ship'], ['food', 'Food'], ['ports', 'Ports'], ['value', 'Value']] }
+};
+const OUT = 'dist';
+
+// ---------- Load content ----------
+const score = (v) => Math.max(1, Math.min(10, Math.round(Number(v)) || 1));
+const items = [];
+for (const cat of Object.keys(CATEGORIES)) {
+  const dir = path.join('content', cat);
+  if (!fs.existsSync(dir)) continue;
+  for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.json'))) {
+    let d;
+    try { d = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')); } catch (e) { console.warn('Skipped unreadable file: ' + file); continue; }
+    if (!d || !d.title) continue;
+    const date = String(d.date || '').slice(0, 10) || '1970-01-01';
+    items.push({
+      cat, id: file.replace(/\.json$/, ''), title: String(d.title), kind: String(d.kind || ''), date, year: Number(date.slice(0, 4)),
+      img: d.image ? String(d.image) : '', j: score(d.jill_score), c: score(d.cody_score),
+      rows: CATEGORIES[cat].rows.map(([key]) => [score(d['jill_' + key]), score(d['cody_' + key])]),
+      jq: String(d.jill_verdict || ''), cq: String(d.cody_verdict || ''), jr: String(d.jill_review || ''), cr: String(d.cody_review || ''),
+      sample: d.sample === true
+    });
+  }
+}
+
+// ---------- Helpers ----------
+const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const avg = (m) => ((m.j + m.c) / 2).toFixed(1);
+const verdict = (m) => Math.abs(m.j - m.c) <= 2 ? 'Agreed' : 'Split';
+const byDate = (list) => [...list].sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
+const inCat = (cat) => items.filter((m) => m.cat === cat);
+const years = (list) => [...new Set(list.map((m) => m.year))].sort((a, b) => b - a);
+const mean = (list, key) => list.length ? (list.reduce((s, m) => s + m[key], 0) / list.length).toFixed(1) : '–';
+const url = (m) => `/${m.cat}/${m.id}/`;
+const pic = (m, cls = '', alt = '') => m.img ? `<img class="${cls}" src="${esc(m.img)}" alt="${esc(alt)}" loading="lazy">` : `<div class="ph ${cls}">${esc(m.title)}</div>`;
+const sampleTag = (m) => m.sample ? '<span class="sample">SAMPLE</span>' : '';
+const paragraphs = (text, fallback) => (text.trim() ? text.trim().split(/\n\s*\n/) : [fallback]).map((p) => `<p>${esc(p)}</p>`).join('');
+
+function tape(m) {
+  return `<div class="tape">${CATEGORIES[m.cat].rows.map(([, name], i) => {
+    const [j, c] = m.rows[i];
+    return `<div><div class="lab cond"><span class="jt">${j}</span><i>${name}</i><span class="ct">${c}</span></div>
+      <div class="bar"><div><div class="j" style="width:${j * 10}%"></div></div><div><div class="c" style="width:${c * 10}%"></div></div></div></div>`;
+  }).join('')}</div>`;
+}
+const row = (m) => `<a class="row" href="${url(m)}">${pic(m)}<span class="t"><b>${esc(m.title)}</b><span>${esc(m.kind)}${m.kind ? ' · ' : ''}${m.year}</span></span>
+  <span class="pill">${verdict(m)}</span><span class="sc" aria-label="Jill ${m.j}, Cody ${m.c}"><span class="sj">${m.j}</span><span class="scd">${m.c}</span></span></a>`;
+const card = (m) => `<a class="card" href="${url(m)}">${pic(m)}<span class="yr">${m.year}</span><span class="cap"><b>${esc(m.title)}</b><i>${avg(m)}</i></span></a>`;
+function tiles(list, noun) {
+  const agreed = list.filter((m) => verdict(m) === 'Agreed').length;
+  return `<div class="tiles">
+    <div class="tile"><b>${list.length}</b><span>${noun}</span></div>
+    <div class="tile"><b>${agreed}</b><span>Agreed</span></div>
+    <div class="tile"><b>${list.length - agreed}</b><span>Split</span></div>
+    <div class="tile" style="border-color:var(--jill)"><b>${mean(list, 'j')}</b><span>Jill's average</span></div>
+    <div class="tile" style="border-color:var(--cody)"><b>${mean(list, 'c')}</b><span>Cody's average</span></div></div>`;
+}
+function subnav(cat, view) {
+  const link = (v, text) => `<a href="/${cat}/${v ? v + '/' : ''}"${view === v ? ' aria-current="page"' : ''}>${text}</a>`;
+  return `<div class="sub"><div class="wrap">${link('', 'Latest review')}${link('scoreboard', 'Scoreboard')}${link('all', 'All ' + CATEGORIES[cat].label.toLowerCase())}</div></div>`;
+}
+function hero(m, tag) {
+  return `<section class="hero" aria-label="Latest review">
+    <div class="tag"><span>${tag}</span></div>
+    <div class="side"><div class="who">Jill</div><div class="num">${m.j}</div>${m.jq ? `<div class="quote">“${esc(m.jq)}”</div>` : ''}</div>
+    <div class="mid">${pic(m, 'poster', m.title)}<h1>${esc(m.title)}</h1><div class="jc">J&amp;C SCORE <b>${avg(m)}</b></div><a class="btn" href="${url(m)}">Read both reviews →</a></div>
+    <div class="side r"><div class="who">Cody</div><div class="num">${m.c}</div>${m.cq ? `<div class="quote">“${esc(m.cq)}”</div>` : ''}</div>
+  </section>`;
+}
+
+// ---------- Page shell ----------
+function page({ pathname, title, description, nav, body, image, jsonld, noindex }) {
+  const canonical = SITE.url + pathname;
+  const navLink = (cat) => `<a class="l" href="/${cat}/"${nav === cat ? ' aria-current="page"' : ''}>${CATEGORIES[cat].label}</a>`;
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${esc(canonical)}">
+${noindex ? '<meta name="robots" content="noindex">' : ''}
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${esc(canonical)}">
+${image ? `<meta property="og:image" content="${esc(SITE.url + image)}">` : ''}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/">Jill <span>&amp;</span> Cody <small>reviews</small></a>
+  <nav class="nav" aria-label="Main">${Object.keys(CATEGORIES).map(navLink).join('')}</nav>
+</div></header>
+<main>${body}</main>
+<footer class="foot"><div class="wrap">© ${new Date().getFullYear()} ${esc(SITE.name)}. Every score is out of ten. <a href="/admin/">Admin</a></div></footer>
+</body>
+</html>`;
+}
+function write(pathname, html) {
+  const file = path.join(OUT, pathname, pathname.endsWith('/') ? 'index.html' : '');
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, html);
+}
+const built = [];
+function emit(opts) { write(opts.pathname, page(opts)); if (!opts.noindex) built.push(opts.pathname); }
+
+// ---------- Build ----------
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.cpSync('public', OUT, { recursive: true });
+
+// Home
+{
+  const latest = byDate(items)[0];
+  const sections = Object.keys(CATEGORIES).map((cat) => {
+    const list = byDate(inCat(cat)), C = CATEGORIES[cat];
+    return `<section class="sec"><div class="head"><h2>${C.label}</h2><a href="/${cat}/all/">All ${C.label.toLowerCase()} · ${list.length} reviewed</a></div>
+      ${list.length ? `<div class="grid">${list.slice(0, 6).map(card).join('')}</div>` : `<p class="empty">No ${C.label.toLowerCase()} reviewed yet.</p>`}</section>`;
+  }).join('');
+  emit({ pathname: '/', nav: '', title: `${SITE.name} — movies, restaurants and cruises, scored out of ten`, description: SITE.description, image: latest && latest.img,
+    body: (latest ? hero(latest, 'LATEST REVIEW · ' + CATEGORIES[latest.cat].label.toUpperCase()) : '') + `<div class="wrap">${sections}</div>` });
+}
+
+for (const cat of Object.keys(CATEGORIES)) {
+  const C = CATEGORIES[cat], list = byDate(inCat(cat)), lower = C.label.toLowerCase();
+
+  // Category front page
+  const latest = list[0];
+  const thisYear = latest ? list.filter((m) => m.year === latest.year) : [];
+  emit({ pathname: `/${cat}/`, nav: cat, title: `${C.label} reviews — ${SITE.name}`, description: `Every ${C.one} Jill and Cody have reviewed, each scored out of ten by both of them.`, image: latest && latest.img,
+    body: subnav(cat, '') + (latest ? hero(latest, 'LATEST ' + C.one.toUpperCase() + ' REVIEW') + `<div class="wrap"><section class="sec"><div class="cols">
+      <div class="a"><div class="head"><h2>The fight card</h2><a href="${url(latest)}">Full review</a></div>${tape(latest)}
+        <div class="head" style="margin-top:40px"><h2>${latest.year} ${lower}</h2><a href="/${cat}/scoreboard/">Scoreboard</a></div>${tiles(thisYear, C.label)}</div>
+      <div class="b"><div class="head"><h2>Recent ${lower}</h2><a href="/${cat}/all/">All ${lower}</a></div>${list.slice(1, 6).map(row).join('') || '<p class="empty">Only one review so far.</p>'}</div>
+    </div></section></div>` : `<div class="wrap"><p class="empty">No ${lower} reviewed yet.</p></div>`) });
+
+  // Scoreboard: one table per year
+  const yrs = years(list);
+  emit({ pathname: `/${cat}/scoreboard/`, nav: cat, title: `${C.label} scoreboard — ${SITE.name}`, description: `Jill and Cody's ${lower} ranked by combined score, year by year.`,
+    body: subnav(cat, 'scoreboard') + `<div class="wrap"><section class="sec"><div class="head"><h1 style="font-size:44px">${C.label} scoreboard</h1><div class="chips">${yrs.map((y) => `<a href="#y${y}">${y}</a>`).join('')}</div></div>
+      ${yrs.length ? yrs.map((y) => {
+        const yl = list.filter((m) => m.year === y).sort((a, b) => avg(b) - avg(a) || b.date.localeCompare(a.date));
+        return `<h2 class="yearhead" id="y${y}">${y}</h2>${tiles(yl, C.label)}
+        <div class="tablewrap" style="margin-top:22px"><table><thead><tr><th>RK</th><th>${C.one.toUpperCase()}</th><th class="n">JILL</th><th class="n">CODY</th><th class="n">J&amp;C</th><th class="n">VERDICT</th></tr></thead>
+        <tbody>${yl.map((m, i) => `<tr><td>${i + 1}</td><td><a href="${url(m)}">${pic(m)}${esc(m.title)}</a></td><td class="n jt">${m.j}</td><td class="n ct">${m.c}</td><td class="n g">${avg(m)}</td><td class="n"><span class="pill">${verdict(m)}</span></td></tr>`).join('')}</tbody></table></div>`;
+      }).join('') : `<p class="empty">No ${lower} reviewed yet.</p>`}</section></div>` });
+
+  // All, grouped by year
+  emit({ pathname: `/${cat}/all/`, nav: cat, title: `All ${lower} — ${SITE.name}`, description: `The full list of ${lower} reviewed by Jill and Cody, newest first, grouped by year.`,
+    body: subnav(cat, 'all') + `<div class="wrap"><section class="sec"><div class="head"><h1 style="font-size:44px">All ${lower}</h1><div class="chips">${yrs.map((y) => `<a href="#y${y}">${y}</a>`).join('')}</div></div>
+      ${yrs.length ? yrs.map((y) => `<h2 class="yearhead" id="y${y}">${y}</h2><div class="grid">${list.filter((m) => m.year === y).map(card).join('')}</div>`).join('') : `<p class="empty">No ${lower} reviewed yet.</p>`}</section></div>` });
+
+  // One page per review
+  for (const m of list) {
+    const reviewLd = (who, rating, text) => ({ '@type': 'Review', author: { '@type': 'Person', name: who }, datePublished: m.date, reviewBody: text || undefined,
+      reviewRating: { '@type': 'Rating', ratingValue: rating, bestRating: 10, worstRating: 1 } });
+    emit({ pathname: url(m), nav: cat, noindex: m.sample, image: m.img,
+      title: `${m.title} review: Jill ${m.j}, Cody ${m.c} — ${SITE.name}`,
+      description: `${m.title}${m.kind ? ' (' + m.kind + ')' : ''}: Jill gives it ${m.j}/10 and Cody gives it ${m.c}/10, for a J&C score of ${avg(m)}. ${verdict(m) === 'Agreed' ? 'They agreed.' : 'A split decision.'}`,
+      jsonld: m.sample ? null : { '@context': 'https://schema.org', '@type': C.schema, name: m.title, image: m.img ? SITE.url + m.img : undefined,
+        review: [reviewLd('Jill', m.j, m.jr), reviewLd('Cody', m.c, m.cr)] },
+      body: subnav(cat, null) + `<div class="wrap"><article class="sec"><div class="detail">${pic(m, '', m.title)}<div class="info">
+        <div class="cond" style="letter-spacing:4px;font-weight:700;color:var(--gold)">${C.one.toUpperCase()}${m.kind ? ' · ' + esc(m.kind).toUpperCase() : ''} · ${m.year} · ${verdict(m).toUpperCase()}</div>
+        <h1>${esc(m.title)}${sampleTag(m)}</h1>
+        <div class="big"><div class="bj"><span>JILL</span><b>${m.j}</b></div><div class="bc"><span>CODY</span><b>${m.c}</b></div><div class="bb"><span>J&amp;C SCORE</span><b>${avg(m)}</b></div></div>
+        <div class="head"><h2>The fight card</h2></div>${tape(m)}</div></div>
+        <div class="rev"><article><h3>Jill's review</h3>${m.jq ? `<p><strong>“${esc(m.jq)}”</strong></p>` : ''}${paragraphs(m.jr, 'Review coming soon.')}</article>
+          <article><h3>Cody's review</h3>${m.cq ? `<p><strong>“${esc(m.cq)}”</strong></p>` : ''}${paragraphs(m.cr, 'Review coming soon.')}</article></div></article></div>` });
+  }
+}
+
+// 404, robots and sitemap
+write('/404.html', page({ pathname: '/404.html', nav: '', noindex: true, title: `Page not found — ${SITE.name}`, description: 'That page does not exist.',
+  body: '<div class="wrap"><section class="sec"><h1 style="font-size:60px">Page not found</h1><p class="empty"><a href="/">Back to the latest reviews</a></p></section></div>' }));
+fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: ${SITE.url}/sitemap.xml\n`);
+fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${built.map((p) => `  <url><loc>${SITE.url}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
+console.log(`Built ${built.length} pages from ${items.length} reviews into ${OUT}/`);

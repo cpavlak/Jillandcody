@@ -1,0 +1,319 @@
+# Pages CMS configuration: this file defines the "Add a review" forms.
+# Each entry you save becomes one JSON file in content/<category>/, and the site rebuilds itself.
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: movies
+    label: Movies
+    type: collection
+    path: content/movies
+    filename: '{title}.json'
+    view:
+      fields: [title, date]
+    fields:
+      - name: title
+        label: "Movie title"
+        type: string
+        required: true
+      - name: kind
+        label: "Genre"
+        type: string
+      - name: date
+        label: "Review date (sets the year it is filed under)"
+        type: date
+        required: true
+      - name: image
+        label: "Photo (tall pictures work best)"
+        type: image
+      - name: jill_score
+        label: "Jill: final score (1-10)"
+        type: number
+        required: true
+        options:
+          min: 1
+          max: 10
+      - name: jill_story
+        label: "Jill: Story (1-10)"
+        type: number
+        required: true
+        options:
+          min: 1
+          max: 10
+      - name: jill_acting
+        label: "Jill: Acting (1-10)"
+        type: number
+        required: true
+        options:
+          min: 1
+          max: 10
+      - name: jill_visuals
+        label: "Jill: Visuals (1-10)"
+        type: number
+        required: true
+        options:
+          min: 1
+          max: 10
+      - name: jill_rewatch
+        label: "Jill: Watch again? (1-10)"
+        type: number
+        required: true
+        options:
+          min: 1
+          max: 10
+      - name: jill_verdict
+        label: "Jill: one-line verdict"
+        type: string
+      - name: jill_review
+        label: "Jill: review"
+        type: text
+      - name: cody_score
+        label: "Cody: final score (1-10)"
+        type: number
+        required: true
+        options:
+          min: 1
+          max: 10
+      - name: cody_story
+        label: "Cody: Story (1-10)"
+        type: number
+        required: true
+        options:
+          min: 1
+          max: 10
+      - name: cody_acting
+        label: "Cody: Acting (1-10)"
+        type: number
+        required: true
+        options:
+          min: 1
+          max: 10
+      - name: cody_visuals
+        label: "Cody: Visuals (1-10)"
+        type: number
+        required: true
+        options:
+          min: 1
+          max: 10
+      - name: cody_rewatch
+        label: "Cody: Watch again? (1-10)"
+        type: number
+        required: true
+        options:
+          min: 1
+          max: 10
+      - name: cody_verdict
+        label: "Cody: one-line verdict"
+        type: string
+      - name: cody_review
+        label: "Cody: review"
+        type: text
+  - name: restaurants
+    label: Restaurants
+    type: collection
+    path: content/restaurants
+    filename: '{title}.json'
+    view:
+      fields: [title, date]
+    fields:
+      - name: title
+        label: "Restaurant name"
+        type: string
+        required: true
+      - name: kind
+        label: "Cuisine"
+        type: string
+      - name: date
+        label: "Review date (sets the year it is filed under)"
+        type: date
+        required: true
+      - name: image
+        label: "Photo (tall pictures work best)"
+        type: image
+      - name: jill_score
+        label: "Jill: final score (1-10)"
+        type: number
+        required: true
+        options:
+          min: 1
+          max: 10
+      - name: jill_food
+        label: "Jill: Food (1-10)"
+        type: number
+        required: true
+        options:
+          min: 1
+          max: 10
+      - name: jill_service
+        label: "Jill: Service (1-10)"
+        type: number
+        required: true
+        options:
+          min: 1
+          max: 10
+      - name: jill_atmosphere
+        label: "Jill: Atmosphere (1-10)"
+        type: number
+        required: true
+        options:
+          min: 1
+          max: 10
+      - name: jill_value
+        label: "Jill: Value (1-10)"
+        type: number
+        required: true
+        options:
+          min: 1
+          max: 10
+      - name: jill_verdict
+        label: "Jill: one-line verdict"
+        type: string
+      - name: jill_review
+        label: "Jill: review"
+        type: text
+      - name: cody_score
+        label: "Cody: final score (1-10)"
+        type: number
+        required: true
+        options:
+          min: 1
+          max: 10
+      - name: cody_food
+        label: "Cody: Food (1-10)"
+        type: number
+        required: true
+        options:
+          min: 1
+          max: 10
+      - name: cody_service
+        label: "Cody: Service (1-10)"
+        type: number
+        required: true
+        options:
+          min: 1
+          max: 10
+      - name: cody_atmosphere
+        label: "Cody: Atmosphere (1-10)"
+        type: number
+        required: true
+        options:
+          min: 1
+          max: 10
+      - name: cody_value
+        label: "Cody: Value (1-10)"
+        type: number
+        required: true
+        options:
+          min: 1
+          max: 10
+      - name: cody_verdict
+        label: "Cody: one-line verdict"
+        type: string
+      - name: cody_review
+        label: "Cody: review"
+        type: text
+  - name: cruises
+    label: Cruises
+    type: collection
+    path: content/cruises
+    filename: '{title}.json'
+    view:
+      fields: [title, date]
+    fields:
+      - name: title
+        label: "Cruise name"
+        type: string
+        required: true
+      - name: kind
+        label: "Cruise line or region"
+        type: string
+      - name: date
+        label: "Review date (sets the year it is filed under)"
+        type: date
+        required: true
+      - name: image
+        label: "Photo (tall pictures work best)"
+        type: image
+      - name: jill_score
+        label: "Jill: final score (1-10)"
+        type: number
+        required: true
+        options:
+          min: 1
+          max: 10
+      - name: jill_ship
+        label: "Jill: Ship (1-10)"
+        type: number
+        required: true
+        options:
+          min: 1
+          max: 10
+      - name: jill_food
+        label: "Jill: Food (1-10)"
+        type: number
+        required: true
+        options:
+          min: 1
+          max: 10
+      - name: jill_ports
+        label: "Jill: Ports (1-10)"
+        type: number
+        required: true
+        options:
+          min: 1
+          max: 10
+      - name: jill_value
+        label: "Jill: Value (1-10)"
+        type: number
+        required: true
+        options:
+          min: 1
+          max: 10
+      - name: jill_verdict
+        label: "Jill: one-line verdict"
+        type: string
+      - name: jill_review
+        label: "Jill: review"
+        type: text
+      - name: cody_score
+        label: "Cody: final score (1-10)"
+        type: number
+        required: true
+        options:
+          min: 1
+          max: 10
+      - name: cody_ship
+        label: "Cody: Ship (1-10)"
+        type: number
+        required: true
+        options:
+          min: 1
+          max: 10
+      - name: cody_food
+        label: "Cody: Food (1-10)"
+        type: number
+        required: true
+        options:
+          min: 1
+          max: 10
+      - name: cody_ports
+        label: "Cody: Ports (1-10)"
+        type: number
+        required: true
+        options:
+          min: 1
+          max: 10
+      - name: cody_value
+        label: "Cody: Value (1-10)"
+        type: number
+        required: true
+        options:
+          min: 1
+          max: 10
+      - name: cody_verdict
+        label: "Cody: one-line verdict"
+        type: string
+      - name: cody_review
+        label: "Cody: review"
+        type: text

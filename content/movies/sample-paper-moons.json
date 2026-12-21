@@ -1,0 +1,21 @@
+{
+  "title": "Paper Moons",
+  "kind": "Romance",
+  "date": "2026-11-20",
+  "image": "/img/samples/paper.jpg",
+  "jill_score": 10,
+  "cody_score": 6,
+  "jill_story": 10,
+  "cody_story": 6,
+  "jill_acting": 10,
+  "cody_acting": 7,
+  "jill_visuals": 9,
+  "cody_visuals": 7,
+  "jill_rewatch": 10,
+  "cody_rewatch": 4,
+  "jill_verdict": "",
+  "cody_verdict": "",
+  "jill_review": "",
+  "cody_review": "",
+  "sample": true
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Saguaro Taco Co.",
+  "kind": "Tacos",
+  "date": "2026-12-14",
+  "image": "/img/samples/r_taco.jpg",
+  "jill_score": 9,
+  "cody_score": 9,
+  "jill_food": 9,
+  "cody_food": 10,
+  "jill_service": 8,
+  "cody_service": 8,
+  "jill_atmosphere": 9,
+  "cody_atmosphere": 8,
+  "jill_value": 10,
+  "cody_value": 9,
+  "jill_verdict": "",
+  "cody_verdict": "",
+  "jill_review": "",
+  "cody_review": "",
+  "sample": true
+}

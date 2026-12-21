@@ -1,0 +1,21 @@
+{
+  "title": "Ember & Crust",
+  "kind": "Pizza",
+  "date": "2026-10-03",
+  "image": "/img/samples/r_pizza.jpg",
+  "jill_score": 7,
+  "cody_score": 9,
+  "jill_food": 7,
+  "cody_food": 10,
+  "jill_service": 8,
+  "cody_service": 8,
+  "jill_atmosphere": 7,
+  "cody_atmosphere": 8,
+  "jill_value": 8,
+  "cody_value": 9,
+  "jill_verdict": "",
+  "cody_verdict": "",
+  "jill_review": "",
+  "cody_review": "",
+  "sample": true
+}

@@ -60,10 +60,14 @@ const sampleTag = (m) => m.sample ? '<span class="sample">SAMPLE</span>' : '';
 const paragraphs = (text, fallback) => (text.trim() ? text.trim().split(/\n\s*\n/) : [fallback]).map((p) => `<p>${esc(p)}</p>`).join('');
 
 function tape(m) {
+  // Fight card: per category, Jill's bar then Cody's, both filling left to right, score at the bar's end.
+  const bar = (who, cls, v) => {
+    const w = (v || 0) * 10, out = !v || v < 3;
+    return `<div class="fb" aria-label="${who} ${cf(v)} out of 10"><em>${who}</em><i class="${cls}" style="width:${w}%">${out ? '' : `<b>${cf(v)}</b>`}</i>${out ? `<b class="out" style="left:max(calc(${w}% + 8px),64px)">${cf(v)}</b>` : ''}</div>`;
+  };
   return `<div class="tape">${CATEGORIES[m.cat].rows.map(([, name], i) => {
     const [j, c] = m.rows[i];
-    return `<div><div class="lab cond"><span class="jt">${cf(j)}</span><i>${name}</i><span class="ct">${cf(c)}</span></div>
-      <div class="bar"><div><div class="j" style="width:${(j || 0) * 10}%"></div></div><div><div class="c" style="width:${(c || 0) * 10}%"></div></div></div></div>`;
+    return `<div><div class="lab cond">${name}</div>${bar('Jill', 'j', j)}${bar('Cody', 'c', c)}</div>`;
   }).join('')}</div>`;
 }
 const row = (m) => `<a class="row" href="${url(m)}">${pic(m)}<span class="t"><b>${esc(m.title)}</b><span>${esc(m.kind)}${m.kind ? ' · ' : ''}${m.year}</span></span>

@@ -12,12 +12,16 @@ const CATEGORIES = {
 const OUT = 'dist';
 
 // ---------- Load content ----------
-// Scores are 1 to 10 and may have one decimal place (9.9 stays 9.9).
-const score = (v) => Math.max(1, Math.min(10, Math.round(Number(v) * 10) / 10 || 1));
+// Scores are 0 to 10 with one decimal place (9.9 stays 9.9). A score left empty
+// (for example Jill has not scored the movie yet) is null and shows as "–".
+const score = (v) => (v === null || v === undefined || v === '' || !Number.isFinite(Number(v))) ? null
+  : Math.max(0, Math.min(10, Math.round(Number(v) * 10) / 10));
 // One decimal place, rounding halves up (toFixed alone turns 8.45 into 8.4).
 const r1 = (x) => (Math.round((x + 1e-9) * 10) / 10).toFixed(1);
-// Every score is shown as x.x out of 10 (7 shows as 7.0).
-const f1 = (n) => n.toFixed(1);
+// Every final score is shown as x.x out of 10 (7 shows as 7.0).
+const f1 = (n) => n === null ? '–' : n.toFixed(1);
+// Category scores (Story, Acting...) left at 0 mean "not scored yet" and show as "–".
+const cf = (n) => n ? n.toFixed(1) : '–';
 const items = [];
 for (const cat of Object.keys(CATEGORIES)) {
   const dir = path.join('content', cat);
@@ -39,12 +43,17 @@ for (const cat of Object.keys(CATEGORIES)) {
 
 // ---------- Helpers ----------
 const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-const avg = (m) => r1((m.j + m.c) / 2);
-const verdict = (m) => Math.abs(m.j - m.c) <= 2 ? 'Agreed' : 'Split';
-const byDate = (list) => [...list].sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
+// A review is complete once both of them have a final score.
+const both = (m) => m.j !== null && m.c !== null;
+const avg = (m) => both(m) ? r1((m.j + m.c) / 2) : '–';
+// Ranking key: the J&C score, or the one score there is while the other is pending.
+const rank = (m) => both(m) ? (m.j + m.c) / 2 : (m.j ?? m.c ?? 0);
+const verdict = (m) => !both(m) ? (m.j === null ? 'Awaiting Jill' : 'Awaiting Cody') : Math.abs(m.j - m.c) <= 2 ? 'Agreed' : 'Split';
+// Newest first; reviews on the same day show the highest score first.
+const byDate = (list) => [...list].sort((a, b) => b.date.localeCompare(a.date) || rank(b) - rank(a) || a.title.localeCompare(b.title));
 const inCat = (cat) => items.filter((m) => m.cat === cat);
 const years = (list) => [...new Set(list.map((m) => m.year))].sort((a, b) => b - a);
-const mean = (list, key) => list.length ? r1(list.reduce((s, m) => s + m[key], 0) / list.length) : '–';
+const mean = (list, key) => { const v = list.map((m) => m[key]).filter((x) => x !== null); return v.length ? r1(v.reduce((s, x) => s + x, 0) / v.length) : '–'; };
 const url = (m) => `/${m.cat}/${m.id}/`;
 const pic = (m, cls = '', alt = '') => m.img ? `<img class="${cls}" src="${esc(m.img)}" alt="${esc(alt)}" loading="lazy">` : `<div class="ph ${cls}">${esc(m.title)}</div>`;
 const sampleTag = (m) => m.sample ? '<span class="sample">SAMPLE</span>' : '';
@@ -53,19 +62,20 @@ const paragraphs = (text, fallback) => (text.trim() ? text.trim().split(/\n\s*\n
 function tape(m) {
   return `<div class="tape">${CATEGORIES[m.cat].rows.map(([, name], i) => {
     const [j, c] = m.rows[i];
-    return `<div><div class="lab cond"><span class="jt">${f1(j)}</span><i>${name}</i><span class="ct">${f1(c)}</span></div>
-      <div class="bar"><div><div class="j" style="width:${j * 10}%"></div></div><div><div class="c" style="width:${c * 10}%"></div></div></div></div>`;
+    return `<div><div class="lab cond"><span class="jt">${cf(j)}</span><i>${name}</i><span class="ct">${cf(c)}</span></div>
+      <div class="bar"><div><div class="j" style="width:${(j || 0) * 10}%"></div></div><div><div class="c" style="width:${(c || 0) * 10}%"></div></div></div></div>`;
   }).join('')}</div>`;
 }
 const row = (m) => `<a class="row" href="${url(m)}">${pic(m)}<span class="t"><b>${esc(m.title)}</b><span>${esc(m.kind)}${m.kind ? ' · ' : ''}${m.year}</span></span>
   <span class="pill">${verdict(m)}</span><span class="sc" aria-label="Jill ${f1(m.j)}, Cody ${f1(m.c)}"><span class="sj">${f1(m.j)}</span><span class="scd">${f1(m.c)}</span></span></a>`;
-const card = (m) => `<a class="card" href="${url(m)}">${pic(m)}<span class="yr">${m.year}</span><span class="cap"><b>${esc(m.title)}</b><i>${avg(m)}</i></span></a>`;
+const card = (m) => `<a class="card" href="${url(m)}">${pic(m)}<span class="yr">${m.year}</span><span class="cap"><b>${esc(m.title)}</b><i>${both(m) ? avg(m) : `<span class="${m.j === null ? 'ct' : 'jt'}">${f1(m.j ?? m.c)}</span>`}</i></span></a>`;
 function tiles(list, noun) {
   const agreed = list.filter((m) => verdict(m) === 'Agreed').length;
+  const split = list.filter((m) => verdict(m) === 'Split').length;
   return `<div class="tiles">
     <div class="tile"><b>${list.length}</b><span>${noun}</span></div>
     <div class="tile"><b>${agreed}</b><span>Agreed</span></div>
-    <div class="tile"><b>${list.length - agreed}</b><span>Split</span></div>
+    <div class="tile"><b>${split}</b><span>Split</span></div>
     <div class="tile" style="border-color:var(--jill)"><b>${mean(list, 'j')}</b><span>Jill's average</span></div>
     <div class="tile" style="border-color:var(--cody)"><b>${mean(list, 'c')}</b><span>Cody's average</span></div></div>`;
 }
@@ -157,7 +167,7 @@ for (const cat of Object.keys(CATEGORIES)) {
   emit({ pathname: `/${cat}/scoreboard/`, nav: cat, title: `${C.label} scoreboard — ${SITE.name}`, description: `Jill and Cody's ${lower} ranked by combined score, year by year.`,
     body: subnav(cat, 'scoreboard') + `<div class="wrap"><section class="sec"><div class="head"><h1 style="font-size:44px">${C.label} scoreboard</h1><div class="chips">${yrs.map((y) => `<a href="#y${y}">${y}</a>`).join('')}</div></div>
       ${yrs.length ? yrs.map((y) => {
-        const yl = list.filter((m) => m.year === y).sort((a, b) => avg(b) - avg(a) || b.date.localeCompare(a.date));
+        const yl = list.filter((m) => m.year === y).sort((a, b) => rank(b) - rank(a) || b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
         return `<h2 class="yearhead" id="y${y}">${y}</h2>${tiles(yl, C.label)}
         <div class="tablewrap" style="margin-top:22px"><table><thead><tr><th>RK</th><th>${C.one.toUpperCase()}</th><th class="n">JILL</th><th class="n">CODY</th><th class="n">J&amp;C</th><th class="n">VERDICT</th></tr></thead>
         <tbody>${yl.map((m, i) => `<tr><td>${i + 1}</td><td><a href="${url(m)}">${pic(m)}${esc(m.title)}</a></td><td class="n jt">${f1(m.j)}</td><td class="n ct">${f1(m.c)}</td><td class="n g">${avg(m)}</td><td class="n"><span class="pill">${verdict(m)}</span></td></tr>`).join('')}</tbody></table></div>`;
@@ -171,12 +181,14 @@ for (const cat of Object.keys(CATEGORIES)) {
   // One page per review
   for (const m of list) {
     const reviewLd = (who, rating, text) => ({ '@type': 'Review', author: { '@type': 'Person', name: who }, datePublished: m.date, reviewBody: text || undefined,
-      reviewRating: { '@type': 'Rating', ratingValue: rating, bestRating: 10, worstRating: 1 } });
+      reviewRating: { '@type': 'Rating', ratingValue: rating, bestRating: 10, worstRating: 0 } });
     emit({ pathname: url(m), nav: cat, noindex: m.sample, image: m.img,
-      title: `${m.title} review: Jill ${f1(m.j)}, Cody ${f1(m.c)} — ${SITE.name}`,
-      description: `${m.title}${m.kind ? ' (' + m.kind + ')' : ''}: Jill gives it ${f1(m.j)}/10 and Cody gives it ${f1(m.c)}/10, for a J&C score of ${avg(m)}. ${verdict(m) === 'Agreed' ? 'They agreed.' : 'A split decision.'}`,
+      title: `${m.title} review: ${[m.j !== null && 'Jill ' + f1(m.j), m.c !== null && 'Cody ' + f1(m.c)].filter(Boolean).join(', ')} — ${SITE.name}`,
+      description: `${m.title}${m.kind ? ' (' + m.kind + ')' : ''}: ` + (both(m)
+        ? `Jill gives it ${f1(m.j)}/10 and Cody gives it ${f1(m.c)}/10, for a J&C score of ${avg(m)}. ${verdict(m) === 'Agreed' ? 'They agreed.' : 'A split decision.'}`
+        : m.j === null ? `Cody gives it ${f1(m.c)}/10. Jill's score is coming soon.` : `Jill gives it ${f1(m.j)}/10. Cody's score is coming soon.`),
       jsonld: m.sample ? null : { '@context': 'https://schema.org', '@type': C.schema, name: m.title, image: m.img ? SITE.url + m.img : undefined,
-        review: [reviewLd('Jill', m.j, m.jr), reviewLd('Cody', m.c, m.cr)] },
+        review: [m.j !== null && reviewLd('Jill', m.j, m.jr), m.c !== null && reviewLd('Cody', m.c, m.cr)].filter(Boolean) },
       body: subnav(cat, null) + `<div class="wrap"><article class="sec"><div class="detail">${pic(m, '', m.title)}<div class="info">
         <div class="cond" style="letter-spacing:4px;font-weight:700;color:var(--gold)">${C.one.toUpperCase()}${m.kind ? ' · ' + esc(m.kind).toUpperCase() : ''} · ${m.year} · ${verdict(m).toUpperCase()}</div>
         <h1>${esc(m.title)}${sampleTag(m)}</h1>

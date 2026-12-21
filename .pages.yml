@@ -28,39 +28,34 @@ content:
         label: "Photo (tall pictures work best)"
         type: image
       - name: jill_score
-        label: "Jill: final score (1-10)"
+        label: "Jill: final score (0-10)"
         type: number
-        required: true
         options:
-          min: 1
+          min: 0
           max: 10
       - name: jill_story
-        label: "Jill: Story (1-10)"
+        label: "Jill: Story (0-10)"
         type: number
-        required: true
         options:
-          min: 1
+          min: 0
           max: 10
       - name: jill_acting
-        label: "Jill: Acting (1-10)"
+        label: "Jill: Acting (0-10)"
         type: number
-        required: true
         options:
-          min: 1
+          min: 0
           max: 10
       - name: jill_visuals
-        label: "Jill: Visuals (1-10)"
+        label: "Jill: Visuals (0-10)"
         type: number
-        required: true
         options:
-          min: 1
+          min: 0
           max: 10
       - name: jill_rewatch
-        label: "Jill: Watch again? (1-10)"
+        label: "Jill: Watch again? (0-10)"
         type: number
-        required: true
         options:
-          min: 1
+          min: 0
           max: 10
       - name: jill_verdict
         label: "Jill: one-line verdict"
@@ -69,39 +64,39 @@ content:
         label: "Jill: review"
         type: text
       - name: cody_score
-        label: "Cody: final score (1-10)"
+        label: "Cody: final score (0-10)"
         type: number
         required: true
         options:
-          min: 1
+          min: 0
           max: 10
       - name: cody_story
-        label: "Cody: Story (1-10)"
+        label: "Cody: Story (0-10)"
         type: number
         required: true
         options:
-          min: 1
+          min: 0
           max: 10
       - name: cody_acting
-        label: "Cody: Acting (1-10)"
+        label: "Cody: Acting (0-10)"
         type: number
         required: true
         options:
-          min: 1
+          min: 0
           max: 10
       - name: cody_visuals
-        label: "Cody: Visuals (1-10)"
+        label: "Cody: Visuals (0-10)"
         type: number
         required: true
         options:
-          min: 1
+          min: 0
           max: 10
       - name: cody_rewatch
-        label: "Cody: Watch again? (1-10)"
+        label: "Cody: Watch again? (0-10)"
         type: number
         required: true
         options:
-          min: 1
+          min: 0
           max: 10
       - name: cody_verdict
         label: "Cody: one-line verdict"
@@ -132,39 +127,34 @@ content:
         label: "Photo (tall pictures work best)"
         type: image
       - name: jill_score
-        label: "Jill: final score (1-10)"
+        label: "Jill: final score (0-10)"
         type: number
-        required: true
         options:
-          min: 1
+          min: 0
           max: 10
       - name: jill_food
-        label: "Jill: Food (1-10)"
+        label: "Jill: Food (0-10)"
         type: number
-        required: true
         options:
-          min: 1
+          min: 0
           max: 10
       - name: jill_service
-        label: "Jill: Service (1-10)"
+        label: "Jill: Service (0-10)"
         type: number
-        required: true
         options:
-          min: 1
+          min: 0
           max: 10
       - name: jill_atmosphere
-        label: "Jill: Atmosphere (1-10)"
+        label: "Jill: Atmosphere (0-10)"
         type: number
-        required: true
         options:
-          min: 1
+          min: 0
           max: 10
       - name: jill_value
-        label: "Jill: Value (1-10)"
+        label: "Jill: Value (0-10)"
         type: number
-        required: true
         options:
-          min: 1
+          min: 0
           max: 10
       - name: jill_verdict
         label: "Jill: one-line verdict"
@@ -173,39 +163,39 @@ content:
         label: "Jill: review"
         type: text
       - name: cody_score
-        label: "Cody: final score (1-10)"
+        label: "Cody: final score (0-10)"
         type: number
         required: true
         options:
-          min: 1
+          min: 0
           max: 10
       - name: cody_food
-        label: "Cody: Food (1-10)"
+        label: "Cody: Food (0-10)"
         type: number
         required: true
         options:
-          min: 1
+          min: 0
           max: 10
       - name: cody_service
-        label: "Cody: Service (1-10)"
+        label: "Cody: Service (0-10)"
         type: number
         required: true
         options:
-          min: 1
+          min: 0
           max: 10
       - name: cody_atmosphere
-        label: "Cody: Atmosphere (1-10)"
+        label: "Cody: Atmosphere (0-10)"
         type: number
         required: true
         options:
-          min: 1
+          min: 0
           max: 10
       - name: cody_value
-        label: "Cody: Value (1-10)"
+        label: "Cody: Value (0-10)"
         type: number
         required: true
         options:
-          min: 1
+          min: 0
           max: 10
       - name: cody_verdict
         label: "Cody: one-line verdict"
@@ -236,39 +226,34 @@ content:
         label: "Photo (tall pictures work best)"
         type: image
       - name: jill_score
-        label: "Jill: final score (1-10)"
+        label: "Jill: final score (0-10)"
         type: number
-        required: true
         options:
-          min: 1
+          min: 0
           max: 10
       - name: jill_ship
-        label: "Jill: Ship (1-10)"
+        label: "Jill: Ship (0-10)"
         type: number
-        required: true
         options:
-          min: 1
+          min: 0
           max: 10
       - name: jill_food
-        label: "Jill: Food (1-10)"
+        label: "Jill: Food (0-10)"
         type: number
-        required: true
         options:
-          min: 1
+          min: 0
           max: 10
       - name: jill_ports
-        label: "Jill: Ports (1-10)"
+        label: "Jill: Ports (0-10)"
         type: number
-        required: true
         options:
-          min: 1
+          min: 0
           max: 10
       - name: jill_value
-        label: "Jill: Value (1-10)"
+        label: "Jill: Value (0-10)"
         type: number
-        required: true
         options:
-          min: 1
+          min: 0
           max: 10
       - name: jill_verdict
         label: "Jill: one-line verdict"
@@ -277,39 +262,39 @@ content:
         label: "Jill: review"
         type: text
       - name: cody_score
-        label: "Cody: final score (1-10)"
+        label: "Cody: final score (0-10)"
         type: number
         required: true
         options:
-          min: 1
+          min: 0
           max: 10
       - name: cody_ship
-        label: "Cody: Ship (1-10)"
+        label: "Cody: Ship (0-10)"
         type: number
         required: true
         options:
-          min: 1
+          min: 0
           max: 10
       - name: cody_food
-        label: "Cody: Food (1-10)"
+        label: "Cody: Food (0-10)"
         type: number
         required: true
         options:
-          min: 1
+          min: 0
           max: 10
       - name: cody_ports
-        label: "Cody: Ports (1-10)"
+        label: "Cody: Ports (0-10)"
         type: number
         required: true
         options:
-          min: 1
+          min: 0
           max: 10
       - name: cody_value
-        label: "Cody: Value (1-10)"
+        label: "Cody: Value (0-10)"
         type: number
         required: true
         options:
-          min: 1
+          min: 0
           max: 10
       - name: cody_verdict
         label: "Cody: one-line verdict"

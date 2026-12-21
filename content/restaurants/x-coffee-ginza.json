@@ -9,5 +9,10 @@
   "cody_atmosphere": 10,
   "cody_value": 0,
   "cody_verdict": "",
-  "cody_review": "WOW!\nMight have been the best coffee I've ever had!\n\nOrder type: Dine in\nPrice per person: ¥1,000–2,000"
+  "cody_review": "WOW!\nMight have been the best coffee I've ever had!\n\nOrder type: Dine in\nPrice per person: ¥1,000–2,000",
+  "gallery": [
+    "/img/restaurants/x-coffee-ginza/2.jpg",
+    "/img/restaurants/x-coffee-ginza/1.jpg",
+    "/img/restaurants/x-coffee-ginza/3.jpg"
+  ]
 }

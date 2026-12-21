@@ -33,7 +33,7 @@ for (const cat of Object.keys(CATEGORIES)) {
     const date = String(d.date || '').slice(0, 10) || '1970-01-01';
     items.push({
       cat, id: file.replace(/\.json$/, ''), title: String(d.title), kind: String(d.kind || ''), date, year: Number(date.slice(0, 4)),
-      img: d.image ? String(d.image) : '', j: score(d.jill_score), c: score(d.cody_score),
+      img: d.image ? String(d.image) : '', gallery: (Array.isArray(d.gallery) ? d.gallery : []).map((g) => String(g && typeof g === 'object' ? g.photo || '' : g)).filter(Boolean), j: score(d.jill_score), c: score(d.cody_score),
       rows: CATEGORIES[cat].rows.map(([key]) => [score(d['jill_' + key]), score(d['cody_' + key])]),
       jq: String(d.jill_verdict || ''), cq: String(d.cody_verdict || ''), jr: String(d.jill_review || ''), cr: String(d.cody_review || ''),
       sample: d.sample === true
@@ -56,6 +56,21 @@ const years = (list) => [...new Set(list.map((m) => m.year))].sort((a, b) => b -
 const mean = (list, key) => { const v = list.map((m) => m[key]).filter((x) => x !== null); return v.length ? r1(v.reduce((s, x) => s + x, 0) / v.length) : '–'; };
 const url = (m) => `/${m.cat}/${m.id}/`;
 const pic = (m, cls = '', alt = '') => m.img ? `<img class="${cls}" src="${esc(m.img)}" alt="${esc(alt)}" loading="lazy">` : `<div class="ph ${cls}">${esc(m.title)}</div>`;
+// Review photo: a click/swipe gallery when there are several photos, otherwise the single cover picture.
+function gallery(m) {
+  const photos = [...new Set(m.gallery)];
+  if (photos.length < 2) return pic(m, '', m.title);
+  const n = photos.length;
+  return `<div class="gal" role="region" aria-roledescription="carousel" aria-label="${esc(m.title)} photos" tabindex="0">
+    <div class="gal-track">${photos.map((p, i) => `<img src="${esc(p)}" alt="${esc(m.title)} photo ${i + 1} of ${n}"${i ? ' loading="lazy"' : ''}>`).join('')}</div>
+    <button class="gal-btn prev" type="button" aria-label="Previous photo">&#8249;</button><button class="gal-btn next" type="button" aria-label="Next photo">&#8250;</button>
+    <span class="gal-n" aria-live="polite">1 / ${n}</span></div>`;
+}
+const GALLERY_JS = `<script>document.querySelectorAll('.gal').forEach(function(g){var t=g.querySelector('.gal-track'),n=t.children.length,c=g.querySelector('.gal-n');
+function cur(){return Math.round(t.scrollLeft/t.clientWidth)}function go(i){i=(i+n)%n;t.scrollTo({left:i*t.clientWidth,behavior:'smooth'})}
+g.querySelector('.prev').onclick=function(){go(cur()-1)};g.querySelector('.next').onclick=function(){go(cur()+1)};
+g.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){go(cur()-1);e.preventDefault()}if(e.key==='ArrowRight'){go(cur()+1);e.preventDefault()}});
+t.addEventListener('scroll',function(){c.textContent=(cur()+1)+' / '+n},{passive:true});});</script>`;
 const sampleTag = (m) => m.sample ? '<span class="sample">SAMPLE</span>' : '';
 const paragraphs = (text, fallback) => (text.trim() ? text.trim().split(/\n\s*\n/) : [fallback]).map((p) => `<p>${esc(p)}</p>`).join('');
 
@@ -215,13 +230,13 @@ for (const cat of Object.keys(CATEGORIES)) {
         : m.j === null ? `Cody gives it ${f1(m.c)}/10. Jill's score is coming soon.` : `Jill gives it ${f1(m.j)}/10. Cody's score is coming soon.`),
       jsonld: m.sample ? null : { '@context': 'https://schema.org', '@type': C.schema, name: m.title, image: m.img ? SITE.url + m.img : undefined,
         review: [m.j !== null && reviewLd('Jill', m.j, m.jr), m.c !== null && reviewLd('Cody', m.c, m.cr)].filter(Boolean) },
-      body: subnav(cat, null) + `<div class="wrap"><article class="sec"><div class="detail">${pic(m, '', m.title)}<div class="info">
+      body: subnav(cat, null) + `<div class="wrap"><article class="sec"><div class="detail">${gallery(m)}<div class="info">
         <div class="cond" style="letter-spacing:4px;font-weight:700;color:var(--gold)">${C.one.toUpperCase()}${m.kind ? ' · ' + esc(m.kind).toUpperCase() : ''} · ${m.year} · ${verdict(m).toUpperCase()}</div>
         <h1>${esc(m.title)}${sampleTag(m)}</h1>
         <div class="big"><div class="bj"><span>JILL</span><b>${f1(m.j)}</b></div><div class="bc"><span>CODY</span><b>${f1(m.c)}</b></div><div class="bb"><span>J&amp;C SCORE</span><b>${avg(m)}</b></div></div>
         <div class="head"><h2>The fight card</h2></div>${tape(m)}</div></div>
         <div class="rev"><article><h3>Jill's review</h3>${m.jq ? `<p><strong>“${esc(m.jq)}”</strong></p>` : ''}${paragraphs(m.jr, 'Review coming soon.')}</article>
-          <article><h3>Cody's review</h3>${m.cq ? `<p><strong>“${esc(m.cq)}”</strong></p>` : ''}${paragraphs(m.cr, 'Review coming soon.')}</article></div></article></div>` });
+          <article><h3>Cody's review</h3>${m.cq ? `<p><strong>“${esc(m.cq)}”</strong></p>` : ''}${paragraphs(m.cr, 'Review coming soon.')}</article></div></article></div>` + (new Set(m.gallery).size > 1 ? GALLERY_JS : '') });
   }
 }
 

@@ -147,7 +147,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(
   <nav class="nav" aria-label="Main">${Object.keys(CATEGORIES).map(navLink).join('')}</nav>
 </div></header>
 <main>${body}</main>
-<footer class="foot"><div class="wrap">© ${new Date().getFullYear()} ${esc(SITE.name)}. Every score is out of ten. <a href="/admin/">Admin</a></div></footer>
+<footer class="foot"><div class="wrap">© ${new Date().getFullYear()} ${esc(SITE.name)}. Every score is out of ten. <a href="https://www.instagram.com/jillandcody" target="_blank" rel="noopener">Contact us via Instagram</a></div></footer>
 </body>
 </html>`;
 }

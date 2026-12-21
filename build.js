@@ -93,6 +93,8 @@ function hero(m, tag) {
 }
 
 // ---------- Page shell ----------
+// Changes whenever site.css changes, so phones never keep showing an old saved copy.
+const CSS_VERSION = require('crypto').createHash('md5').update(fs.readFileSync(path.join('public', 'assets', 'site.css'))).digest('hex').slice(0, 8);
 function page({ pathname, title, description, nav, body, image, jsonld, noindex }) {
   const canonical = SITE.url + pathname;
   const navLink = (cat) => `<a class="l" href="/${cat}/"${nav === cat ? ' aria-current="page"' : ''}>${CATEGORIES[cat].label}</a>`;
@@ -112,7 +114,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 ${image ? `<meta property="og:image" content="${esc(SITE.url + image)}">` : ''}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&family=Barlow:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=${CSS_VERSION}">
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
 <body>

@@ -23,6 +23,6 @@ The real site for jillandcody.com. Every review is its own page, and the site re
 Open the editor (jillandcody.com/admin links to it), choose Movies, Restaurants or Cruises, press "Add an entry", fill in the form, upload a photo and save. The site updates about a minute later.
 
 - The review date decides which year it is filed under.
-- Scores are 1 to 10. The J&C score is the average of the two final scores.
+- Scores are 1 to 10, and can have one decimal place (9.9 shows as 9.9). The J&C score is the average of the two final scores.
 - "Agreed" means the final scores are within 2 points. Anything wider is a "Split".
 - Sample reviews are hidden from Google. Real ones are listed in the sitemap automatically.

@@ -39,18 +39,6 @@ content:
         options:
           min: 0
           max: 10
-      - name: jill_acting
-        label: "Jill: Acting (0-10)"
-        type: number
-        options:
-          min: 0
-          max: 10
-      - name: jill_visuals
-        label: "Jill: Visuals (0-10)"
-        type: number
-        options:
-          min: 0
-          max: 10
       - name: jill_rewatch
         label: "Jill: Watch again? (0-10)"
         type: number
@@ -72,20 +60,6 @@ content:
           max: 10
       - name: cody_story
         label: "Cody: Story (0-10)"
-        type: number
-        required: true
-        options:
-          min: 0
-          max: 10
-      - name: cody_acting
-        label: "Cody: Acting (0-10)"
-        type: number
-        required: true
-        options:
-          min: 0
-          max: 10
-      - name: cody_visuals
-        label: "Cody: Visuals (0-10)"
         type: number
         required: true
         options:

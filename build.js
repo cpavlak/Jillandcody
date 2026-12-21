@@ -5,7 +5,7 @@ const path = require('path');
 
 const SITE = JSON.parse(fs.readFileSync('site.json', 'utf8'));
 const CATEGORIES = {
-  movies:      { label: 'Movies',      one: 'movie',      schema: 'Movie',      rows: [['story', 'Story'], ['acting', 'Acting'], ['visuals', 'Visuals'], ['rewatch', 'Watch again?']] },
+  movies:      { label: 'Movies',      one: 'movie',      schema: 'Movie',      rows: [['story', 'Story'], ['rewatch', 'Watch again?']] },
   restaurants: { label: 'Restaurants', one: 'restaurant', schema: 'Restaurant', rows: [['food', 'Food'], ['service', 'Service'], ['atmosphere', 'Atmosphere'], ['value', 'Value']] },
   cruises:     { label: 'Cruises',     one: 'cruise',     schema: 'Product',    rows: [['ship', 'Ship'], ['food', 'Food'], ['ports', 'Ports'], ['value', 'Value']] }
 };
@@ -20,7 +20,7 @@ const score = (v) => (v === null || v === undefined || v === '' || !Number.isFin
 const r1 = (x) => (Math.round((x + 1e-9) * 10) / 10).toFixed(1);
 // Every final score is shown as x.x out of 10 (7 shows as 7.0).
 const f1 = (n) => n === null ? '–' : n.toFixed(1);
-// Category scores (Story, Acting...) left at 0 mean "not scored yet" and show as "–".
+// Category scores (Story, Watch again...) left at 0 mean "not scored yet" and show as "–".
 const cf = (n) => n ? n.toFixed(1) : '–';
 const items = [];
 for (const cat of Object.keys(CATEGORIES)) {

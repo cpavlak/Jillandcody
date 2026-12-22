@@ -109,6 +109,11 @@ td a img,td a .ph{width:38px;height:57px;object-fit:cover;flex:none}
 .big .bj{background:linear-gradient(135deg,var(--jill2),#ff8a00)}.big .bc{background:linear-gradient(135deg,#0a2bff,var(--cody2))}.big .bb{background:var(--panel);border:2px solid var(--gold)}
 .big span{display:block;font:700 18px 'Barlow Condensed',sans-serif;letter-spacing:3px}
 .big b{font:italic 800 72px/1 'Barlow Condensed',sans-serif}
+/* score boxes keep room on the right for the cut-out head, so even 10.0 never touches it */
+.big{margin-top:36px}.big .bj,.big .bc{position:relative;padding-right:150px}
+.big .av{position:absolute;right:4px;bottom:0;width:132px;height:132px;pointer-events:none}
+.big span,.big b{position:relative}
+@media (max-width:520px){.big{row-gap:26px!important}.big .bj,.big .bc{grid-column:1/-1;padding-right:140px!important;text-align:left!important}.big .av{width:124px;height:124px}}
 @media (max-width:520px){.big{display:grid;grid-template-columns:1fr 1fr;gap:10px}.big div{min-width:0;padding:12px 16px}.big .bc{text-align:right}.big .bb{grid-column:1/-1;text-align:center}.big b{font-size:clamp(52px,17vw,72px)}.detail h1{font-size:clamp(44px,14vw,76px);overflow-wrap:anywhere}}
 .rev{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:32px}
 .rev article{background:var(--panel);padding:22px;border-top:6px solid var(--jill)}

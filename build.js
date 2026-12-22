@@ -237,7 +237,7 @@ for (const cat of Object.keys(CATEGORIES)) {
       body: subnav(cat, null) + `<div class="wrap"><article class="sec"><div class="detail">${gallery(m)}<div class="info">
         <div class="cond" style="letter-spacing:4px;font-weight:700;color:var(--gold)">${C.one.toUpperCase()}${m.kind ? ' · ' + esc(m.kind).toUpperCase() : ''} · ${m.year} · ${verdict(m).toUpperCase()}</div>
         <h1>${esc(m.title)}${sampleTag(m)}</h1>
-        <div class="big"><div class="bj"><span>JILL</span><b>${f1(m.j)}</b></div><div class="bc"><span>CODY</span><b>${f1(m.c)}</b></div><div class="bb"><span>JC SCORE</span><b>${avg(m)}</b></div></div>
+        <div class="big"><div class="bj"><img class="av" src="/img/people/jill.webp" alt="" width="600" height="600"><span>JILL</span><b>${f1(m.j)}</b></div><div class="bc"><img class="av" src="/img/people/cody.webp" alt="" width="600" height="600"><span>CODY</span><b>${f1(m.c)}</b></div><div class="bb"><span>JC SCORE</span><b>${avg(m)}</b></div></div>
         <div class="head"><h2>The fight card</h2></div>${tape(m)}</div></div>
         <div class="rev"><article><h3>Jill's review</h3>${m.jq ? `<p><strong>“${esc(m.jq)}”</strong></p>` : ''}${paragraphs(m.jr, 'Review coming soon.')}</article>
           <article><h3>Cody's review</h3>${m.cq ? `<p><strong>“${esc(m.cq)}”</strong></p>` : ''}${paragraphs(m.cr, 'Review coming soon.')}</article></div></article></div>` + (new Set(m.gallery).size > 1 ? GALLERY_JS : '') });

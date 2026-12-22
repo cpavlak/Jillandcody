@@ -26,7 +26,7 @@ img{display:block;max-width:100%}
 
 .hero{position:relative;overflow:hidden;padding:60px clamp(16px,4vw,56px) 56px;background:radial-gradient(60% 80% at 0% 40%,rgba(255,60,40,.35),transparent 70%),radial-gradient(60% 80% at 100% 40%,rgba(10,90,255,.4),transparent 70%),var(--ink)}
 .hero .tag{text-align:center;font:700 19px 'Barlow Condensed',sans-serif;letter-spacing:6px;margin-bottom:22px}
-.hgrid{display:grid;grid-template-columns:minmax(0,480px) auto minmax(0,480px);gap:40px;align-items:center;justify-content:center;max-width:1320px;margin:0 auto}
+.hgrid{display:grid;grid-template-columns:minmax(0,360px) auto minmax(0,360px);gap:52px;align-items:center;justify-content:center;max-width:1320px;margin:0 auto}
 /* score box: sizes follow the box width (cqw), so the score never runs into the head */
 .side{container-type:inline-size;min-width:0}
 .pbox{position:relative;height:42cqw;margin-top:9cqw;color:#fff}
@@ -37,11 +37,11 @@ img{display:block;max-width:100%}
 .ps b{font:italic 800 24cqw/1 'Barlow Condensed',sans-serif}
 .side .quote{font-weight:600;font-size:19px;line-height:1.4;padding-left:14px;margin-top:18px;border-left:5px solid #ff5a3c}.side.c .quote{border-color:#2f7bff}
 .mid{display:flex;flex-direction:column;align-items:center;gap:16px}
-.mid .poster{width:200px;aspect-ratio:2/3;object-fit:cover;border:7px solid #fff;box-shadow:0 34px 80px rgba(0,0,0,.65);transform:rotate(-2deg)}
-.mid h1{font-size:54px;background:var(--ink);padding:6px 24px 10px;transform:skewX(-8deg);text-align:center}
+.mid .poster{width:300px;aspect-ratio:2/3;object-fit:cover;border:7px solid #fff;box-shadow:0 34px 80px rgba(0,0,0,.65);transform:rotate(-2deg)}
+.mid h1{font-size:64px;background:var(--ink);padding:6px 24px 10px;transform:skewX(-8deg);text-align:center}
 .mid .jc{font:700 18px 'Barlow Condensed',sans-serif;letter-spacing:3px;background:rgba(11,11,16,.75);padding:4px 14px}
 .mid .jc b{color:var(--gold);font-size:24px}
-@media (max-width:1180px){.hgrid{grid-template-columns:minmax(0,480px) minmax(0,480px);gap:28px 24px}.mid{grid-column:1/-1;order:-1}}
+@media (max-width:1180px){.hgrid{grid-template-columns:minmax(0,400px) minmax(0,400px);gap:28px 24px}.mid .poster{width:260px}.mid{grid-column:1/-1;order:-1}}
 @media (max-width:640px){.hero{padding:36px 14px 40px}.hgrid{grid-template-columns:minmax(0,1fr);gap:20px}.side .quote{font-size:16px;margin-top:12px}.mid h1{font-size:44px}.mid .poster{width:190px}}
 
 

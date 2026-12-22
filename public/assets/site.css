@@ -24,24 +24,25 @@ img{display:block;max-width:100%}
 @media (max-width:600px){.top .wrap{gap:6px 16px;padding-top:12px;padding-bottom:6px}.logo{font-size:clamp(24px,7.5vw,32px)}.logo small{font-size:clamp(12px,3.6vw,17px);letter-spacing:2px}.nav{width:100%;flex-wrap:nowrap;justify-content:space-between;gap:10px}.nav a.l{font-size:clamp(15px,4.8vw,20px);letter-spacing:1px;padding:6px 0;white-space:nowrap}}
 
 
-.hero{position:relative;overflow:hidden;min-height:540px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:56px;padding:70px clamp(16px,4vw,56px) 34px}
-.hero::before,.hero::after{content:"";position:absolute;inset:0;z-index:0}
-.hero::before{background:linear-gradient(135deg,var(--jill2),#ff8a00);clip-path:polygon(0 0,57% 0,43% 100%,0 100%)}
-.hero::after{background:linear-gradient(225deg,#0a2bff,var(--cody2));clip-path:polygon(57% 0,100% 0,100% 100%,43% 100%)}
-.hero>*{position:relative;z-index:1}
-.hero .tag{position:absolute;left:0;right:0;top:22px;text-align:center;font:700 19px 'Barlow Condensed',sans-serif;letter-spacing:6px}
-.hero .tag span{background:var(--ink);padding:7px 18px}
-.side .who{font:italic 800 76px/.9 'Barlow Condensed',sans-serif;text-transform:uppercase;text-shadow:4px 4px 0 rgba(0,0,0,.3)}
-.side .num{font:italic 800 190px/.85 'Barlow Condensed',sans-serif;text-shadow:8px 8px 0 rgba(0,0,0,.3)}
-.side .quote{font-weight:600;font-size:18px;max-width:320px;margin-top:14px}
-.side{justify-self:end}
-.side.r{text-align:right;justify-self:start}.side.r .quote{margin-left:auto}
+.hero{position:relative;overflow:hidden;padding:60px clamp(16px,4vw,56px) 56px;background:radial-gradient(60% 80% at 0% 40%,rgba(255,60,40,.35),transparent 70%),radial-gradient(60% 80% at 100% 40%,rgba(10,90,255,.4),transparent 70%),var(--ink)}
+.hero .tag{text-align:center;font:700 19px 'Barlow Condensed',sans-serif;letter-spacing:6px;margin-bottom:22px}
+.hgrid{display:grid;grid-template-columns:minmax(0,480px) auto minmax(0,480px);gap:40px;align-items:center;justify-content:center;max-width:1320px;margin:0 auto}
+/* score box: sizes follow the box width (cqw), so the score never runs into the head */
+.side{container-type:inline-size;min-width:0}
+.pbox{position:relative;height:42cqw;margin-top:9cqw;color:#fff}
+.side.j .pbox{background:linear-gradient(135deg,var(--jill2),#ff8a00)}.side.c .pbox{background:linear-gradient(135deg,#0a2bff,var(--cody2))}
+.pbox img{position:absolute;bottom:0;width:48cqw;height:48cqw}.side.j .pbox img{left:1cqw}.side.c .pbox img{right:1cqw}
+.ps{position:absolute;top:5.5cqw}.side.j .ps{right:6cqw;text-align:right}.side.c .ps{left:6cqw}
+.ps span{display:block;font:700 max(13px,4.6cqw) 'Barlow Condensed',sans-serif;letter-spacing:.22em}
+.ps b{font:italic 800 24cqw/1 'Barlow Condensed',sans-serif}
+.side .quote{font-weight:600;font-size:19px;line-height:1.4;padding-left:14px;margin-top:18px;border-left:5px solid #ff5a3c}.side.c .quote{border-color:#2f7bff}
 .mid{display:flex;flex-direction:column;align-items:center;gap:16px}
-.mid .poster{width:230px;aspect-ratio:2/3;object-fit:cover;border:7px solid #fff;box-shadow:0 34px 80px rgba(0,0,0,.65);transform:rotate(-2deg)}
+.mid .poster{width:200px;aspect-ratio:2/3;object-fit:cover;border:7px solid #fff;box-shadow:0 34px 80px rgba(0,0,0,.65);transform:rotate(-2deg)}
 .mid h1{font-size:54px;background:var(--ink);padding:6px 24px 10px;transform:skewX(-8deg);text-align:center}
 .mid .jc{font:700 18px 'Barlow Condensed',sans-serif;letter-spacing:3px;background:rgba(11,11,16,.75);padding:4px 14px}
 .mid .jc b{color:var(--gold);font-size:24px}
-@media (max-width:900px){.hero{grid-template-columns:1fr 1fr;gap:24px;min-height:0;padding-top:70px}.mid{grid-column:1/-1;order:-1}.hero{gap:24px 12px;padding-left:12px;padding-right:12px}.hero::before{clip-path:polygon(0 0,53% 0,47% 100%,0 100%)}.hero::after{clip-path:polygon(53% 0,100% 0,100% 100%,47% 100%)}.side,.side.r{align-self:start;justify-self:stretch;min-width:0;text-align:center}.side .num{font-size:clamp(64px,19vw,130px);text-shadow:5px 5px 0 rgba(0,0,0,.3)}.side .who{font-size:clamp(36px,11vw,54px)}.side .quote,.side.r .quote{font-size:15px;max-width:none;margin:10px auto 0}.mid h1{font-size:46px}.mid .poster{width:220px}}
+@media (max-width:1180px){.hgrid{grid-template-columns:minmax(0,480px) minmax(0,480px);gap:28px 24px}.mid{grid-column:1/-1;order:-1}}
+@media (max-width:640px){.hero{padding:36px 14px 40px}.hgrid{grid-template-columns:minmax(0,1fr);gap:20px}.side .quote{font-size:16px;margin-top:12px}.mid h1{font-size:44px}.mid .poster{width:190px}}
 
 
 .sec{padding:48px 0}

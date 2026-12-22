@@ -103,11 +103,15 @@ function subnav(cat, view) {
   return `<div class="sub"><div class="wrap">${link('', 'Latest review')}${link('scoreboard', 'Scoreboard')}${link('ranked', 'Ranked')}${link('all', 'All ' + CATEGORIES[cat].label.toLowerCase())}</div></div>`;
 }
 function hero(m, tag) {
+  // Score boxes with our cut-out headshots popping out of the top (same look as the Instagram card).
+  const box = (who, name, score, q) => `<div class="side ${who}"><div class="pbox"><img src="/img/people/${name.toLowerCase()}.webp" alt="${name}" width="600" height="600"><div class="ps"><span>${name.toUpperCase()}</span><b>${score}</b></div></div>${q ? `<div class="quote">“${esc(q)}”</div>` : ''}</div>`;
   return `<section class="hero" aria-label="Latest review">
-    <div class="tag"><span>${tag}</span></div>
-    <div class="side"><div class="who">Jill</div><div class="num">${f1(m.j)}</div>${m.jq ? `<div class="quote">“${esc(m.jq)}”</div>` : ''}</div>
+    <div class="tag">${tag}</div>
+    <div class="hgrid">
+    ${box('j', 'Jill', f1(m.j), m.jq)}
     <div class="mid">${pic(m, 'poster', m.title)}<h1>${esc(m.title)}</h1><div class="jc">JC SCORE <b>${avg(m)}</b></div><a class="btn" href="${url(m)}">Read both reviews →</a></div>
-    <div class="side r"><div class="who">Cody</div><div class="num">${f1(m.c)}</div>${m.cq ? `<div class="quote">“${esc(m.cq)}”</div>` : ''}</div>
+    ${box('c', 'Cody', f1(m.c), m.cq)}
+    </div>
   </section>`;
 }
 

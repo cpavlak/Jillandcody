@@ -204,7 +204,7 @@ t.addEventListener('click',function(ev){var b=ev.target.closest('.tls');if(!b)re
 if(was){show(null)}else{b.setAttribute('aria-pressed','true');show(b.getAttribute('data-y').split(','))}})})();</script>`;
 function yearNav(cat, yrs, list) {
   const chips = `<div class="chips">${yrs.map((y) => `<a href="#y${y}">${y}</a>`).join('')}</div>`;
-  if (cat !== 'movies' || yrs.length <= 6) return chips;
+  if (yrs.length <= 6) return chips;
   const sorted = [...yrs].sort((a, b) => b - a), groups = sorted.slice(0, 2).map((y) => ({ label: String(y), ys: [y] }));
   for (const y of sorted.slice(2)) { const label = Math.floor(y / 10) * 10 + 's'; const g = groups.find((x) => x.label === label); if (g) g.ys.push(y); else groups.push({ label, ys: [y] }); }
   return `</div><div class="tl" data-tl style="grid-template-columns:repeat(${groups.length},1fr)">${groups.map((g) => { const n = list.filter((m) => g.ys.includes(m.year)).length;

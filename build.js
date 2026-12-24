@@ -333,8 +333,8 @@ for (const cat of Object.keys(CATEGORIES)) {
         review: [m.j !== null && reviewLd('Jill', m.j, m.jr), m.c !== null && reviewLd('Cody', m.c, m.cr)].filter(Boolean) },
       body: subnav(cat, null) + `<div class="wrap"><article class="sec"><div class="detail">${gallery(m)}<div class="info">
         <div class="cond" style="letter-spacing:4px;font-weight:700;color:var(--gold)">${C.one.toUpperCase()}${m.kind ? ' · ' + esc(m.kind).toUpperCase() : ''} · ${m.year} · ${verdict(m).toUpperCase()}</div>
-        <h1>${esc(m.title)}${sampleTag(m)}</h1>
-        <div class="big"><div class="bj"><img class="av" src="/img/people/jill.webp" alt="" width="600" height="600"><span>JILL</span><b>${fj(m)}</b></div><div class="bc"><img class="av" src="/img/people/cody.webp" alt="" width="600" height="600"><span>CODY</span><b>${fc(m)}</b></div><div class="bb"><span>JC SCORE</span><b>${avg(m)}</b></div></div>
+        <h1>${esc(m.title)}${sampleTag(m)}</h1>${!m.sample && !m.draft && (m.j === 10 || m.c === 10) ? '<a class="p10b" href="/perfect-10s/"><b>★</b><span>Perfect 10</span></a>' : ''}
+        <div class="big"><div class="bj"><img class="av" src="/img/people/jill.webp" alt="" width="600" height="600"><span>JILL</span><b>${fj(m)}</b></div><div class="bc"><img class="av" src="/img/people/cody.webp" alt="" width="600" height="600"><span>CODY</span><b>${fc(m)}</b></div><div class="bb${avg(m) === '10.0' && !m.sample && !m.draft ? ' star' : ''}"><span>JC SCORE</span><b>${avg(m)}</b></div></div>
         ${vlogBar(m)}<div class="head"><h2>The breakdown</h2></div>${tape(m)}</div></div>
         <div class="rev"><article><h3>Jill's review</h3>${m.jq ? `<p><strong>“${esc(m.jq)}”</strong></p>` : ''}${paragraphs(m.jr, m.skipJ ? 'Jill sat this one out.' : 'Review coming soon.')}</article>
           <article><h3>Cody's review</h3>${m.cq ? `<p><strong>“${esc(m.cq)}”</strong></p>` : ''}${paragraphs(m.cr, m.skipC ? 'Cody sat this one out.' : 'Review coming soon.')}</article></div></article></div>` + (new Set(m.gallery).size > 1 ? GALLERY_JS : '') });
@@ -347,17 +347,22 @@ write('/404.html', page({ pathname: '/404.html', nav: '', noindex: true, title: 
 // ---------- Perfect 10s: every review where one of us gave a perfect 10.0, oldest first ----------
 {
   const tens = items.filter((m) => !m.sample && !m.draft && (m.j === 10 || m.c === 10)).sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title));
-  const who = (m) => m.j === 10 && m.c === 10 ? 'Jill & Cody both gave it a 10' : m.j === 10 ? "Jill's 10" : "Cody's 10";
-  const line = (m, i) => `<a class="rk p10row" href="${url(m)}"><span class="n">${i + 1}</span>${pic(m, 'p', m.title)}
-    <span class="t"><b>${esc(m.title)}</b><span>${esc(CATEGORIES[m.cat].one[0].toUpperCase() + CATEGORIES[m.cat].one.slice(1))}${m.kind ? ' · ' + esc(m.kind) : ''} · ${m.year}</span></span>
-    <span class="pill p10who${m.j === 10 && m.c === 10 ? ' both' : ''}">${esc(who(m))}</span></a>`;
+  const MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+  // One yellow banner per perfect 10, hanging from a gold rail, with red and blue tags for who gave the 10.
+  const banner = (m) => `<a class="bn" href="${url(m)}" aria-label="${esc(m.title)}: ${m.j === 10 && m.c === 10 ? 'Jill and Cody both gave it a 10' : m.j === 10 ? 'Jill gave it a 10' : 'Cody gave it a 10'}">
+    <span class="bn-date">${MON[Number(m.date.slice(5, 7)) - 1]} ${m.year}</span>
+    <span class="bn-pic">${m.img ? `<img src="${esc(m.img)}" alt="" loading="lazy">` : `<span class="bn-ph">${esc(m.title)}</span>`}</span>
+    <span class="bn-title">${esc(m.title)}</span>
+    <span class="bn-kind">${esc(CATEGORIES[m.cat].one[0].toUpperCase() + CATEGORIES[m.cat].one.slice(1))}${m.kind ? ' · ' + esc(m.kind) : ''}</span>
+    <span class="bn-ten">10</span>
+    <span class="bn-tags">${m.j === 10 ? '<i class="tj">JILL 10</i>' : ''}${m.c === 10 ? '<i class="tc">CODY 10</i>' : ''}</span></a>`;
   emit({ pathname: '/perfect-10s/', nav: 'perfect', crumbs: [['Home', '/'], ['Perfect 10s', '/perfect-10s/']], image: tens.length ? tens[tens.length - 1].img : '',
     title: `Perfect 10s: everything Jill and Cody scored 10 out of 10 — ${SITE.name}`,
     description: `The ${tens.length} reviews where Jill or Cody gave a perfect 10 out of 10, in the order they happened.`,
     jsonld: tens.length ? { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Perfect 10s', numberOfItems: tens.length, itemListElement: tens.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.title, url: abs(url(m)) })) } : null,
     body: `<div class="wrap"><section class="sec"><div class="head"><h1 style="font-size:44px">Perfect 10s</h1></div>
       <p class="p10lede">Everything one of us scored a perfect 10 out of 10, in the order it happened.</p>
-      ${tens.length ? `<div class="rklist">${tens.map(line).join('')}</div>` : '<p class="empty">No perfect 10s yet.</p>'}</section></div>` });
+      ${tens.length ? `<div class="bn-wrap"><div class="bn-rail"></div><div class="bn-row">${tens.map(banner).join('')}</div></div>` : '<p class="empty">No perfect 10s yet.</p>'}</section></div>` });
 }
 
 // Search engines and AI assistants are all welcome; only the admin page is off limits.

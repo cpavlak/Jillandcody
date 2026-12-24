@@ -241,9 +241,27 @@ body[data-sorted="j"] .rkhead .sortb[data-sort="j"],body[data-sorted="c"] .rkhea
 body[data-sorted="j"] .tablewrap td.jt{background:#d9361f;box-shadow:0 0 0 2px #fff;opacity:1}body[data-sorted="c"] .tablewrap td.ct{background:#0a4bff;box-shadow:0 0 0 2px #fff;opacity:1}body[data-sorted="jc"] .tablewrap td.g{background:none;box-shadow:0 0 0 2px #fff;opacity:1}
 }
 
-/* Perfect 10s page and its menu link */
+/* Perfect 10s page: yellow banners on a gold rail; menu link; star badge on review pages */
 .nav .l.p10{color:var(--gold)}
 .p10lede{color:#e6e6ee;font-size:17px;margin:0 0 20px}
-.rk.p10row{grid-template-columns:56px 54px minmax(0,1fr) auto}
-.p10who{white-space:nowrap}.p10who.both{background:var(--gold);color:var(--ink)}
-@media (max-width:700px){.rk.p10row{grid-template-columns:28px 44px minmax(0,1fr);grid-template-areas:"n p t" "n p w"}.rk.p10row .n{grid-area:n}.rk.p10row .p{grid-area:p}.rk.p10row .t{grid-area:t;grid-column:auto;grid-row:auto}.rk.p10row .p10who{grid-area:w;justify-self:start;font-size:12px;letter-spacing:1.5px;padding:3px 8px;border-width:1.5px}}
+.bn-rail{height:8px;background:linear-gradient(180deg,#fff1a8,var(--gold) 50%,#c9a21a);box-shadow:0 6px 14px rgba(0,0,0,.5)}
+.bn-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px 16px;padding:0 10px}
+.bn{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px 12px 56px;background:linear-gradient(180deg,#fff3a6,var(--gold) 30%,#ffc928);color:var(--ink);text-decoration:none;clip-path:polygon(0 0,100% 0,100% 90%,50% 100%,0 90%);transition:transform .25s;transform-origin:top center}
+.bn:hover{color:var(--ink);transform:translateY(4px) scale(1.02)}
+.bn-date{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:.26em}
+.bn-pic{display:block;width:100%;aspect-ratio:1/1;margin:10px 0 12px;border:3px solid var(--ink);overflow:hidden;background:#0b0b10}
+.bn-pic img{width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block}
+.bn-ph{display:grid;place-items:center;height:100%;padding:8px;font:700 15px/1.1 'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.bn-title{font:italic 800 24px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;min-height:48px;display:flex;align-items:center}
+.bn-kind{font:500 12px/1.3 'Barlow',sans-serif;opacity:.75;margin-top:4px;min-height:32px}
+.bn-ten{font:italic 800 78px/.9 'Barlow Condensed',sans-serif;margin-top:6px}
+.bn-tags{display:flex;gap:5px;margin-top:6px;color:#fff}.bn-tags i{font:700 12px 'Barlow Condensed',sans-serif;font-style:normal;letter-spacing:1px;padding:2px 7px}.bn-tags .tj{background:#d9361f}.bn-tags .tc{background:#0a4bff}
+@media (max-width:700px){.bn-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;padding:0 4px}.bn{padding:12px 8px 44px}.bn-title{font-size:19px;min-height:38px}.bn-ten{font-size:60px}.bn-date{font-size:11px}.bn-kind{font-size:11px}}
+.p10b{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:7px 14px 7px 10px;background:linear-gradient(135deg,#fff3a6,var(--gold) 45%,#ffc928);color:var(--ink);font:700 16px 'Barlow Condensed',sans-serif;letter-spacing:2.5px;text-transform:uppercase;text-decoration:none;transform:skewX(-8deg)}
+.p10b:hover{color:var(--ink);filter:brightness(1.06)}.p10b>*{transform:skewX(8deg)}.p10b b{font-size:22px;line-height:1}
+.big .bb.star{position:relative}.big .bb.star::after{content:'★';position:absolute;right:-12px;top:-16px;font-size:34px;line-height:1;color:var(--gold);text-shadow:0 0 14px rgba(255,225,77,.7),0 2px 0 #7a5a00}
+@media (max-width:940px){.detail .info>.p10b{order:-1;align-self:flex-start;margin:0 0 16px 6px}}
+/* Headline quotes under the score boxes: white slanted lettering on a black slanted plate */
+.side .quote{border:0;margin-top:16px;padding:10px 18px;background:#0b0b10;transform:skewX(-8deg);font:italic 800 24px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase;box-shadow:6px 6px 0 rgba(0,0,0,.35)}
+.side.c .quote{border:0}
+@media (max-width:640px){.side .quote{font-size:21px;margin:12px 6px 0}}

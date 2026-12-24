@@ -265,3 +265,12 @@ body[data-sorted="j"] .tablewrap td.jt{background:#d9361f;box-shadow:0 0 0 2px #
 .side .quote{border:0;margin-top:16px;padding:10px 18px;background:#0b0b10;transform:skewX(-8deg);font:italic 800 24px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase;box-shadow:6px 6px 0 rgba(0,0,0,.35)}
 .side.c .quote{border:0}
 @media (max-width:640px){.side .quote{font-size:21px;margin:12px 6px 0}}
+
+/* Perfect 10 shine: a streak of light crosses the "Perfect 10" tag, and a JC score of 10.0 becomes a glowing gold box */
+@keyframes p10sweep{0%{transform:translateX(-140%) skewX(-18deg)}55%,100%{transform:translateX(420%) skewX(-18deg)}}
+@keyframes p10box{0%{background-position:160% 0,0 0}55%,100%{background-position:-60% 0,0 0}}
+.p10b{position:relative;overflow:hidden;isolation:isolate}
+.p10b::after{content:'';position:absolute;z-index:2;top:-20%;bottom:-20%;left:0;width:45%;pointer-events:none;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.1) 30%,rgba(255,255,255,.85) 50%,rgba(255,255,255,.1) 70%,transparent 100%);animation:p10sweep 3.8s cubic-bezier(.4,0,.2,1) infinite}
+.big .bb.star{border-color:#fff3a6;box-shadow:0 0 26px rgba(255,225,77,.55);background:linear-gradient(100deg,transparent 38%,rgba(255,255,255,.9) 50%,transparent 62%) no-repeat,linear-gradient(135deg,#fff3a6,#ffe14d 40%,#ffc928);background-size:260% 100%,100% 100%;animation:p10box 3.8s cubic-bezier(.4,0,.2,1) infinite}
+.big .bb.star span,.big .bb.star b{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.p10b::after,.big .bb.star{animation:none}.big .bb.star{background-position:-60% 0,0 0}}

@@ -219,15 +219,16 @@ for (const cat of Object.keys(CATEGORIES)) {
 
   // Ranked: one line per review, best first, year by year
   const byRank = (a, b) => rank(b) - rank(a) || b.date.localeCompare(a.date) || a.title.localeCompare(b.title);
-  const rline = (m, i) => `<a class="rk" href="${url(m)}"><span class="n">${i + 1}</span>${pic(m, 'p', m.title + ' poster')}
-    <span class="t"><b>${esc(m.title)}</b><span>${esc(m.kind)}${m.kind ? ' · ' : ''}${m.year}${both(m) ? '' : ' · ' + verdict(m)}</span></span>
+  const none = (m) => m.j === null && m.c === null;
+  const rline = (m, i) => `<a class="rk${none(m) ? ' ns' : ''}" href="${url(m)}"><span class="n">${i + 1}</span>${pic(m, 'p', m.title + ' poster')}
+    <span class="t"><b>${esc(m.title)}</b><span>${esc(m.kind)}${m.kind ? ' · ' : ''}${m.year}${both(m) || none(m) ? '' : ' · ' + verdict(m)}</span></span>
     <span class="s j${m.j === null ? ' dim' : ''}" aria-label="Jill ${f1(m.j)}">${f1(m.j)}</span><span class="s c${m.c === null ? ' dim' : ''}" aria-label="Cody ${f1(m.c)}">${f1(m.c)}</span>
-    <span class="s jc${both(m) ? '' : ' dim'}" aria-label="JC ${f1(rank(m))}">${f1(rank(m))}</span></a>`;
+    <span class="s jc${both(m) ? '' : ' dim'}" aria-label="JC ${none(m) ? 'not scored yet' : f1(rank(m))}">${none(m) ? '–' : f1(rank(m))}</span>${none(m) ? '<span class="pill nsp">Not scored yet</span>' : ''}</a>`;
   emit({ pathname: `/${cat}/ranked/`, nav: cat, title: `${C.label} ranked — ${SITE.name}`, description: `Every ${C.one} Jill and Cody have reviewed, ranked best to worst.`,
     body: subnav(cat, 'ranked') + `<div class="wrap"><section class="sec"><div class="head"><h1 style="font-size:44px">${C.label} ranked</h1><div class="chips">${yrs.map((y) => `<a href="#y${y}">${y}</a>`).join('')}</div></div>
       ${yrs.length ? yrs.map((y) => {
         const yl = list.filter((m) => m.year === y).sort(byRank);
-        return `<h2 class="yearhead" id="y${y}">${y} · best to worst · ${yl.length} ${lower}</h2>
+        return `<h2 class="yearhead" id="y${y}">${y} · best to worst · ${yl.length} ${yl.length === 1 ? C.one : lower}</h2>
         <div class="rkhead" aria-hidden="true"><span>#</span><span></span><span>${C.one.toUpperCase()}</span><span>JILL</span><span>CODY</span><span>JC</span></div>
         <div class="rklist">${yl.map(rline).join('')}</div>`;
       }).join('') : `<p class="empty">No ${lower} reviewed yet.</p>`}</section></div>` });

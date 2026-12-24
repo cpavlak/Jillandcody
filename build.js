@@ -205,7 +205,7 @@ for (const cat of Object.keys(CATEGORIES)) {
   const thisYear = latest ? list.filter((m) => m.year === latest.year) : [];
   emit({ pathname: `/${cat}/`, nav: cat, title: `${C.label} reviews — ${SITE.name}`, description: `Every ${C.one} Jill and Cody have reviewed, each scored out of ten by both of them.`, image: latest && latest.img,
     body: subnav(cat, '') + (cat === 'cruises' ? cruiseTotals(list) : '') + (latest ? hero(latest, 'LATEST ' + C.one.toUpperCase() + ' REVIEW') + `<div class="wrap"><section class="sec"><div class="cols">
-      <div class="a"><div class="head"><h2>The breakdown</h2><a href="${url(latest)}">Full review</a></div>${tape(latest)}
+      <div class="a"><div class="head"><h2>Review breakdown</h2><a href="${url(latest)}">Full review</a></div>${tape(latest)}
         <div class="head" style="margin-top:40px"><h2>${latest.year} ${lower}</h2><a href="/${cat}/scoreboard/">Scoreboard</a></div>${tiles(thisYear, C.label)}</div>
       <div class="b"><div class="head"><h2>Recent ${lower}</h2><a href="/${cat}/all/">All ${lower}</a></div>${list.slice(1, 6).map(row).join('') || '<p class="empty">Only one review so far.</p>'}</div>
     </div></section></div>` : `<div class="wrap"><p class="empty">No ${lower} reviewed yet.</p></div>`) });
@@ -257,7 +257,7 @@ for (const cat of Object.keys(CATEGORIES)) {
         <div class="cond" style="letter-spacing:4px;font-weight:700;color:var(--gold)">${C.one.toUpperCase()}${m.kind ? ' · ' + esc(m.kind).toUpperCase() : ''} · ${m.year} · ${verdict(m).toUpperCase()}</div>
         <h1>${esc(m.title)}${sampleTag(m)}</h1>
         <div class="big"><div class="bj"><img class="av" src="/img/people/jill.webp" alt="" width="600" height="600"><span>JILL</span><b>${f1(m.j)}</b></div><div class="bc"><img class="av" src="/img/people/cody.webp" alt="" width="600" height="600"><span>CODY</span><b>${f1(m.c)}</b></div><div class="bb"><span>JC SCORE</span><b>${avg(m)}</b></div></div>
-        ${vlogBar(m)}<div class="head"><h2>The breakdown</h2></div>${tape(m)}</div></div>
+        ${vlogBar(m)}<div class="head"><h2>Review breakdown</h2></div>${tape(m)}</div></div>
         <div class="rev"><article><h3>Jill's review</h3>${m.jq ? `<p><strong>“${esc(m.jq)}”</strong></p>` : ''}${paragraphs(m.jr, 'Review coming soon.')}</article>
           <article><h3>Cody's review</h3>${m.cq ? `<p><strong>“${esc(m.cq)}”</strong></p>` : ''}${paragraphs(m.cr, 'Review coming soon.')}</article></div></article></div>` + (new Set(m.gallery).size > 1 ? GALLERY_JS : '') });
   }

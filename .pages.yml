@@ -27,6 +27,9 @@ content:
       - name: image
         label: "Photo (tall pictures work best)"
         type: image
+      - name: vlog
+        label: "YouTube vlog link (optional; adds a Watch the vlog bar to this movie's page. A link with a start time, like ?t=855, starts the video there)"
+        type: string
       - name: jill_skip
         label: "Jill did not review this one (shows N/A; the other score stands on its own)"
         type: boolean
@@ -124,6 +127,9 @@ content:
         label: "More photos (shown as a click-through gallery, the main photo first)"
         type: image
         list: true
+      - name: vlog
+        label: "YouTube vlog link (optional; adds a Watch the vlog bar to this restaurant's page. A link with a start time, like ?t=855, starts the video there)"
+        type: string
       - name: jill_skip
         label: "Jill did not review this one (shows N/A; the other score stands on its own)"
         type: boolean

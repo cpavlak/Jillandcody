@@ -26,6 +26,8 @@ const cf = (n) => n ? n.toFixed(1) : '–';
 const items = [];
 // Each cruise line's own website, used on its cruises unless a review gives its own link.
 const LINE_SITES = { 'Norwegian': 'https://www.ncl.com', 'Virgin Voyages': 'https://www.virginvoyages.com', 'Royal Caribbean': 'https://www.royalcaribbean.com', 'Carnival': 'https://www.carnival.com', 'Holland America': 'https://www.hollandamerica.com', 'Ritz-Carlton Yacht Collection': 'https://www.ritzcarltonyachtcollection.com', 'Princess': 'https://www.princess.com', 'MSC': 'https://www.msccruises.com' };
+// Each cruise line's logo for that bar, where we have one (files in public/img/cruises/lines/).
+const LINE_LOGOS = { 'Virgin Voyages': '/img/cruises/lines/virgin-voyages.png' };
 for (const cat of Object.keys(CATEGORIES)) {
   const dir = path.join('content', cat);
   if (!fs.existsSync(dir)) continue;
@@ -55,7 +57,7 @@ for (const cat of Object.keys(CATEGORIES)) {
       skipJ: d.jill_skip === true && J === null, skipC: d.cody_skip === true && Cd === null,
       // Optional link to our YouTube vlog; shows a "Watch the vlog" bar on the review page.
       websiteName: String(d.website_name || '').trim(),
-      websiteLogo: /^\/img\/[\w\-./]+\.(png|jpe?g|webp|svg)$/i.test(String(d.website_logo || '').trim()) ? String(d.website_logo).trim() : '',
+      websiteLogo: /^\/img\/[\w\-./]+\.(png|jpe?g|webp|svg)$/i.test(String(d.website_logo || '').trim()) ? String(d.website_logo).trim() :(cat === 'cruises' && LINE_LOGOS[String(d.line || '').trim()]) || '',
       website: /^https:\/\/[^\s"'<>]+$/.test(String(d.website || '').trim()) ? String(d.website).trim() : (cat === 'cruises' && LINE_SITES[String(d.line || '').trim()]) || '',
       vlog: /^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(String(d.vlog || '').trim()) ? String(d.vlog).trim() : '',
       // Cruises only: length in days, cruise line and ship, used for the "days cruised" totals.

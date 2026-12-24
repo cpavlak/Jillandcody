@@ -1,56 +1,123 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Preview: vlog link options</title><meta name="robots" content="noindex">
+<title>Preview: vlog banners</title><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&family=Barlow:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
-.opt{margin:30px 0 0}.opt h2{font-size:24px;color:var(--gold);margin-bottom:4px}.opt p.d{color:var(--muted);font-size:14px;margin-bottom:12px}
-.vl{display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff;max-width:760px;background:#e3122f;padding:12px 16px;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;position:relative;overflow:hidden}
-.vl:hover{color:#fff;filter:brightness(1.12)}
-.vl b{font:700 clamp(19px,5.2vw,28px)/1.05 'Barlow Condensed',sans-serif;letter-spacing:1.5px;display:block}
-.vl small{display:block;font:700 clamp(11px,3.1vw,14px)/1.2 'Barlow Condensed',sans-serif;letter-spacing:2px;opacity:.92;margin-top:3px}
-.tag{margin-left:auto;font:700 clamp(11px,3vw,14px) 'Barlow Condensed',sans-serif;letter-spacing:2px;border:2px solid #fff;padding:4px 9px;white-space:nowrap;flex:none}
-.go{margin-left:auto;font:700 30px/1 'Barlow',sans-serif;flex:none}
-.pl{display:inline-flex;align-items:center;justify-content:center;flex:none;width:46px;height:46px;border-radius:50%;background:#fff}
-.pl::after{content:'';border-style:solid;border-color:transparent transparent transparent #e3122f;border-width:10px 0 10px 16px;margin-left:4px}
-/* 2 slanted white block */
-.w2{padding-left:0}.w2 .blk{align-self:stretch;margin:-12px 0;width:84px;background:#fff;display:flex;align-items:center;justify-content:center;clip-path:polygon(0 0,100% 0,78% 100%,0 100%);flex:none}
-.w2 .blk::after{content:'';border-style:solid;border-color:transparent transparent transparent #e3122f;border-width:15px 0 15px 24px;margin-right:12px}
-/* 3 tall banner with ring */
-.w3{padding:20px 18px;gap:18px;background:linear-gradient(120deg,#ff2b47,#b80a22)}
-.w3 .pl{width:68px;height:68px;background:transparent;border:4px solid #fff}.w3 .pl::after{border-left-color:#fff;border-width:14px 0 14px 22px;margin-left:6px}
-.w3 b{font:italic 800 clamp(26px,7vw,40px)/1 'Barlow Condensed',sans-serif}
-/* 4 pulsing glow */
-.w4{background:linear-gradient(90deg,#e3122f,#8f0a1e)}
-.w4 .pl{box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:pg 1.8s infinite}
-@keyframes pg{70%{box-shadow:0 0 0 14px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
-/* 5 gold accents */
-.w5{border-left:8px solid var(--gold)}.w5 .pl{background:var(--gold)}.w5 .pl::after{border-left-color:var(--ink)}.w5 .go{color:var(--gold)}
-/* 6 photo end */
-.w6{padding-left:0}.w6 .th{align-self:stretch;margin:-12px 0;width:110px;flex:none;background:#000 url(/img/cruises/scarlet-lady-2026/ship.jpg) center 46%/cover;display:flex;align-items:center;justify-content:center;min-height:74px}
-.w6 .th .pl{width:40px;height:40px;box-shadow:0 0 0 4px rgba(255,255,255,.35)}.w6 .th .pl::after{border-width:8px 0 8px 13px}
-/* 7 outline, fills on hover */
-.w7{background:var(--panel);border:3px solid #e3122f}.w7 .pl{background:#e3122f}.w7 .pl::after{border-left-color:#fff}.w7 .tag{border-color:#e3122f;color:#ff6b7f}
-.w7:hover{background:#e3122f;filter:none}.w7:hover .pl{background:#fff}.w7:hover .pl::after{border-left-color:#e3122f}.w7:hover .tag{border-color:#fff;color:#fff}
-/* 8 stacked block */
-.w8{flex-direction:column;text-align:center;padding:22px 16px 20px;gap:10px;background:radial-gradient(circle at 50% 0,#ff3b55,#c20d27 70%)}
-.w8 .pl{width:64px;height:64px;box-shadow:0 8px 20px rgba(0,0,0,.35)}.w8 .pl::after{border-width:14px 0 14px 22px;margin-left:6px}
-.w8 b{font:italic 800 clamp(28px,7.6vw,42px)/1 'Barlow Condensed',sans-serif}
-@media (max-width:400px){.vl{gap:10px;padding:10px 12px}.pl{width:38px;height:38px}.pl::after{border-width:8px 0 8px 13px}.w2 .blk{margin:-10px 0;width:66px}.w6 .th{margin:-10px 0;width:84px}.w3{padding:16px 14px}.w3 .pl{width:56px;height:56px}.w8 .pl{width:58px;height:58px}}
+.opt{margin:44px 0 0;max-width:880px}.opt h2{font-size:22px;color:var(--gold);margin-bottom:2px}.opt p.d{color:var(--muted);font-size:14px;margin-bottom:14px}
+/* ---------- shared ---------- */
+.vb{--red:#f0142f;position:relative;isolation:isolate;display:flex;align-items:center;gap:clamp(14px,3.2vw,28px);min-height:clamp(112px,24vw,164px);padding:clamp(14px,3vw,26px) clamp(16px,3.6vw,34px);border-radius:8px;overflow:hidden;text-decoration:none;color:#fff;box-shadow:0 26px 50px -24px rgba(0,0,0,.9),0 2px 0 rgba(255,255,255,.14) inset;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.vb:hover{color:#fff;transform:translateY(-3px) scale(1.006);box-shadow:0 34px 60px -24px rgba(0,0,0,.95),0 2px 0 rgba(255,255,255,.2) inset}
+.vb>*{position:relative;z-index:2}
+.tx{min-width:0;flex:1}
+.eb{display:block;font:700 clamp(11px,2.6vw,14px)/1 'Barlow Condensed',sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:clamp(5px,1.2vw,9px)}
+.hd{display:block;font:italic 800 clamp(30px,7.6vw,58px)/.92 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.01em;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.sb{display:block;font:500 clamp(12px,2.7vw,15px)/1.3 'Barlow',sans-serif;color:rgba(255,255,255,.82);margin-top:clamp(5px,1.2vw,9px)}
+.chip{flex:none;display:inline-flex;align-items:center;gap:8px;font:700 14px/1 'Barlow Condensed',sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:11px 16px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);white-space:nowrap;transition:background .25s,color .25s}
+.chip::after{content:'→';font:600 16px 'Barlow',sans-serif;transition:transform .25s}.vb:hover .chip{background:#fff;color:#0b0b10}.vb:hover .chip::after{transform:translateX(4px)}
+/* play button: layered disc */
+.pb{flex:none;position:relative;width:clamp(58px,13.5vw,92px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 26%,#fff 0%,#f3f3f7 55%,#d9d9e2 100%);box-shadow:0 12px 26px rgba(0,0,0,.45),0 0 0 clamp(5px,1.1vw,8px) rgba(255,255,255,.16),inset 0 -4px 8px rgba(0,0,0,.12);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.pb i{width:34%;aspect-ratio:1/1.16;margin-left:9%;background:linear-gradient(160deg,#ff3550,#c20d27);clip-path:polygon(0 0,100% 50%,0 100%)}
+.pb::before{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.7);animation:ring 2.6s cubic-bezier(.2,.7,.2,1) infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.75}80%,100%{transform:scale(1.55);opacity:0}}
+.vb:hover .pb{transform:scale(1.08)}
+/* shimmer sweep */
+.sh::after{content:'';position:absolute;z-index:3;top:-20%;bottom:-20%;left:0;width:46%;pointer-events:none;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.06) 30%,rgba(255,255,255,.5) 50%,rgba(255,255,255,.06) 70%,transparent 100%);transform:translateX(-130%) skewX(-18deg);animation:sweep 4.2s cubic-bezier(.4,0,.2,1) infinite;mix-blend-mode:screen}
+@keyframes sweep{0%{transform:translateX(-130%) skewX(-18deg)}55%,100%{transform:translateX(330%) skewX(-18deg)}}
+.photo{background:#000 url(/img/cruises/scarlet-lady-2026/ship.jpg) center 44%/cover}
+/* ---------- 1 cinematic ---------- */
+.b1{background:#07070c}
+.b1 .bg{position:absolute;z-index:0;inset:0;transform:scale(1.04);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}.b1:hover .bg{transform:scale(1.1)}
+.b1::before{content:'';position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,rgba(7,7,12,.96) 0%,rgba(7,7,12,.82) 34%,rgba(7,7,12,.28) 68%,rgba(7,7,12,.05) 100%),linear-gradient(0deg,rgba(240,20,47,.38),transparent 46%)}
+.b1{border-bottom:3px solid var(--red)}
+.b1 .pb{background:rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1.5px solid rgba(255,255,255,.75);box-shadow:0 14px 30px rgba(0,0,0,.5)}
+.b1 .pb i{background:#fff}
+/* ---------- 2 crimson gloss ---------- */
+.b2{background:radial-gradient(110% 150% at 0% 0%,#ff5b6e 0%,rgba(255,91,110,0) 46%),radial-gradient(90% 130% at 100% 100%,#6d0012 0%,rgba(109,0,18,0) 58%),linear-gradient(135deg,#f5183a 0%,#b10a23 100%)}
+.b2::before{content:'';position:absolute;z-index:1;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.055) 0 2px,transparent 2px 16px)}
+.b2 .ghost{position:absolute;z-index:1;right:5%;top:50%;height:112%;aspect-ratio:1/1.16;transform:translateY(-50%);background:linear-gradient(100deg,rgba(255,255,255,.03),rgba(255,255,255,.2));clip-path:polygon(0 0,100% 50%,0 100%)}
+.b2 .eb{color:#ffe9a3}
+/* ---------- 3 light-chased border ---------- */
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.b3{padding:2px;background:conic-gradient(from var(--a),#2a2a38 0deg,#2a2a38 200deg,#ff1f3d 250deg,#ffe14d 300deg,#fff 320deg,#ffe14d 335deg,#2a2a38 360deg);animation:spin 4.5s linear infinite;min-height:0}
+@keyframes spin{to{--a:360deg}}
+.b3 .in{display:flex;align-items:center;gap:inherit;width:100%;min-height:clamp(108px,23.4vw,160px);padding:clamp(14px,3vw,26px) clamp(16px,3.6vw,34px);border-radius:6px;background:radial-gradient(70% 160% at 0% 50%,rgba(240,20,47,.5) 0%,rgba(240,20,47,0) 60%),linear-gradient(180deg,#191922,#0e0e15)}
+.b3 .hd{background:linear-gradient(100deg,#fff 0%,#fff 38%,#ffe14d 50%,#fff 62%,#fff 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:txt 4.5s linear infinite}
+@keyframes txt{0%{background-position:120% 0}100%{background-position:-140% 0}}
+.b3 .pb{background:linear-gradient(160deg,#ff3550,#b70b24);box-shadow:0 10px 26px rgba(240,20,47,.55),0 0 0 clamp(5px,1.1vw,8px) rgba(240,20,47,.18)}.b3 .pb i{background:#fff}.b3 .pb::before{border-color:rgba(255,70,95,.8)}
+/* ---------- 4 red-to-blue aurora ---------- */
+.b4{background:#0c0c14}
+.b4 .blob{position:absolute;z-index:0;width:62%;aspect-ratio:1;border-radius:50%;filter:blur(46px);opacity:.95}
+.b4 .r{left:-16%;top:-90%;background:#ff1f4b;animation:dr 9s ease-in-out infinite alternate}.b4 .bl{right:-16%;bottom:-110%;background:#1f6bff;animation:db 9s ease-in-out infinite alternate}
+@keyframes dr{to{transform:translate(38%,34%)}}@keyframes db{to{transform:translate(-38%,-30%)}}
+.b4::before{content:'';position:absolute;z-index:1;inset:8px;border-radius:6px;background:rgba(12,12,20,.28);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(2px)}
+/* ---------- 5 theatre marquee ---------- */
+.b5{background:radial-gradient(120% 180% at 50% 0%,#5c0a16 0%,#22060a 60%,#150306 100%);padding-top:clamp(24px,5vw,34px);padding-bottom:clamp(24px,5vw,34px);border:1px solid #6b1420}
+.b5::before,.b5 .bulbs{content:'';position:absolute;z-index:1;left:10px;right:10px;height:10px;background:radial-gradient(circle,#fff3c4 0 2.6px,#ffcf4d 3.2px,rgba(255,190,60,.35) 4.4px,transparent 5.4px) 0 0/24px 10px repeat-x}
+.b5::before{top:8px;animation:bulb 1.1s steps(1) infinite}.b5 .bulbs{bottom:8px;animation:bulb 1.1s steps(1) infinite .55s}
+@keyframes bulb{0%{background-position-x:0;filter:brightness(1.15)}50%{background-position-x:12px;filter:brightness(.8)}}
+.b5 .eb{color:#ffd76a}.b5 .hd{color:#fff6dc;text-shadow:0 0 22px rgba(255,190,80,.45)}
+.b5 .pb{background:radial-gradient(circle at 32% 26%,#fff3c4,#ffcf4d 60%,#d99a1c)}.b5 .pb i{background:#3a0810}.b5 .pb::before{border-color:rgba(255,207,77,.8)}
+/* ---------- 6 film strip ---------- */
+.b6{background:linear-gradient(135deg,#f5183a,#9d081e);padding-right:0}
+.b6 .strip{position:absolute;z-index:1;right:0;top:0;bottom:0;width:40%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 26%);mask-image:linear-gradient(90deg,transparent 0%,#000 26%)}
+.b6 .reel{position:absolute;top:0;bottom:0;left:0;display:flex;gap:8px;padding:16px 0;background:#0a0a0f;animation:reel 26s linear infinite;width:max-content}
+.b6 .reel::before,.b6 .reel::after{content:'';position:absolute;left:0;right:0;height:8px;background:repeating-linear-gradient(90deg,#f4f4f8 0 9px,transparent 9px 20px);opacity:.9}
+.b6 .reel::before{top:4px}.b6 .reel::after{bottom:4px}
+.b6 .reel span{height:100%;aspect-ratio:4/3;background-size:cover;background-position:center 30%;border-radius:3px;filter:saturate(1.05) contrast(1.04)}
+@keyframes reel{to{transform:translateX(-50%)}}
+.b6 .tx{max-width:calc(60% - clamp(72px,17vw,120px))}
+/* ---------- 7 neon ---------- */
+.b7{background:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/100% 22px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/22px 100%,radial-gradient(90% 160% at 12% 50%,rgba(255,31,61,.34),transparent 60%),#08080d;border:1.5px solid #ff2b47;box-shadow:0 0 0 1px rgba(255,43,71,.25),0 0 28px rgba(255,43,71,.45),inset 0 0 34px rgba(255,43,71,.16)}
+.b7 .hd{color:#fff;text-shadow:0 0 6px rgba(255,255,255,.9),0 0 18px #ff2b47,0 0 42px #ff2b47;animation:flick 5s linear infinite}
+@keyframes flick{0%,91%,95%,100%{opacity:1}93%{opacity:.72}}
+.b7 .eb{color:#ff8fa0;text-shadow:0 0 12px rgba(255,43,71,.9)}
+.b7 .pb{background:transparent;border:3px solid #ff2b47;box-shadow:0 0 18px #ff2b47,0 0 44px rgba(255,43,71,.7),inset 0 0 16px rgba(255,43,71,.7)}.b7 .pb i{background:#fff;filter:drop-shadow(0 0 6px #ff2b47)}.b7 .pb::before{border-color:#ff2b47}
+.b7 .chip{border-color:#ff2b47;background:rgba(255,43,71,.12);box-shadow:0 0 16px rgba(255,43,71,.5)}
+/* ---------- 8 diagonal split ---------- */
+.b8{background:#000}
+.b8 .bg{position:absolute;z-index:0;inset:0 0 0 34%;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}.b8:hover .bg{transform:scale(1.06)}
+.b8 .gold{position:absolute;z-index:1;inset:0;background:linear-gradient(180deg,#fff1a8,#ffcf3d);clip-path:polygon(0 0,66.2% 0,52.2% 100%,0 100%)}
+.b8 .red{position:absolute;z-index:1;inset:0;background:radial-gradient(90% 150% at 0% 0%,#ff5066 0%,rgba(255,80,102,0) 50%),linear-gradient(135deg,#f5183a,#a8091f);clip-path:polygon(0 0,65.4% 0,51.4% 100%,0 100%)}
+.b8 .tx{max-width:50%}
+.b8 .pb{position:absolute;z-index:2;left:58.6%;top:50%;transform:translate(-50%,-50%)}.b8:hover .pb{transform:translate(-50%,-50%) scale(1.08)}
+/* ---------- small screens ---------- */
+@media (max-width:620px){.chip{display:none}.vb{border-radius:6px}.b6 .strip{width:34%}.b6 .tx{max-width:calc(66% - 76px)}.b8 .tx{max-width:52%}.sb{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
+@media (max-width:400px){.b8 .sb,.b6 .sb{display:none}.hd{font-size:clamp(26px,8.4vw,34px)}}
+@media (prefers-reduced-motion:reduce){.sh::after,.pb::before,.b3,.b3 .hd,.b4 .blob,.b5::before,.b5 .bulbs,.b6 .reel,.b7 .hd{animation:none}}
 </style></head>
 <body>
 <header class="top"><div class="wrap"><a class="logo" href="/">Jill <span>&amp;</span> Cody <small>reviews</small></a></div></header>
 <main><div class="wrap"><section class="sec">
-<h1 style="font-size:44px">Vlog link: red bar, 8 versions</h1>
-<p class="empty" style="padding:8px 0 0">Preview only. Round 2, all built on the red bar.</p>
-<div class="opt"><h2>1 · White play button</h2><p class="d">The red bar as you picked it, with a white round play button.</p><a class="vl" href="#"><span class="pl"></span><span><b>Watch our cruise vlog</b></span><span class="tag">YouTube</span></a></div>
-<div class="opt"><h2>2 · Slanted play block</h2><p class="d">A white slanted block with the play arrow, matching the slanted shapes on the site.</p><a class="vl w2" href="#"><span class="blk"></span><span><b>Watch our cruise vlog</b><small>On YouTube</small></span><span class="go">›</span></a></div>
-<div class="opt"><h2>3 · Tall banner, ring button</h2><p class="d">Taller, with an outlined ring play button and a second line.</p><a class="vl w3" href="#"><span class="pl"></span><span><b>Watch our vlog</b><small>Scarlet Lady: Caribbean · on YouTube</small></span></a></div>
-<div class="opt"><h2>4 · Pulsing play button</h2><p class="d">The play button gives off a soft pulse to draw the eye.</p><a class="vl w4" href="#"><span class="pl"></span><span><b>Watch our cruise vlog</b><small>Tap to play on YouTube</small></span></a></div>
-<div class="opt"><h2>5 · Gold play button</h2><p class="d">Gold button, gold edge and gold arrow, tying it to the site's yellow.</p><a class="vl w5" href="#"><span class="pl"></span><span><b>Watch our cruise vlog</b><small>On YouTube</small></span><span class="go">›</span></a></div>
-<div class="opt"><h2>6 · Photo on the end</h2><p class="d">The cruise photo on the left end with the play button on top of it.</p><a class="vl w6" href="#"><span class="th"><span class="pl"></span></span><span><b>Watch our cruise vlog</b><small>On YouTube</small></span></a></div>
-<div class="opt"><h2>7 · Outline that fills red</h2><p class="d">Dark with a red outline; turns solid red when you hover or tap.</p><a class="vl w7" href="#"><span class="pl"></span><span><b>Watch our cruise vlog</b></span><span class="tag">YouTube</span></a></div>
-<div class="opt"><h2>8 · Stacked block</h2><p class="d">A bigger centred block: play button on top, words under it.</p><a class="vl w8" href="#"><span class="pl"></span><span><b>Watch our vlog</b><small>Scarlet Lady: Caribbean · on YouTube</small></span></a></div>
+<h1 style="font-size:44px">Vlog banner: 8 designs</h1>
+<p class="empty" style="padding:8px 0 0">Preview only. Round 3. Each banner would sit on a cruise's review page and open your YouTube video.</p>
+
+<div class="opt"><h2>1 · Cinematic</h2><p class="d">Your ship photo as a wide film still, a frosted-glass play button, and a light sweep across it.</p>
+<a class="vb b1 sh" href="#"><span class="bg photo"></span><span class="pb"><i></i></span><span class="tx"><span class="eb">Cruise vlog</span><span class="hd">Watch the vlog</span><span class="sb">Scarlet Lady: Caribbean, the whole trip on film</span></span><span class="chip">YouTube</span></a></div>
+
+<div class="opt"><h2>2 · Crimson gloss</h2><p class="d">Deep glossy red with fine diagonal lines, a giant ghost play arrow, and a bright shimmer.</p>
+<a class="vb b2 sh" href="#"><span class="ghost"></span><span class="pb"><i></i></span><span class="tx"><span class="eb">Jill &amp; Cody · cruise vlog</span><span class="hd">Watch the vlog</span><span class="sb">See the ship, the food and the ports for yourself</span></span></a></div>
+
+<div class="opt"><h2>3 · Light-chased border</h2><p class="d">Dark and elegant. A streak of gold light runs around the edge and a gold glint passes through the words.</p>
+<a class="vb b3" href="#"><span class="in"><span class="pb"><i></i></span><span class="tx"><span class="eb">Now on YouTube</span><span class="hd">Watch the vlog</span><span class="sb">Scarlet Lady: Caribbean</span></span><span class="chip">Play</span></span></a></div>
+
+<div class="opt"><h2>4 · Red and blue glow</h2><p class="d">Jill's red and Cody's blue drift slowly behind a glass frame.</p>
+<a class="vb b4 sh" href="#"><span class="blob r"></span><span class="blob bl"></span><span class="pb"><i></i></span><span class="tx"><span class="eb" style="color:#fff">Jill &amp; Cody · cruise vlog</span><span class="hd">Watch the vlog</span><span class="sb">Scarlet Lady: Caribbean on YouTube</span></span><span class="chip">YouTube</span></a></div>
+
+<div class="opt"><h2>5 · Theatre marquee</h2><p class="d">Velvet red with rows of chasing marquee bulbs and a gold play button.</p>
+<a class="vb b5 sh" href="#"><span class="bulbs"></span><span class="pb"><i></i></span><span class="tx"><span class="eb">Now playing</span><span class="hd">Our cruise vlog</span><span class="sb">Scarlet Lady: Caribbean on YouTube</span></span><span class="chip">YouTube</span></a></div>
+
+<div class="opt"><h2>6 · Film reel</h2><p class="d">A strip of your trip photos rolls slowly past like film.</p>
+<a class="vb b6 sh" href="#"><span class="strip"><span class="reel">
+<span style="background-image:url(/img/cruises/scarlet-lady-2026/ship.jpg)"></span><span style="background-image:url(/img/cruises/scarlet-lady-2026/atv-excursion.jpg)"></span><span style="background-image:url(/img/cruises/scarlet-lady-2026/dinner-night.jpg)"></span><span style="background-image:url(/img/cruises/scarlet-lady-2026/toast.jpg)"></span>
+<span style="background-image:url(/img/cruises/scarlet-lady-2026/ship.jpg)"></span><span style="background-image:url(/img/cruises/scarlet-lady-2026/atv-excursion.jpg)"></span><span style="background-image:url(/img/cruises/scarlet-lady-2026/dinner-night.jpg)"></span><span style="background-image:url(/img/cruises/scarlet-lady-2026/toast.jpg)"></span>
+</span></span><span class="pb"><i></i></span><span class="tx"><span class="eb" style="color:#ffe9a3">Cruise vlog</span><span class="hd">Watch the vlog</span><span class="sb">On YouTube</span></span></a></div>
+
+<div class="opt"><h2>7 · Neon sign</h2><p class="d">A glowing red neon sign on black, with a faint flicker.</p>
+<a class="vb b7" href="#"><span class="pb"><i></i></span><span class="tx"><span class="eb">Cruise vlog</span><span class="hd">Watch the vlog</span><span class="sb">Scarlet Lady: Caribbean</span></span><span class="chip">YouTube</span></a></div>
+
+<div class="opt"><h2>8 · Diagonal split</h2><p class="d">Red on the left, your photo on the right, a gold edge between them, and the play button on the seam.</p>
+<a class="vb b8 sh" href="#"><span class="bg photo"></span><span class="gold"></span><span class="red"></span><span class="tx"><span class="eb" style="color:#ffe9a3">Cruise vlog</span><span class="hd">Watch the vlog</span><span class="sb">On YouTube</span></span><span class="pb"><i></i></span></a></div>
 </section></div></main>
 </body></html>

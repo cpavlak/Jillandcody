@@ -27,6 +27,9 @@ content:
       - name: image
         label: "Photo (tall pictures work best)"
         type: image
+      - name: jill_skip
+        label: "Jill did not review this one (shows N/A; the other score stands on its own)"
+        type: boolean
       - name: jill_score
         label: "Jill: final score (0-10)"
         type: number
@@ -51,6 +54,9 @@ content:
       - name: jill_review
         label: "Jill: review"
         type: text
+      - name: cody_skip
+        label: "Cody did not review this one (shows N/A; the other score stands on its own)"
+        type: boolean
       - name: cody_score
         label: "Cody: final score (0-10)"
         type: number
@@ -104,6 +110,9 @@ content:
         label: "More photos (shown as a click-through gallery, the main photo first)"
         type: image
         list: true
+      - name: jill_skip
+        label: "Jill did not review this one (shows N/A; the other score stands on its own)"
+        type: boolean
       - name: jill_score
         label: "Jill: final score (0-10)"
         type: number
@@ -140,6 +149,9 @@ content:
       - name: jill_review
         label: "Jill: review"
         type: text
+      - name: cody_skip
+        label: "Cody did not review this one (shows N/A; the other score stands on its own)"
+        type: boolean
       - name: cody_score
         label: "Cody: final score (0-10)"
         type: number
@@ -221,6 +233,9 @@ content:
         label: "More photos (shown as a click-through gallery, the main photo first)"
         type: image
         list: true
+      - name: jill_skip
+        label: "Jill did not review this one (shows N/A; the other score stands on its own)"
+        type: boolean
       - name: jill_score
         label: "Jill: final score (0-10)"
         type: number
@@ -257,6 +272,9 @@ content:
       - name: jill_review
         label: "Jill: review"
         type: text
+      - name: cody_skip
+        label: "Cody did not review this one (shows N/A; the other score stands on its own)"
+        type: boolean
       - name: cody_score
         label: "Cody: final score (0-10)"
         type: number

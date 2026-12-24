@@ -39,6 +39,8 @@ for (const cat of Object.keys(CATEGORIES)) {
       sample: d.sample === true,
       // draft: true keeps a page out of Google and the sitemap (test scores, unfinished write-ups).
       draft: d.draft === true,
+      // "Did not review": that person shows N/A and the other person's score stands on its own.
+      skipJ: d.jill_skip === true && score(d.jill_score) === null, skipC: d.cody_skip === true && score(d.cody_score) === null,
       // Optional link to our YouTube vlog; shows a "Watch the vlog" bar on the review page.
       vlog: /^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(String(d.vlog || '').trim()) ? String(d.vlog).trim() : '',
       // Cruises only: length in days, cruise line and ship, used for the "days cruised" totals.
@@ -51,10 +53,11 @@ for (const cat of Object.keys(CATEGORIES)) {
 const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 // A review is complete once both of them have a final score.
 const both = (m) => m.j !== null && m.c !== null;
-const avg = (m) => both(m) ? r1((m.j + m.c) / 2) : '–';
+const avg = (m) => both(m) ? r1((m.j + m.c) / 2) : m.skipJ && m.c !== null ? r1(m.c) : m.skipC && m.j !== null ? r1(m.j) : '–';
+const fj = (m) => m.skipJ ? 'N/A' : f1(m.j), fc = (m) => m.skipC ? 'N/A' : f1(m.c);
 // Ranking key: the JC score, or the one score there is while the other is pending.
 const rank = (m) => both(m) ? (m.j + m.c) / 2 : (m.j ?? m.c ?? 0);
-const verdict = (m) => m.j === null && m.c === null ? 'Not scored yet' : !both(m) ? (m.j === null ? 'Awaiting Jill' : 'Awaiting Cody') : Math.abs(m.j - m.c) <= 2 ? 'Agreed' : 'Split';
+const verdict = (m) => m.j === null && m.c === null ? 'Not scored yet' : m.skipJ && m.c !== null ? 'Cody only' : m.skipC && m.j !== null ? 'Jill only' : !both(m) ? (m.j === null ? 'Awaiting Jill' : 'Awaiting Cody') : Math.abs(m.j - m.c) <= 2 ? 'Agreed' : 'Split';
 // Newest first; reviews on the same day show the highest score first.
 const byDate = (list) => [...list].sort((a, b) => b.date.localeCompare(a.date) || rank(b) - rank(a) || a.title.localeCompare(b.title));
 const inCat = (cat) => items.filter((m) => m.cat === cat);
@@ -88,11 +91,11 @@ function tape(m) {
   };
   return `<div class="tape">${CATEGORIES[m.cat].rows.map(([, name], i) => {
     const [j, c] = m.rows[i];
-    return `<div><div class="lab cond">${name}</div>${bar('Jill', 'j', j)}${bar('Cody', 'c', c)}</div>`;
+    return `<div><div class="lab cond">${name}</div>${m.skipJ ? '' : bar('Jill', 'j', j)}${m.skipC ? '' : bar('Cody', 'c', c)}</div>`;
   }).join('')}</div>`;
 }
 const row = (m) => `<a class="row" href="${url(m)}">${pic(m)}<span class="t"><b>${esc(m.title)}</b><span>${esc(m.kind)}${m.kind ? ' · ' : ''}${m.year}</span></span>
-  <span class="pill">${verdict(m)}</span><span class="sc" aria-label="Jill ${f1(m.j)}, Cody ${f1(m.c)}"><span class="sj">${f1(m.j)}</span><span class="scd">${f1(m.c)}</span></span></a>`;
+  <span class="pill">${verdict(m)}</span><span class="sc" aria-label="Jill ${fj(m)}, Cody ${fc(m)}"><span class="sj">${fj(m)}</span><span class="scd">${fc(m)}</span></span></a>`;
 const card = (m) => `<a class="card" href="${url(m)}">${pic(m)}<span class="yr">${m.year}</span><span class="cap"><b>${esc(m.title)}</b><i>${both(m) ? avg(m) : `<span class="${m.j === null ? 'ct' : 'jt'}">${f1(m.j ?? m.c)}</span>`}</i></span></a>`;
 function tiles(list, noun) {
   const agreed = list.filter((m) => verdict(m) === 'Agreed').length;
@@ -146,9 +149,9 @@ function hero(m, tag) {
   return `<section class="hero" aria-label="Latest review">
     <div class="tag">${tag}</div>
     <div class="hgrid">
-    ${box('j', 'Jill', f1(m.j), m.jq)}
+    ${box('j', 'Jill', fj(m), m.jq)}
     <div class="mid">${gallery(m, 'poster')}<h1>${esc(m.title)}</h1><div class="jc">JC SCORE <b>${avg(m)}</b></div><a class="btn" href="${url(m)}">Read both reviews →</a></div>
-    ${box('c', 'Cody', f1(m.c), m.cq)}
+    ${box('c', 'Cody', fc(m), m.cq)}
     </div>
   </section>`;
 }
@@ -257,7 +260,7 @@ for (const cat of Object.keys(CATEGORIES)) {
         const yl = list.filter((m) => m.year === y).sort((a, b) => rank(b) - rank(a) || b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
         return `<h2 class="yearhead" id="y${y}">${y}</h2>${tiles(yl, C.label)}
         <div class="tablewrap" style="margin-top:22px"><table><thead><tr><th>RK</th><th>${C.one.toUpperCase()}</th><th class="n">JILL</th><th class="n">CODY</th><th class="n">JC</th><th class="n">VERDICT</th></tr></thead>
-        <tbody>${yl.map((m, i) => `<tr><td>${i + 1}</td><td><a href="${url(m)}">${pic(m)}${esc(m.title)}</a></td><td class="n jt">${f1(m.j)}</td><td class="n ct">${f1(m.c)}</td><td class="n g">${avg(m)}</td><td class="n"><span class="pill">${verdict(m)}</span></td></tr>`).join('')}</tbody></table></div>`;
+        <tbody>${yl.map((m, i) => `<tr><td>${i + 1}</td><td><a href="${url(m)}">${pic(m)}${esc(m.title)}</a></td><td class="n jt">${fj(m)}</td><td class="n ct">${fc(m)}</td><td class="n g">${avg(m)}</td><td class="n"><span class="pill">${verdict(m)}</span></td></tr>`).join('')}</tbody></table></div>`;
       }).join('') : `<p class="empty">No ${lower} reviewed yet.</p>`}</section></div>` });
 
   // Ranked: one line per review, best first, year by year
@@ -265,7 +268,7 @@ for (const cat of Object.keys(CATEGORIES)) {
   const none = (m) => m.j === null && m.c === null;
   const rline = (m, i) => `<a class="rk${none(m) ? ' ns' : ''}" href="${url(m)}"><span class="n">${i + 1}</span>${pic(m, 'p', m.title + ' poster')}
     <span class="t"><b>${esc(m.title)}</b><span>${esc(m.kind)}${m.kind ? ' · ' : ''}${m.year}${both(m) || none(m) ? '' : ' · ' + verdict(m)}</span></span>
-    <span class="s j${m.j === null ? ' dim' : ''}" aria-label="Jill ${f1(m.j)}">${f1(m.j)}</span><span class="s c${m.c === null ? ' dim' : ''}" aria-label="Cody ${f1(m.c)}">${f1(m.c)}</span>
+    <span class="s j${m.j === null ? ' dim' : ''}" aria-label="Jill ${fj(m)}">${fj(m)}</span><span class="s c${m.c === null ? ' dim' : ''}" aria-label="Cody ${fc(m)}">${fc(m)}</span>
     <span class="s jc${both(m) ? '' : ' dim'}" aria-label="JC ${none(m) ? 'not scored yet' : f1(rank(m))}">${none(m) ? '–' : f1(rank(m))}</span>${none(m) ? '<span class="pill nsp">Not scored yet</span>' : ''}</a>`;
   emit({ pathname: `/${cat}/ranked/`, nav: cat, crumbs: [['Home', '/'], [C.label, `/${cat}/`], ['Ranked', `/${cat}/ranked/`]], title: `${C.label} ranked — ${SITE.name}`, description: `Every ${C.one} Jill and Cody have reviewed, ranked best to worst.`,
     body: subnav(cat, 'ranked') + `<div class="wrap"><section class="sec"><div class="head"><h1 style="font-size:44px">${C.label} ranked</h1><div class="chips">${yrs.map((y) => `<a href="#y${y}">${y}</a>`).join('')}</div></div>
@@ -290,10 +293,10 @@ for (const cat of Object.keys(CATEGORIES)) {
     const facts = isCruise ? [m.line && m.line !== m.title.split(':')[0] ? m.line : '', m.days ? m.days + '-day cruise' : '', String(m.year)].filter(Boolean).join(', ') : m.kind;
     const scored = m.j !== null || m.c !== null;
     emit({ pathname: url(m), nav: cat, noindex: thin(m), image: m.img, crumbs: [['Home', '/'], [C.label, `/${cat}/`], [m.title, url(m)]],
-      title: scored ? `${m.title} ${C.one} review: ${[m.j !== null && 'Jill ' + f1(m.j), m.c !== null && 'Cody ' + f1(m.c)].filter(Boolean).join(', ')} — ${SITE.name}` : `${m.title} ${C.one} review (coming soon) — ${SITE.name}`,
+      title: scored ? `${m.title} ${C.one} review: ${[m.j !== null && 'Jill ' + fj(m), m.c !== null && 'Cody ' + fc(m)].filter(Boolean).join(', ')} — ${SITE.name}` : `${m.title} ${C.one} review (coming soon) — ${SITE.name}`,
       description: `${m.title}${facts ? ' (' + facts + ')' : ''}: ` + (!scored ? `Jill and Cody's scores and full ${C.one} review are coming soon.` : both(m)
-        ? `Jill gives it ${f1(m.j)}/10 and Cody gives it ${f1(m.c)}/10, for a JC score of ${avg(m)}. ${verdict(m) === 'Agreed' ? 'They agreed.' : 'A split decision.'}`
-        : m.j === null ? `Cody gives it ${f1(m.c)}/10. Jill's score is coming soon.` : `Jill gives it ${f1(m.j)}/10. Cody's score is coming soon.`),
+        ? `Jill gives it ${fj(m)}/10 and Cody gives it ${fc(m)}/10, for a JC score of ${avg(m)}. ${verdict(m) === 'Agreed' ? 'They agreed.' : 'A split decision.'}`
+        : m.j === null ? `Cody gives it ${fc(m)}/10. ${m.skipJ ? 'Jill sat this one out.' : "Jill's score is coming soon."}` : `Jill gives it ${fj(m)}/10. ${m.skipC ? 'Cody sat this one out.' : "Cody's score is coming soon."}`),
       jsonld: thin(m) || !scored ? null : { '@context': 'https://schema.org', '@type': C.schema, name: isCruise ? `${m.title} cruise${m.ship && m.line ? ' on ' + m.ship + ' (' + m.line + ')' : ''}` : m.title, image: m.img ? SITE.url + m.img : undefined, url: abs(url(m)),
         category: isCruise ? 'Cruise' : undefined, brand: isCruise && m.line ? { '@type': 'Brand', name: m.line } : undefined,
         description: isCruise ? `${m.days ? m.days + '-day ' : ''}${m.line} cruise${m.ship ? ' aboard ' + m.ship : ''}, taken in ${m.year} and reviewed by Jill and Cody.` : undefined,
@@ -302,10 +305,10 @@ for (const cat of Object.keys(CATEGORIES)) {
       body: subnav(cat, null) + `<div class="wrap"><article class="sec"><div class="detail">${gallery(m)}<div class="info">
         <div class="cond" style="letter-spacing:4px;font-weight:700;color:var(--gold)">${C.one.toUpperCase()}${m.kind ? ' · ' + esc(m.kind).toUpperCase() : ''} · ${m.year} · ${verdict(m).toUpperCase()}</div>
         <h1>${esc(m.title)}${sampleTag(m)}</h1>
-        <div class="big"><div class="bj"><img class="av" src="/img/people/jill.webp" alt="" width="600" height="600"><span>JILL</span><b>${f1(m.j)}</b></div><div class="bc"><img class="av" src="/img/people/cody.webp" alt="" width="600" height="600"><span>CODY</span><b>${f1(m.c)}</b></div><div class="bb"><span>JC SCORE</span><b>${avg(m)}</b></div></div>
+        <div class="big"><div class="bj"><img class="av" src="/img/people/jill.webp" alt="" width="600" height="600"><span>JILL</span><b>${fj(m)}</b></div><div class="bc"><img class="av" src="/img/people/cody.webp" alt="" width="600" height="600"><span>CODY</span><b>${fc(m)}</b></div><div class="bb"><span>JC SCORE</span><b>${avg(m)}</b></div></div>
         ${vlogBar(m)}<div class="head"><h2>The breakdown</h2></div>${tape(m)}</div></div>
-        <div class="rev"><article><h3>Jill's review</h3>${m.jq ? `<p><strong>“${esc(m.jq)}”</strong></p>` : ''}${paragraphs(m.jr, 'Review coming soon.')}</article>
-          <article><h3>Cody's review</h3>${m.cq ? `<p><strong>“${esc(m.cq)}”</strong></p>` : ''}${paragraphs(m.cr, 'Review coming soon.')}</article></div></article></div>` + (new Set(m.gallery).size > 1 ? GALLERY_JS : '') });
+        <div class="rev"><article><h3>Jill's review</h3>${m.jq ? `<p><strong>“${esc(m.jq)}”</strong></p>` : ''}${paragraphs(m.jr, m.skipJ ? 'Jill sat this one out.' : 'Review coming soon.')}</article>
+          <article><h3>Cody's review</h3>${m.cq ? `<p><strong>“${esc(m.cq)}”</strong></p>` : ''}${paragraphs(m.cr, m.skipC ? 'Cody sat this one out.' : 'Review coming soon.')}</article></div></article></div>` + (new Set(m.gallery).size > 1 ? GALLERY_JS : '') });
   }
 }
 
@@ -318,7 +321,7 @@ fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallo
 // llms.txt: a plain-text guide to the site for AI assistants.
 {
   const cr = inCat('cruises'), days = cr.reduce((s, m) => s + m.days, 0);
-  const line = (m) => `- [${m.title}](${abs(url(m))}): ${[m.kind, String(m.year)].filter(Boolean).join(', ')}. ${[m.j !== null && 'Jill ' + f1(m.j) + '/10', m.c !== null && 'Cody ' + f1(m.c) + '/10', both(m) && 'JC score ' + avg(m) + '/10'].filter(Boolean).join(', ')}.`;
+  const line = (m) => `- [${m.title}](${abs(url(m))}): ${[m.kind, String(m.year)].filter(Boolean).join(', ')}. ${[m.j !== null && 'Jill ' + fj(m) + '/10', m.c !== null && 'Cody ' + fc(m) + '/10', both(m) && 'JC score ' + avg(m) + '/10'].filter(Boolean).join(', ')}.`;
   const sec = (cat) => { const l = byDate(inCat(cat)).filter((m) => !thin(m)); return l.length ? `## ${CATEGORIES[cat].label} reviews\n\n${l.map(line).join('\n')}\n` : ''; };
   fs.writeFileSync(path.join(OUT, 'llms.txt'), `# ${SITE.name}\n\n> ${SITE.description}\n\nJill and Cody are a married couple who review the cruises they have taken, the movies they have watched and the restaurants they have eaten at. Each of them gives every review their own score out of ten; the JC score is the average of the two. "Agreed" means the two scores are within two points; "Split" means they are further apart.\n\n## Sections\n\n- [Cruise reviews](${abs('/cruises/')}): ${cr.length} cruises, ${days} days at sea, ${new Set(cr.map((m) => m.line).filter(Boolean)).size} cruise lines. Each cruise is scored on Ship, Food, Ports and Value.\n- [All cruises by year](${abs('/cruises/all/')})\n- [Cruises ranked](${abs('/cruises/ranked/')})\n- [Movie reviews](${abs('/movies/')})\n- [Restaurant reviews](${abs('/restaurants/')})\n\n## Cruises taken\n\n${byDate(cr).map((m) => `- ${m.year}: ${m.title}${m.kind ? ' (' + m.kind + ')' : ''}`).join('\n')}\n\n${sec('cruises')}\n${sec('restaurants')}\n${sec('movies')}`);
 }

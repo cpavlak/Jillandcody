@@ -4,10 +4,11 @@
   "date": "2025-12-21",
   "image": "/img/restaurants/no-drama-burger.jpg",
   "cody_score": 10,
-  "cody_food": 10,
+  "cody_food": 9.5,
   "cody_service": 10,
-  "cody_atmosphere": 10,
-  "cody_value": 0,
+  "cody_atmosphere": 9,
+  "cody_value": 9,
   "cody_verdict": "",
-  "cody_review": "Oh my!!!\nThis burger was epic!\n\nOrder type: Dine in\nPrice per person: ฿200–300"
+  "cody_review": "The smash burger with the No Drama Burger sauce was one of the greatest things. Super hidden gem in Bangkok. Maybe it's not a hidden gem, but for me it was.\n\nOrder type: Dine in\nPrice per person: $10 or less",
+  "jill_skip": true
 }

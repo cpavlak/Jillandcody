@@ -344,9 +344,9 @@ for (const cat of Object.keys(CATEGORIES)) {
 // 404, robots and sitemap
 write('/404.html', page({ pathname: '/404.html', nav: '', noindex: true, title: `Page not found — ${SITE.name}`, description: 'That page does not exist.',
   body: '<div class="wrap"><section class="sec"><h1 style="font-size:60px">Page not found</h1><p class="empty"><a href="/">Back to the latest reviews</a></p></section></div>' }));
-// ---------- Perfect 10s: every review where one of us gave a perfect 10.0, oldest first ----------
+// ---------- Perfect 10s: every review where one of us gave a perfect 10.0, newest first ----------
 {
-  const tens = items.filter((m) => !m.sample && !m.draft && (m.j === 10 || m.c === 10)).sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title));
+  const tens = items.filter((m) => !m.sample && !m.draft && (m.j === 10 || m.c === 10)).sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
   const MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
   // One yellow banner per perfect 10, hanging from a gold rail, with red and blue tags for who gave the 10.
   const banner = (m) => `<a class="bn" href="${url(m)}" aria-label="${esc(m.title)}: ${m.j === 10 && m.c === 10 ? 'Jill and Cody both gave it a 10' : m.j === 10 ? 'Jill gave it a 10' : 'Cody gave it a 10'}">
@@ -358,10 +358,10 @@ write('/404.html', page({ pathname: '/404.html', nav: '', noindex: true, title: 
     <span class="bn-tags">${m.j === 10 ? '<i class="tj">JILL 10</i>' : ''}${m.c === 10 ? '<i class="tc">CODY 10</i>' : ''}</span></a>`;
   emit({ pathname: '/perfect-10s/', nav: 'perfect', crumbs: [['Home', '/'], ['Perfect 10s', '/perfect-10s/']], image: tens.length ? tens[tens.length - 1].img : '',
     title: `Perfect 10s: everything Jill and Cody scored 10 out of 10 — ${SITE.name}`,
-    description: `The ${tens.length} reviews where Jill or Cody gave a perfect 10 out of 10, in the order they happened.`,
+    description: `The ${tens.length} reviews where Jill or Cody gave a perfect 10 out of 10, newest first.`,
     jsonld: tens.length ? { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Perfect 10s', numberOfItems: tens.length, itemListElement: tens.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.title, url: abs(url(m)) })) } : null,
     body: `<div class="wrap"><section class="sec"><div class="head"><h1 style="font-size:44px">Perfect 10s</h1></div>
-      <p class="p10lede">Everything one of us scored a perfect 10 out of 10, in the order it happened.</p>
+      <p class="p10lede">Everything one of us scored a perfect 10 out of 10, most recent first.</p>
       ${tens.length ? `<div class="bn-wrap"><div class="bn-rail"></div><div class="bn-row">${tens.map(banner).join('')}</div></div>` : '<p class="empty">No perfect 10s yet.</p>'}</section></div>` });
 }
 

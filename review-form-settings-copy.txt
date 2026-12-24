@@ -31,7 +31,10 @@ content:
         label: "YouTube vlog link (optional; adds a Watch the vlog bar to this movie's page. A link with a start time, like ?t=855, starts the video there)"
         type: string
       - name: website
-        label: "Their website (optional; adds a Visit their website bar at the bottom of the page. Must start with https://)"
+        label: "Their website (optional; adds a Visit <company>'s website bar at the bottom of the page. Must start with https://)"
+        type: string
+      - name: website_name
+        label: "Company name for the website bar (optional; the bar reads Visit <name>'s website. Left empty it uses the title, or the cruise line)"
         type: string
       - name: website_logo
         label: "Their logo (optional; shown on the left of the Visit their website bar)"
@@ -137,7 +140,10 @@ content:
         label: "YouTube vlog link (optional; adds a Watch the vlog bar to this restaurant's page. A link with a start time, like ?t=855, starts the video there)"
         type: string
       - name: website
-        label: "Their website (optional; adds a Visit their website bar at the bottom of the page. Must start with https://)"
+        label: "Their website (optional; adds a Visit <company>'s website bar at the bottom of the page. Must start with https://)"
+        type: string
+      - name: website_name
+        label: "Company name for the website bar (optional; the bar reads Visit <name>'s website. Left empty it uses the title, or the cruise line)"
         type: string
       - name: website_logo
         label: "Their logo (optional; shown on the left of the Visit their website bar)"
@@ -279,7 +285,10 @@ content:
         label: "YouTube vlog link (optional; adds a Watch the vlog bar to this cruise's page)"
         type: string
       - name: website
-        label: "Their website (optional; adds a Visit their website bar at the bottom of the page. Must start with https://)"
+        label: "Their website (optional; adds a Visit <company>'s website bar at the bottom of the page. Must start with https://)"
+        type: string
+      - name: website_name
+        label: "Company name for the website bar (optional; the bar reads Visit <name>'s website. Left empty it uses the title, or the cruise line)"
         type: string
       - name: website_logo
         label: "Their logo (optional; shown on the left of the Visit their website bar)"

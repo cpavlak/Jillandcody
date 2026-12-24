@@ -24,6 +24,8 @@ const f1 = (n) => n === null ? '–' : n.toFixed(1);
 // Category scores (Story, Watch again...) left at 0 mean "not scored yet" and show as "–".
 const cf = (n) => n ? n.toFixed(1) : '–';
 const items = [];
+// Each cruise line's own website, used on its cruises unless a review gives its own link.
+const LINE_SITES = { 'Norwegian': 'https://www.ncl.com', 'Virgin Voyages': 'https://www.virginvoyages.com', 'Royal Caribbean': 'https://www.royalcaribbean.com', 'Carnival': 'https://www.carnival.com', 'Holland America': 'https://www.hollandamerica.com', 'Ritz-Carlton Yacht Collection': 'https://www.ritzcarltonyachtcollection.com', 'Princess': 'https://www.princess.com', 'MSC': 'https://www.msccruises.com' };
 for (const cat of Object.keys(CATEGORIES)) {
   const dir = path.join('content', cat);
   if (!fs.existsSync(dir)) continue;
@@ -52,8 +54,9 @@ for (const cat of Object.keys(CATEGORIES)) {
       // "Did not review": that person shows N/A and the other person's score stands on its own.
       skipJ: d.jill_skip === true && J === null, skipC: d.cody_skip === true && Cd === null,
       // Optional link to our YouTube vlog; shows a "Watch the vlog" bar on the review page.
+      websiteName: String(d.website_name || '').trim(),
       websiteLogo: /^\/img\/[\w\-./]+\.(png|jpe?g|webp|svg)$/i.test(String(d.website_logo || '').trim()) ? String(d.website_logo).trim() : '',
-      website: /^https:\/\/[^\s"'<>]+$/.test(String(d.website || '').trim()) ? String(d.website).trim() : '',
+      website: /^https:\/\/[^\s"'<>]+$/.test(String(d.website || '').trim()) ? String(d.website).trim() : (cat === 'cruises' && LINE_SITES[String(d.line || '').trim()]) || '',
       vlog: /^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(String(d.vlog || '').trim()) ? String(d.vlog).trim() : '',
       // Cruises only: length in days, cruise line and ship, used for the "days cruised" totals.
       days: Number.isFinite(Number(d.days)) ? Math.max(0, Math.round(Number(d.days))) : 0, line: String(d.line || ''), ship: String(d.ship || '')
@@ -137,8 +140,12 @@ function cruiseTotals(list) {
     ${SITE.countries_visited ? `<div class="tot"><b>${esc(SITE.countries_visited)}</b><span>Countries</span></div>` : ''}</div></section>`;
 }
 // Yellow slanted "Watch the vlog" bar, only for reviews that have a YouTube link.
-// A gold bar at the very bottom of a review that opens the place's own website in a new tab.
-const siteBar = (m) => m.website ? `<a class="vlog site" href="${esc(m.website)}" target="_blank" rel="noopener" aria-label="Visit the ${esc(m.title)} website">${m.websiteLogo ? `<img class="vl" src="${esc(m.websiteLogo)}" alt="${esc(m.title)} logo" loading="lazy">` : '<span class="vd"></span>'}<span class="vx"><small>${esc(m.website.replace(/^https:\/\/(www\.)?/, '').replace(/\/.*$/, ''))}</small><b>Visit their website</b></span><span class="vch" aria-hidden="true"><b>›</b><b>›</b><b>›</b></span></a>` : '';
+// A gold bar at the very bottom of a review that opens the company's own website in a new tab: "Visit <company>'s website".
+const siteBar = (m) => {
+  if (!m.website) return '';
+  const name = m.websiteName || (m.cat === 'cruises' && m.line) || m.title, own = name + (/s$/i.test(name) ? '’' : '’s');
+  return `<a class="vlog site" href="${esc(m.website)}" target="_blank" rel="noopener" aria-label="Visit ${esc(own)} website">${m.websiteLogo ? `<img class="vl" src="${esc(m.websiteLogo)}" alt="${esc(name)} logo" loading="lazy">` : '<span class="vd"></span>'}<span class="vx"><small>${esc(m.website.replace(/^https:\/\/(www\.)?/, '').replace(/\/.*$/, ''))}</small><b>Visit ${esc(own)} website</b></span><span class="vch" aria-hidden="true"><b>›</b><b>›</b><b>›</b></span></a>`;
+};
 const vlogBar = (m) => m.vlog ? `<a class="vlog" href="${esc(m.vlog)}" target="_blank" rel="noopener" aria-label="Watch our vlog of ${esc(m.title)} on YouTube"><span class="vd"></span><span class="vx"><small>On YouTube</small><b>Watch the vlog</b></span><span class="vch" aria-hidden="true"><b>›</b><b>›</b><b>›</b></span></a>` : '';
 // Plain-language facts about our cruising, for readers, search engines and AI assistants alike.
 function cruiseAbout(list) {

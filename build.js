@@ -147,6 +147,19 @@ function cruiseAbout(list) {
     <div class="qa">${qa.map(([q, a]) => `<div><h3>${esc(q)}</h3><p>${esc(a)}</p></div>`).join('')}</div></section>`,
     ld: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) } };
 }
+// Sorting on the scoreboard and ranked pages: tap JILL, CODY or JC to sort by that score, tap again to flip.
+// Nothing is highlighted until someone taps. Reviews without that score always sit at the bottom.
+const sortBtn = (key, label) => `<button class="sortb" type="button" data-sort="${key}" aria-label="Sort by ${label === 'JC' ? 'JC score' : label[0] + label.slice(1).toLowerCase() + "'s score"}">${label}</button>`;
+const SORT_JS = `<script>(function(){var k=null,d='d',names={j:"Jill's ",c:"Cody's ",jc:''};
+function num(r,key){var v=r.getAttribute('data-'+key);return v===''||v===null?NaN:parseFloat(v)}
+document.addEventListener('click',function(e){var b=e.target.closest('.sortb');if(!b)return;var key=b.getAttribute('data-sort');
+d=(k===key&&d==='d')?'a':'d';k=key;document.body.setAttribute('data-sorted',k);document.body.setAttribute('data-dir',d);
+document.querySelectorAll('.sortb').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-sort')===k?'true':'false')});
+document.querySelectorAll('[data-sortlist]').forEach(function(list){var rows=[].slice.call(list.children);
+rows.sort(function(a,b){var x=num(a,k),y=num(b,k);if(isNaN(x)&&isNaN(y))return a.getAttribute('data-i')-b.getAttribute('data-i');if(isNaN(x))return 1;if(isNaN(y))return -1;
+return (d==='d'?y-x:x-y)||a.getAttribute('data-i')-b.getAttribute('data-i')});
+rows.forEach(function(r,i){list.appendChild(r);var n=r.querySelector('[data-rk]');if(n)n.textContent=i+1})});
+document.querySelectorAll('.rkby').forEach(function(x){x.textContent=names[k]+(d==='d'?'best to worst':'worst to best')})})})();</script>`;
 function subnav(cat, view) {
   const link = (v, text) => `<a href="/${cat}/${v ? v + '/' : ''}"${view === v ? ' aria-current="page"' : ''}>${text}</a>`;
   return `<div class="sub"><div class="wrap">${link('', 'Latest review')}${link('scoreboard', 'Scoreboard')}${link('ranked', 'Ranked')}${link('all', 'All ' + CATEGORIES[cat].label.toLowerCase())}</div></div>`;
@@ -267,14 +280,14 @@ for (const cat of Object.keys(CATEGORIES)) {
       ${yrs.length ? yrs.map((y) => {
         const yl = list.filter((m) => m.year === y).sort((a, b) => rank(b) - rank(a) || b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
         return `<h2 class="yearhead" id="y${y}">${y}</h2>${tiles(yl, C.label)}
-        <div class="tablewrap" style="margin-top:22px"><table><thead><tr><th>RK</th><th>${C.one.toUpperCase()}</th><th class="n">JILL</th><th class="n">CODY</th><th class="n">JC</th><th class="n">VERDICT</th></tr></thead>
-        <tbody>${yl.map((m, i) => `<tr><td>${i + 1}</td><td><a href="${url(m)}">${pic(m)}${esc(m.title)}</a></td><td class="n jt">${fj(m)}</td><td class="n ct">${fc(m)}</td><td class="n g">${avg(m)}</td><td class="n"><span class="pill">${verdict(m)}</span></td></tr>`).join('')}</tbody></table></div>`;
-      }).join('') : `<p class="empty">No ${lower} reviewed yet.</p>`}</section></div>` });
+        <div class="tablewrap" style="margin-top:22px"><table><thead><tr><th>RK</th><th>${C.one.toUpperCase()}</th><th class="n">${sortBtn('j', 'JILL')}</th><th class="n">${sortBtn('c', 'CODY')}</th><th class="n">${sortBtn('jc', 'JC')}</th><th class="n">VERDICT</th></tr></thead>
+        <tbody data-sortlist>${yl.map((m, i) => `<tr data-i="${i}" data-j="${m.j ?? ''}" data-c="${m.c ?? ''}" data-jc="${avg(m) === '–' ? '' : avg(m)}"><td data-rk>${i + 1}</td><td><a href="${url(m)}">${pic(m)}${esc(m.title)}</a></td><td class="n jt">${fj(m)}</td><td class="n ct">${fc(m)}</td><td class="n g">${avg(m)}</td><td class="n"><span class="pill">${verdict(m)}</span></td></tr>`).join('')}</tbody></table></div>`;
+      }).join('') : `<p class="empty">No ${lower} reviewed yet.</p>`}</section></div>` + SORT_JS });
 
   // Ranked: one line per review, best first, year by year
   const byRank = (a, b) => rank(b) - rank(a) || b.date.localeCompare(a.date) || a.title.localeCompare(b.title);
   const none = (m) => m.j === null && m.c === null;
-  const rline = (m, i) => `<a class="rk${none(m) ? ' ns' : ''}" href="${url(m)}"><span class="n">${i + 1}</span>${pic(m, 'p', m.title + ' poster')}
+  const rline = (m, i) => `<a class="rk${none(m) ? ' ns' : ''}" href="${url(m)}" data-i="${i}" data-j="${m.j ?? ''}" data-c="${m.c ?? ''}" data-jc="${none(m) ? '' : rank(m)}"><span class="n" data-rk>${i + 1}</span>${pic(m, 'p', m.title + ' poster')}
     <span class="t"><b>${esc(m.title)}</b><span>${esc(m.kind)}${m.kind ? ' · ' : ''}${m.year}${both(m) || none(m) ? '' : ' · ' + verdict(m)}</span></span>
     <span class="s j${m.j === null ? ' dim' : ''}" aria-label="Jill ${fj(m)}">${fj(m)}</span><span class="s c${m.c === null ? ' dim' : ''}" aria-label="Cody ${fc(m)}">${fc(m)}</span>
     <span class="s jc${both(m) ? '' : ' dim'}" aria-label="JC ${none(m) ? 'not scored yet' : f1(rank(m))}">${none(m) ? '–' : f1(rank(m))}</span>${none(m) ? '<span class="pill nsp">Not scored yet</span>' : ''}</a>`;
@@ -282,10 +295,10 @@ for (const cat of Object.keys(CATEGORIES)) {
     body: subnav(cat, 'ranked') + `<div class="wrap"><section class="sec"><div class="head"><h1 style="font-size:44px">${C.label} ranked</h1><div class="chips">${yrs.map((y) => `<a href="#y${y}">${y}</a>`).join('')}</div></div>
       ${yrs.length ? yrs.map((y) => {
         const yl = list.filter((m) => m.year === y).sort(byRank);
-        return `<h2 class="yearhead" id="y${y}">${y} · best to worst · ${yl.length} ${yl.length === 1 ? C.one : lower}</h2>
-        <div class="rkhead" aria-hidden="true"><span>#</span><span></span><span>${C.one.toUpperCase()}</span><span>JILL</span><span>CODY</span><span>JC</span></div>
-        <div class="rklist">${yl.map(rline).join('')}</div>`;
-      }).join('') : `<p class="empty">No ${lower} reviewed yet.</p>`}</section></div>` });
+        return `<h2 class="yearhead" id="y${y}">${y} · <span class="rkby">best to worst</span> · ${yl.length} ${yl.length === 1 ? C.one : lower}</h2>
+        <div class="rkhead"><span>#</span><span></span><span>${C.one.toUpperCase()}</span><span class="sl">Sort by</span><span class="sb">${sortBtn('j', 'JILL')}</span><span class="sb">${sortBtn('c', 'CODY')}</span><span class="sb">${sortBtn('jc', 'JC')}</span></div>
+        <div class="rklist" data-sortlist>${yl.map(rline).join('')}</div>`;
+      }).join('') : `<p class="empty">No ${lower} reviewed yet.</p>`}</section></div>` + SORT_JS });
 
   // All, grouped by year
   emit({ pathname: `/${cat}/all/`, nav: cat, crumbs: [['Home', '/'], [C.label, `/${cat}/`], [`All ${lower}`, `/${cat}/all/`]],

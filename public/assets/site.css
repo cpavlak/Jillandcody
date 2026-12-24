@@ -201,3 +201,15 @@ legend{font:italic 800 26px 'Barlow Condensed',sans-serif;text-transform:upperca
 .mid .gal.poster .gal-track img{object-fit:cover}
 .mid .gal.poster .gal-btn{width:40px;height:40px;font-size:30px}.mid .gal.poster .gal-btn.prev{left:8px}.mid .gal.poster .gal-btn.next{right:8px}
 @media (max-width:640px){.mid .gal.poster .gal-btn{width:34px;height:34px;font-size:26px}.mid .gal.poster .gal-n{font-size:13px;padding:2px 8px}}
+
+/* Sort by Jill, Cody or JC on the scoreboard and ranked pages. Highlights appear only after a heading is tapped. */
+.sortb{appearance:none;background:none;border:0;margin:0;padding:4px 6px;font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;white-space:nowrap}
+.sortb::after{content:' \2195';opacity:.45}.sortb:hover{color:#fff}.sortb:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+body[data-sorted="j"] .sortb[data-sort="j"]{color:#ff7a6b}body[data-sorted="c"] .sortb[data-sort="c"]{color:#5aa2ff}body[data-sorted="jc"] .sortb[data-sort="jc"]{color:var(--gold)}
+body[data-sorted="j"][data-dir="d"] .sortb[data-sort="j"]::after,body[data-sorted="c"][data-dir="d"] .sortb[data-sort="c"]::after,body[data-sorted="jc"][data-dir="d"] .sortb[data-sort="jc"]::after{content:' \25BC';opacity:1}
+body[data-sorted="j"][data-dir="a"] .sortb[data-sort="j"]::after,body[data-sorted="c"][data-dir="a"] .sortb[data-sort="c"]::after,body[data-sorted="jc"][data-dir="a"] .sortb[data-sort="jc"]::after{content:' \25B2';opacity:1}
+body[data-sorted="j"] td.jt{background:rgba(255,83,64,.16)}body[data-sorted="c"] td.ct{background:rgba(47,123,255,.18)}body[data-sorted="jc"] td.g{background:rgba(255,225,77,.13)}
+body[data-sorted="j"] .rk .s.j,body[data-sorted="c"] .rk .s.c,body[data-sorted="jc"] .rk .s.jc{box-shadow:0 0 0 3px #fff}
+.rkhead .sl{display:none}.rkhead .sb{text-align:center}
+@media (max-width:700px){.rkhead{display:flex;align-items:center;gap:6px;padding:0 0 10px}.rkhead span{display:none}.rkhead .sl,.rkhead .sb{display:block}.rkhead .sl{margin-right:4px}.rkhead .sortb{border:1.5px solid var(--line);padding:6px 10px}
+body[data-sorted="j"] .rkhead .sortb[data-sort="j"],body[data-sorted="c"] .rkhead .sortb[data-sort="c"],body[data-sorted="jc"] .rkhead .sortb[data-sort="jc"]{border-color:currentColor}}

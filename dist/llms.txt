@@ -54,6 +54,7 @@ Jill and Cody are a married couple who review the cruises they have taken, the m
 
 ## Restaurants reviews
 
+- [Little Miss BBQ](https://jillandcody.com/restaurants/little-miss-bbq/): Phoenix, AZ, 2026. Jill 10.0/10.
 - [Forty1](https://jillandcody.com/restaurants/forty1/): Sedona, AZ, 2026. Cody 10.0/10.
 - [Catch](https://jillandcody.com/restaurants/catch/): Scottsdale, AZ, 2026. Cody 10.0/10.
 - [Hokkaido Japanese & Ramen](https://jillandcody.com/restaurants/hokkaido-japanese-and-ramen/): Southampton, UK, 2025. Cody 10.0/10.

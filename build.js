@@ -36,7 +36,9 @@ for (const cat of Object.keys(CATEGORIES)) {
       img: d.image ? String(d.image) : '', gallery: (Array.isArray(d.gallery) ? d.gallery : []).map((g) => String(g && typeof g === 'object' ? g.photo || '' : g)).filter(Boolean), j: score(d.jill_score), c: score(d.cody_score),
       rows: CATEGORIES[cat].rows.map(([key]) => [score(d['jill_' + key]), score(d['cody_' + key])]),
       jq: String(d.jill_verdict || ''), cq: String(d.cody_verdict || ''), jr: String(d.jill_review || ''), cr: String(d.cody_review || ''),
-      sample: d.sample === true
+      sample: d.sample === true,
+      // Cruises only: length in days, cruise line and ship, used for the "days cruised" totals.
+      days: Number.isFinite(Number(d.days)) ? Math.max(0, Math.round(Number(d.days))) : 0, line: String(d.line || ''), ship: String(d.ship || '')
     });
   }
 }
@@ -48,7 +50,7 @@ const both = (m) => m.j !== null && m.c !== null;
 const avg = (m) => both(m) ? r1((m.j + m.c) / 2) : '–';
 // Ranking key: the JC score, or the one score there is while the other is pending.
 const rank = (m) => both(m) ? (m.j + m.c) / 2 : (m.j ?? m.c ?? 0);
-const verdict = (m) => !both(m) ? (m.j === null ? 'Awaiting Jill' : 'Awaiting Cody') : Math.abs(m.j - m.c) <= 2 ? 'Agreed' : 'Split';
+const verdict = (m) => m.j === null && m.c === null ? 'Not scored yet' : !both(m) ? (m.j === null ? 'Awaiting Jill' : 'Awaiting Cody') : Math.abs(m.j - m.c) <= 2 ? 'Agreed' : 'Split';
 // Newest first; reviews on the same day show the highest score first.
 const byDate = (list) => [...list].sort((a, b) => b.date.localeCompare(a.date) || rank(b) - rank(a) || a.title.localeCompare(b.title));
 const inCat = (cat) => items.filter((m) => m.cat === cat);
@@ -97,6 +99,19 @@ function tiles(list, noun) {
     <div class="tile"><b>${split}</b><span>Split</span></div>
     <div class="tile" style="border-color:var(--jill)"><b>${mean(list, 'j')}</b><span>Jill's average</span></div>
     <div class="tile" style="border-color:var(--cody)"><b>${mean(list, 'c')}</b><span>Cody's average</span></div></div>`;
+}
+// Cruises: lifetime totals across the top of the cruises page, added up from each cruise's "days" field.
+function cruiseTotals(list) {
+  const days = list.reduce((s, m) => s + m.days, 0);
+  if (!days) return '';
+  const uniq = (key) => new Set(list.map((m) => m[key]).filter(Boolean)).size;
+  const longest = Math.max(...list.map((m) => m.days));
+  return `<section class="totals" aria-label="Cruise totals"><div class="wrap">
+    <div class="tot main"><b>${days}</b><span>Total days cruised</span></div>
+    <div class="tot"><b>${list.length}</b><span>Cruises</span></div>
+    <div class="tot"><b>${uniq('line')}</b><span>Cruise lines</span></div>
+    <div class="tot"><b>${uniq('ship')}</b><span>Named ships</span></div>
+    <div class="tot"><b>${longest}</b><span>Longest, in days</span></div></div></section>`;
 }
 function subnav(cat, view) {
   const link = (v, text) => `<a href="/${cat}/${v ? v + '/' : ''}"${view === v ? ' aria-current="page"' : ''}>${text}</a>`;
@@ -186,7 +201,7 @@ for (const cat of Object.keys(CATEGORIES)) {
   const latest = list[0];
   const thisYear = latest ? list.filter((m) => m.year === latest.year) : [];
   emit({ pathname: `/${cat}/`, nav: cat, title: `${C.label} reviews — ${SITE.name}`, description: `Every ${C.one} Jill and Cody have reviewed, each scored out of ten by both of them.`, image: latest && latest.img,
-    body: subnav(cat, '') + (latest ? hero(latest, 'LATEST ' + C.one.toUpperCase() + ' REVIEW') + `<div class="wrap"><section class="sec"><div class="cols">
+    body: subnav(cat, '') + (cat === 'cruises' ? cruiseTotals(list) : '') + (latest ? hero(latest, 'LATEST ' + C.one.toUpperCase() + ' REVIEW') + `<div class="wrap"><section class="sec"><div class="cols">
       <div class="a"><div class="head"><h2>The fight card</h2><a href="${url(latest)}">Full review</a></div>${tape(latest)}
         <div class="head" style="margin-top:40px"><h2>${latest.year} ${lower}</h2><a href="/${cat}/scoreboard/">Scoreboard</a></div>${tiles(thisYear, C.label)}</div>
       <div class="b"><div class="head"><h2>Recent ${lower}</h2><a href="/${cat}/all/">All ${lower}</a></div>${list.slice(1, 6).map(row).join('') || '<p class="empty">Only one review so far.</p>'}</div>

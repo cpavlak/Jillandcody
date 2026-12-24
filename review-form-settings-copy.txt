@@ -196,6 +196,17 @@ content:
       - name: kind
         label: "Cruise line or region"
         type: string
+      - name: line
+        label: "Cruise line (for the totals at the top of the cruises page)"
+        type: string
+      - name: ship
+        label: "Ship name"
+        type: string
+      - name: days
+        label: "Length in days (adds to Total days cruised)"
+        type: number
+        options:
+          min: 0
       - name: date
         label: "Review date (sets the year it is filed under)"
         type: date

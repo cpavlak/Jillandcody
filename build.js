@@ -340,9 +340,7 @@ for (const cat of Object.keys(CATEGORIES)) {
     const boxes = (l) => `<span class="lps j${l.j === null ? ' dim' : ''}" aria-label="Jill ${s1(l.j)}">${s1(l.j)}</span><span class="lps c${l.c === null ? ' dim' : ''}" aria-label="Cody ${s1(l.c)}">${s1(l.c)}</span>`;
     const pc = (l, i) => `<div class="lpc${i === 0 ? ' first' : ''}"><span class="lpn">#${i + 1}</span>${lg(l)}<span class="lpt"><b>${esc(l.name)}</b><span>${meta(l)}</span></span><span class="lpbig" aria-label="JC ${s1(l.jc)}">${s1(l.jc)}</span><span class="lpjc">${boxes(l)}<span class="lps jc" aria-hidden="true">${s1(l.jc)}</span></span></div>`;
     const top = L.slice(0, 3), order = top.length === 3 ? [1, 0, 2] : top.map((_, i) => i);
-    return `<h2 class="yearhead" id="lines">Best to worst · ${L.length} line${L.length === 1 ? '' : 's'} scored</h2>
-      <p class="lpnote">Each line's score is the average of every cruise we have scored on it.</p>
-      <div class="lpod n${top.length}">${order.map((i) => pc(top[i], i)).join('')}</div>
+    return `<div class="lpod n${top.length}">${order.map((i) => pc(top[i], i)).join('')}</div>
       ${L.slice(3).map((l, i) => `<div class="lpr"><span class="lpn">${i + 4}</span>${lg(l)}<span class="lpt"><b>${esc(l.name)}</b><span>${meta(l)}</span></span>${boxes(l)}<span class="lps jc">${s1(l.jc)}</span></div>`).join('')}
       ${U.length ? `<h2 class="yearhead lpu">Not scored yet · ${U.length} line${U.length === 1 ? '' : 's'}</h2>` + U.map((l) => `<div class="lpr ns"><span class="lpn">–</span>${lg(l)}<span class="lpt"><b>${esc(l.name)}</b><span>${meta(l)}</span></span>${boxes(l)}<span class="lps jc dim">–</span></div>`).join('') : ''}`;
   };

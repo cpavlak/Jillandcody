@@ -216,8 +216,7 @@ function page({ pathname, title, description, nav, body, image, jsonld, noindex,
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="impact-site-verification" value="d68950a8-266c-4a46-9035-8ee34cee5ec8">
+<meta name="viewport" content="width=device-width, initial-scale=1">${pathname === '/' ? '\n<meta name="impact-site-verification" value="d68950a8-266c-4a46-9035-8ee34cee5ec8">' : ''}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(canonical)}">

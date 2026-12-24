@@ -337,3 +337,7 @@ body[data-sorted="j"] .tablewrap td.jt{background:#d9361f;box-shadow:0 0 0 2px #
 .lpr{grid-template-columns:24px 34px minmax(0,1fr) 44px 44px 48px;gap:7px;padding:8px}.lpr .lpn{font-size:24px}.lpr .lpl{width:34px;height:34px}.lpr .lpt b{font-size:16px}.lpr .lpt span{display:none}.lpr .lps{font-size:20px}
 }
 @media (max-width:600px){.sub .wrap:has(a:nth-child(5)){gap:8px}.sub .wrap:has(a:nth-child(5)) a{font-size:clamp(10.5px,3.15vw,18px);letter-spacing:0}}
+
+.lpu{margin-top:34px}.lpr.ns .lpn{opacity:.45}
+@media(max-width:700px){.lpr.ns .lpt span{display:block;font-size:11px}}
+@media(max-width:700px){.lpr.ns{grid-template-columns:24px 38px minmax(0,1fr)}.lpr.ns .lps{display:none}.lpr.ns .lpl{width:38px;height:38px}.lpr.ns .lpt b{font-size:19px}.lpr.ns .lpt span{font-size:12px}}

@@ -10,5 +10,9 @@
   "cody_value": 9,
   "cody_verdict": "",
   "cody_review": "The smash burger with the No Drama Burger sauce was one of the greatest things. Super hidden gem in Bangkok. Maybe it's not a hidden gem, but for me it was.\n\nOrder type: Dine in\nPrice per person: $10 or less",
-  "jill_skip": true
+  "jill_skip": true,
+  "gallery": [
+    "/img/restaurants/no-drama-burger-sign.jpg",
+    "/img/restaurants/no-drama-burger-burger.jpg"
+  ]
 }

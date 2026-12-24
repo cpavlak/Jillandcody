@@ -296,3 +296,13 @@ body[data-sorted="j"] .tablewrap td.jt{background:#d9361f;box-shadow:0 0 0 2px #
 @media (max-width:640px){.vlog.site .vx b{font-size:clamp(20px,6vw,30px)}}
 .vlog.site .vl{object-fit:contain;padding:3px}
 @media (max-width:640px){.vlog.site .vl{max-width:34%;height:auto;max-height:58px}}
+
+/* Website link: under the photo on wide screens (fitted to the photo's width), at the bottom of the page on phones and tablets */
+.leftcol{flex:none;display:flex;flex-direction:column;gap:22px;max-width:100%}
+.leftcol>img,.leftcol>.ph{width:320px;max-width:100%;aspect-ratio:2/3;object-fit:cover;border:6px solid #fff}
+.vlog.site.side{margin:0 6px;padding:10px 16px;gap:14px;width:0;min-width:calc(100% - 12px)}
+.vlog.site.side .vl{height:66px;max-width:40%;object-fit:contain}
+.vlog.site.side .vx b{font-size:26px;white-space:normal}
+.vlog.site.side .vch{display:none}
+.vlog.site.btm{display:none}
+@media (max-width:940px){.leftcol{display:contents}.leftcol>img,.leftcol>.ph,.leftcol>.gal{align-self:flex-start}.vlog.site.side{display:none}.vlog.site.btm{display:flex}}

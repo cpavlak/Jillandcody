@@ -143,10 +143,10 @@ function cruiseTotals(list) {
 }
 // Yellow slanted "Watch the vlog" bar, only for reviews that have a YouTube link.
 // A gold bar at the very bottom of a review that opens the company's own website in a new tab: "Visit <company>'s website".
-const siteBar = (m) => {
+const siteBar = (m, where) => {
   if (!m.website) return '';
   const name = m.websiteName || (m.cat === 'cruises' && m.line) || m.title, own = name + (/s$/i.test(name) ? '’' : '’s');
-  return `<a class="vlog site" href="${esc(m.website)}" target="_blank" rel="noopener" aria-label="Visit ${esc(own)} website">${m.websiteLogo ? `<img class="vl" src="${esc(m.websiteLogo)}" alt="${esc(name)} logo" loading="lazy">` : '<span class="vd"></span>'}<span class="vx"><small>${esc(m.website.replace(/^https:\/\/(www\.)?/, '').replace(/\/.*$/, ''))}</small><b>Visit ${esc(own)} website</b></span><span class="vch" aria-hidden="true"><b>›</b><b>›</b><b>›</b></span></a>`;
+  return `<a class="vlog site ${where}" href="${esc(m.website)}" target="_blank" rel="noopener" aria-label="Visit ${esc(own)} website">${m.websiteLogo ? `<img class="vl" src="${esc(m.websiteLogo)}" alt="${esc(name)} logo" loading="lazy">` : '<span class="vd"></span>'}<span class="vx"><small>${esc(m.website.replace(/^https:\/\/(www\.)?/, '').replace(/\/.*$/, ''))}</small><b>Visit ${esc(own)} website</b></span><span class="vch" aria-hidden="true"><b>›</b><b>›</b><b>›</b></span></a>`;
 };
 const vlogBar = (m) => m.vlog ? `<a class="vlog" href="${esc(m.vlog)}" target="_blank" rel="noopener" aria-label="Watch our vlog of ${esc(m.title)} on YouTube"><span class="vd"></span><span class="vx"><small>On YouTube</small><b>Watch the vlog</b></span><span class="vch" aria-hidden="true"><b>›</b><b>›</b><b>›</b></span></a>` : '';
 // Plain-language facts about our cruising, for readers, search engines and AI assistants alike.
@@ -344,13 +344,13 @@ for (const cat of Object.keys(CATEGORIES)) {
         description: isCruise ? `${m.days ? m.days + '-day ' : ''}${m.line} cruise${m.ship ? ' aboard ' + m.ship : ''}, taken in ${m.year} and reviewed by Jill and Cody.` : undefined,
         aggregateRating: both(m) ? { '@type': 'AggregateRating', ratingValue: Number(avg(m)), bestRating: 10, worstRating: 0, reviewCount: 2 } : undefined,
         review: [m.j !== null && reviewLd('Jill', m.j, m.jr), m.c !== null && reviewLd('Cody', m.c, m.cr)].filter(Boolean) },
-      body: subnav(cat, null) + `<div class="wrap"><article class="sec"><div class="detail">${gallery(m)}<div class="info">
+      body: subnav(cat, null) + `<div class="wrap"><article class="sec"><div class="detail">${m.website ? `<div class="leftcol">${gallery(m)}${siteBar(m, 'side')}</div>` : gallery(m)}<div class="info">
         <div class="cond" style="letter-spacing:4px;font-weight:700;color:var(--gold)">${C.one.toUpperCase()}${m.kind ? ' · ' + esc(m.kind).toUpperCase() : ''} · ${m.year} · ${verdict(m).toUpperCase()}</div>
         <h1>${esc(m.title)}${sampleTag(m)}</h1>${!m.sample && !m.draft && (m.j === 10 || m.c === 10) ? '<a class="p10b" href="/perfect-10s/"><b>★</b><span>Perfect 10</span></a>' : ''}
         <div class="big"><div class="bj"><img class="av" src="/img/people/jill.webp" alt="" width="600" height="600"><span>JILL</span><b>${fj(m)}</b></div><div class="bc"><img class="av" src="/img/people/cody.webp" alt="" width="600" height="600"><span>CODY</span><b>${fc(m)}</b></div><div class="bb${avg(m) === '10.0' && !m.sample && !m.draft ? ' star' : ''}"><span>JC SCORE</span><b>${avg(m)}</b></div></div>
         ${vlogBar(m)}<div class="head"><h2>The breakdown</h2></div>${tape(m)}</div></div>
         <div class="rev"><article><h3>Jill's review</h3>${m.jq ? `<p><strong>“${esc(m.jq)}”</strong></p>` : ''}${paragraphs(m.jr, m.skipJ ? 'Jill sat this one out.' : 'Review coming soon.')}</article>
-          <article><h3>Cody's review</h3>${m.cq ? `<p><strong>“${esc(m.cq)}”</strong></p>` : ''}${paragraphs(m.cr, m.skipC ? 'Cody sat this one out.' : 'Review coming soon.')}</article></div>${siteBar(m)}</article></div>` + (new Set(m.gallery).size > 1 ? GALLERY_JS : '') });
+          <article><h3>Cody's review</h3>${m.cq ? `<p><strong>“${esc(m.cq)}”</strong></p>` : ''}${paragraphs(m.cr, m.skipC ? 'Cody sat this one out.' : 'Review coming soon.')}</article></div>${siteBar(m, 'btm')}</article></div>` + (new Set(m.gallery).size > 1 ? GALLERY_JS : '') });
   }
 }
 

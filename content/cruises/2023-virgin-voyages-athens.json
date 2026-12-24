@@ -2,7 +2,7 @@
   "title": "Virgin Voyages: Athens",
   "kind": "15 days",
   "line": "Virgin Voyages",
-  "ship": "",
+  "ship": "Resilient Lady",
   "days": 15,
   "number": 22,
   "date": "2023-01-05",
@@ -10,5 +10,7 @@
   "jill_verdict": "",
   "cody_verdict": "",
   "jill_review": "",
-  "cody_review": ""
+  "cody_review": "",
+  "route": "/img/cruises/resilient-lady-athens-2023/route.mp4",
+  "sailed": "2023-10-22"
 }

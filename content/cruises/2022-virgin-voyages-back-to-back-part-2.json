@@ -2,7 +2,7 @@
   "title": "Virgin Voyages: Back-to-back, part 2",
   "kind": "RockStar · 5 days",
   "line": "Virgin Voyages",
-  "ship": "",
+  "ship": "Scarlet Lady",
   "days": 5,
   "number": 13,
   "date": "2022-01-04",
@@ -10,5 +10,6 @@
   "jill_verdict": "",
   "cody_verdict": "",
   "jill_review": "",
-  "cody_review": ""
+  "cody_review": "",
+  "sailed": "2022-03-13"
 }

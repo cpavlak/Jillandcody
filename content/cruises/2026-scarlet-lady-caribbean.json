@@ -7,8 +7,8 @@
   "number": 36,
   "date": "2026-01-01",
   "image": "/img/cruises/scarlet-lady-2026/cover.jpg",
-  "jill_verdict": "",
-  "cody_verdict": "",
+  "jill_verdict": "Test score (placeholder)",
+  "cody_verdict": "Test score (placeholder)",
   "jill_review": "",
   "cody_review": "",
   "gallery": [
@@ -18,5 +18,15 @@
     "/img/cruises/scarlet-lady-2026/atv-excursion.jpg",
     "/img/cruises/scarlet-lady-2026/costume-night.jpg",
     "/img/cruises/scarlet-lady-2026/mirror-room.jpg"
-  ]
+  ],
+  "jill_score": 8.5,
+  "cody_score": 9.0,
+  "jill_ship": 9,
+  "cody_ship": 9.5,
+  "jill_food": 8,
+  "cody_food": 8.5,
+  "jill_ports": 7.5,
+  "cody_ports": 8,
+  "jill_value": 8.5,
+  "cody_value": 9
 }

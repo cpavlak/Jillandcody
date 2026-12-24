@@ -306,3 +306,8 @@ body[data-sorted="j"] .tablewrap td.jt{background:#d9361f;box-shadow:0 0 0 2px #
 .vlog.site.side .vch{display:none}
 .vlog.site.btm{display:none}
 @media (max-width:940px){.leftcol{display:contents}.leftcol>img,.leftcol>.ph,.leftcol>.gal{align-self:flex-start}.vlog.site.side{display:none}.vlog.site.btm{display:flex}}
+
+/* Cruise line logo badge, top right of cruise cards */
+.card .lb{position:absolute;right:8px;top:8px;width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.5);overflow:hidden;z-index:2}
+.card .lb.dk{background:#000033}
+.card .lb img{position:absolute;inset:15%;width:70%;height:70%;object-fit:contain}

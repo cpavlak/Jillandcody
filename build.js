@@ -127,7 +127,7 @@ function tape(m) {
 }
 const row = (m) => `<a class="row" href="${url(m)}">${pic(m)}<span class="t"><b>${esc(m.title)}</b><span>${esc(m.kind)}${m.kind ? ' · ' : ''}${m.year}</span></span>
   <span class="pill">${verdict(m)}</span><span class="sc" aria-label="Jill ${fj(m)}, Cody ${fc(m)}"><span class="sj">${fj(m)}</span><span class="scd">${fc(m)}</span></span></a>`;
-const card = (m) => `<a class="card" href="${url(m)}">${pic(m)}<span class="yr">${m.year}</span><span class="cap"><b>${esc(m.title)}</b><i>${both(m) ? avg(m) : `<span class="${m.j === null ? 'ct' : 'jt'}">${f1(m.j ?? m.c)}</span>`}</i></span></a>`;
+const card = (m) => `<a class="card" href="${url(m)}">${pic(m)}${m.cat === 'cruises' && m.websiteLogo ? `<span class="lb${/msc\.png$/.test(m.websiteLogo) ? ' dk' : ''}"><img src="${esc(m.websiteLogo)}" alt="" loading="lazy"></span>` : ''}<span class="yr">${m.year}</span><span class="cap"><b>${esc(m.title)}</b><i>${both(m) ? avg(m) : `<span class="${m.j === null ? 'ct' : 'jt'}">${f1(m.j ?? m.c)}</span>`}</i></span></a>`;
 function tiles(list, noun) {
   const agreed = list.filter((m) => verdict(m) === 'Agreed').length;
   const split = list.filter((m) => verdict(m) === 'Split').length;

@@ -230,7 +230,7 @@ ${lds.map((ld) => `<script type="application/ld+json">${JSON.stringify(ld).repla
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="/">Jill <span>&amp;</span> Cody <small>reviews</small></a>
-  <nav class="nav" aria-label="Main">${Object.keys(CATEGORIES).map(navLink).join('')}</nav>
+  <nav class="nav" aria-label="Main">${Object.keys(CATEGORIES).map(navLink).join('')}<a class="l p10" href="/perfect-10s/"${nav === 'perfect' ? ' aria-current="page"' : ''}>Perfect 10s</a></nav>
 </div></header>
 <main>${body}</main>
 <footer class="foot"><div class="wrap">© ${new Date().getFullYear()} ${esc(SITE.name)}. Every score is out of ten. <a href="https://www.instagram.com/jillandcody" target="_blank" rel="noopener">Contact us via Instagram</a></div></footer>
@@ -344,6 +344,22 @@ for (const cat of Object.keys(CATEGORIES)) {
 // 404, robots and sitemap
 write('/404.html', page({ pathname: '/404.html', nav: '', noindex: true, title: `Page not found — ${SITE.name}`, description: 'That page does not exist.',
   body: '<div class="wrap"><section class="sec"><h1 style="font-size:60px">Page not found</h1><p class="empty"><a href="/">Back to the latest reviews</a></p></section></div>' }));
+// ---------- Perfect 10s: every review where one of us gave a perfect 10.0, oldest first ----------
+{
+  const tens = items.filter((m) => !m.sample && !m.draft && (m.j === 10 || m.c === 10)).sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title));
+  const who = (m) => m.j === 10 && m.c === 10 ? 'Jill & Cody both gave it a 10' : m.j === 10 ? "Jill's 10" : "Cody's 10";
+  const line = (m, i) => `<a class="rk p10row" href="${url(m)}"><span class="n">${i + 1}</span>${pic(m, 'p', m.title)}
+    <span class="t"><b>${esc(m.title)}</b><span>${esc(CATEGORIES[m.cat].one[0].toUpperCase() + CATEGORIES[m.cat].one.slice(1))}${m.kind ? ' · ' + esc(m.kind) : ''} · ${m.year}</span></span>
+    <span class="pill p10who${m.j === 10 && m.c === 10 ? ' both' : ''}">${esc(who(m))}</span></a>`;
+  emit({ pathname: '/perfect-10s/', nav: 'perfect', crumbs: [['Home', '/'], ['Perfect 10s', '/perfect-10s/']], image: tens.length ? tens[tens.length - 1].img : '',
+    title: `Perfect 10s: everything Jill and Cody scored 10 out of 10 — ${SITE.name}`,
+    description: `The ${tens.length} reviews where Jill or Cody gave a perfect 10 out of 10, in the order they happened.`,
+    jsonld: tens.length ? { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Perfect 10s', numberOfItems: tens.length, itemListElement: tens.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.title, url: abs(url(m)) })) } : null,
+    body: `<div class="wrap"><section class="sec"><div class="head"><h1 style="font-size:44px">Perfect 10s</h1></div>
+      <p class="p10lede">Everything one of us scored a perfect 10 out of 10, in the order it happened.</p>
+      ${tens.length ? `<div class="rklist">${tens.map(line).join('')}</div>` : '<p class="empty">No perfect 10s yet.</p>'}</section></div>` });
+}
+
 // Search engines and AI assistants are all welcome; only the admin page is off limits.
 const BOTS = ['Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot', 'Applebot-Extended', 'CCBot', 'meta-externalagent'];
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin/\n\n${BOTS.map((b) => `User-agent: ${b}`).join('\n')}\nAllow: /\nDisallow: /admin/\n\nSitemap: ${SITE.url}/sitemap.xml\n`);

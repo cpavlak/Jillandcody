@@ -240,3 +240,10 @@ body[data-sorted="j"] .rkhead .sortb[data-sort="j"],body[data-sorted="c"] .rkhea
 .tablewrap td.vd{display:none}.tablewrap td.dm{opacity:.45}
 body[data-sorted="j"] .tablewrap td.jt{background:#d9361f;box-shadow:0 0 0 2px #fff;opacity:1}body[data-sorted="c"] .tablewrap td.ct{background:#0a4bff;box-shadow:0 0 0 2px #fff;opacity:1}body[data-sorted="jc"] .tablewrap td.g{background:none;box-shadow:0 0 0 2px #fff;opacity:1}
 }
+
+/* Perfect 10s page and its menu link */
+.nav .l.p10{color:var(--gold)}
+.p10lede{color:#e6e6ee;font-size:17px;margin:0 0 20px}
+.rk.p10row{grid-template-columns:56px 54px minmax(0,1fr) auto}
+.p10who{white-space:nowrap}.p10who.both{background:var(--gold);color:var(--ink)}
+@media (max-width:700px){.rk.p10row{grid-template-columns:28px 44px minmax(0,1fr);grid-template-areas:"n p t" "n p w"}.rk.p10row .n{grid-area:n}.rk.p10row .p{grid-area:p}.rk.p10row .t{grid-area:t;grid-column:auto;grid-row:auto}.rk.p10row .p10who{grid-area:w;justify-self:start;font-size:12px;letter-spacing:1.5px;padding:3px 8px;border-width:1.5px}}

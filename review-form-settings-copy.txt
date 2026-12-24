@@ -214,6 +214,9 @@ content:
       - name: image
         label: "Photo (tall pictures work best)"
         type: image
+      - name: vlog
+        label: "YouTube vlog link (optional; adds a Watch the vlog bar to this cruise's page)"
+        type: string
       - name: gallery
         label: "More photos (shown as a click-through gallery, the main photo first)"
         type: image

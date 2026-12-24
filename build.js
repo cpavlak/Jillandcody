@@ -37,6 +37,8 @@ for (const cat of Object.keys(CATEGORIES)) {
       rows: CATEGORIES[cat].rows.map(([key]) => [score(d['jill_' + key]), score(d['cody_' + key])]),
       jq: String(d.jill_verdict || ''), cq: String(d.cody_verdict || ''), jr: String(d.jill_review || ''), cr: String(d.cody_review || ''),
       sample: d.sample === true,
+      // Optional link to our YouTube vlog; shows a "Watch the vlog" bar on the review page.
+      vlog: /^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(String(d.vlog || '').trim()) ? String(d.vlog).trim() : '',
       // Cruises only: length in days, cruise line and ship, used for the "days cruised" totals.
       days: Number.isFinite(Number(d.days)) ? Math.max(0, Math.round(Number(d.days))) : 0, line: String(d.line || ''), ship: String(d.ship || '')
     });
@@ -112,6 +114,8 @@ function cruiseTotals(list) {
     <div class="tot"><b>${uniq('ship')}</b><span>Ships</span></div>
     ${SITE.countries_visited ? `<div class="tot"><b>${esc(SITE.countries_visited)}</b><span>Countries</span></div>` : ''}</div></section>`;
 }
+// Yellow slanted "Watch the vlog" bar, only for reviews that have a YouTube link.
+const vlogBar = (m) => m.vlog ? `<a class="vlog" href="${esc(m.vlog)}" target="_blank" rel="noopener" aria-label="Watch our vlog of ${esc(m.title)} on YouTube"><span class="vd"></span><span class="vx"><small>On YouTube</small><b>Watch the vlog</b></span><span class="vch" aria-hidden="true"><b>›</b><b>›</b><b>›</b></span></a>` : '';
 function subnav(cat, view) {
   const link = (v, text) => `<a href="/${cat}/${v ? v + '/' : ''}"${view === v ? ' aria-current="page"' : ''}>${text}</a>`;
   return `<div class="sub"><div class="wrap">${link('', 'Latest review')}${link('scoreboard', 'Scoreboard')}${link('ranked', 'Ranked')}${link('all', 'All ' + CATEGORIES[cat].label.toLowerCase())}</div></div>`;
@@ -253,7 +257,7 @@ for (const cat of Object.keys(CATEGORIES)) {
         <div class="cond" style="letter-spacing:4px;font-weight:700;color:var(--gold)">${C.one.toUpperCase()}${m.kind ? ' · ' + esc(m.kind).toUpperCase() : ''} · ${m.year} · ${verdict(m).toUpperCase()}</div>
         <h1>${esc(m.title)}${sampleTag(m)}</h1>
         <div class="big"><div class="bj"><img class="av" src="/img/people/jill.webp" alt="" width="600" height="600"><span>JILL</span><b>${f1(m.j)}</b></div><div class="bc"><img class="av" src="/img/people/cody.webp" alt="" width="600" height="600"><span>CODY</span><b>${f1(m.c)}</b></div><div class="bb"><span>JC SCORE</span><b>${avg(m)}</b></div></div>
-        <div class="head"><h2>The fight card</h2></div>${tape(m)}</div></div>
+        ${vlogBar(m)}<div class="head"><h2>The fight card</h2></div>${tape(m)}</div></div>
         <div class="rev"><article><h3>Jill's review</h3>${m.jq ? `<p><strong>“${esc(m.jq)}”</strong></p>` : ''}${paragraphs(m.jr, 'Review coming soon.')}</article>
           <article><h3>Cody's review</h3>${m.cq ? `<p><strong>“${esc(m.cq)}”</strong></p>` : ''}${paragraphs(m.cr, 'Review coming soon.')}</article></div></article></div>` + (new Set(m.gallery).size > 1 ? GALLERY_JS : '') });
   }

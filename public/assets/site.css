@@ -170,3 +170,19 @@ legend{font:italic 800 26px 'Barlow Condensed',sans-serif;text-transform:upperca
 .tot span{display:block;margin-top:6px;font:700 15px/1.1 'Barlow Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .tot.main b{font-size:84px;color:var(--gold)}.tot.main span{font-size:20px;color:#fff}
 @media (max-width:700px){.totals .wrap{grid-template-columns:repeat(4,1fr);gap:10px 6px}.tot.main{grid-column:1/-1}.tot.main b{font-size:68px}.tot b{font-size:36px}.tot span{font-size:clamp(11px,3.3vw,14px);letter-spacing:.5px}}
+
+/* "Watch the vlog" bar on a review page (shown only when the review has a YouTube link) */
+.vlog{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:16px;margin:0 6px 28px;padding:10px 22px;background:linear-gradient(135deg,#fff3a6,var(--gold) 40%,#ffc928);color:var(--ink);text-decoration:none;transform:skewX(-8deg)}
+.vlog>*{transform:skewX(8deg)}.vlog:hover{color:var(--ink);filter:brightness(1.06)}
+.vlog::after{content:'';position:absolute;z-index:3;top:-20%;bottom:-20%;left:0;width:42%;pointer-events:none;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.05) 30%,rgba(255,255,255,.6) 50%,rgba(255,255,255,.05) 70%,transparent 100%);transform:translateX(-130%) skewX(-18deg);animation:vswp 4.4s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes vswp{0%{transform:translateX(-130%) skewX(-18deg)}55%,100%{transform:translateX(360%) skewX(-18deg)}}
+.vlog .vd{flex:none;display:grid;place-items:center;width:56px;aspect-ratio:1;border-radius:50%;background:linear-gradient(160deg,#ff3550,#b70b24);box-shadow:0 8px 18px rgba(0,0,0,.35),0 0 0 5px rgba(11,11,16,.14);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.vlog .vd::after{content:'';width:32%;aspect-ratio:1/1.16;margin-left:9%;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
+.vlog:hover .vd{transform:skewX(8deg) scale(1.1)}
+.vlog .vx{min-width:0;flex:1}.vlog .vx small{display:block;font:700 13px/1 'Barlow Condensed',sans-serif;letter-spacing:.3em;text-transform:uppercase;white-space:nowrap;color:#7c0619}
+.vlog .vx b{display:block;font:italic 800 clamp(26px,6.6vw,40px)/.95 'Barlow Condensed',sans-serif;text-transform:uppercase;white-space:nowrap}
+.vlog .vch{flex:none;display:flex;gap:2px;font:italic 800 48px/1 'Barlow Condensed',sans-serif;color:#c20d27}
+.vlog .vch b{font:inherit;opacity:.25;animation:vchv 1.5s ease-in-out infinite}.vlog .vch b:nth-child(2){animation-delay:.18s}.vlog .vch b:nth-child(3){animation-delay:.36s}
+@keyframes vchv{0%,100%{opacity:.25;transform:translateX(0)}40%{opacity:1;transform:translateX(4px)}}
+@media (max-width:520px){.vlog{gap:10px;padding-left:14px;padding-right:12px;margin-left:8px;margin-right:8px}.vlog .vd{width:48px}.vlog .vx small{font-size:11px;letter-spacing:.2em}.vlog .vch{font-size:34px}.vlog .vch b:nth-child(3){display:none}}
+@media (prefers-reduced-motion:reduce){.vlog::after,.vlog .vch b{animation:none}}

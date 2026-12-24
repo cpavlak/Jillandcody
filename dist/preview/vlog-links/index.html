@@ -71,39 +71,47 @@
 .c8{padding-left:clamp(118px,27vw,210px)}
 .c8 .pb{position:absolute;z-index:2;left:clamp(-34px,-3.4vw,-18px);top:50%;width:clamp(128px,29vw,214px);transform:translateY(-50%);box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 0 clamp(8px,1.8vw,14px) rgba(255,255,255,.14),0 0 0 clamp(18px,4vw,30px) rgba(255,255,255,.07),inset 0 -8px 14px rgba(0,0,0,.12)}
 .c8:hover .pb{transform:translateY(-50%) scale(1.05)}
+/* ---------- gold trim + chevrons + gold text ---------- */
+.g .gt,.g .eb,.g .sb{background:linear-gradient(180deg,#fff8c8 0%,#ffe14d 40%,#f3b51b 66%,#ffed9a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.g .hd{filter:drop-shadow(0 2px 0 rgba(90,0,14,.55)) drop-shadow(0 6px 14px rgba(0,0,0,.3))}
+.g .eb{filter:drop-shadow(0 1px 0 rgba(90,0,14,.5))}.g .sb{font-weight:600;filter:drop-shadow(0 1px 0 rgba(90,0,14,.45))}
+.chev{flex:none;display:flex;gap:clamp(1px,.5vw,6px);font:italic 800 clamp(40px,10.5vw,96px)/1 'Barlow Condensed',sans-serif;margin-right:clamp(0px,1vw,10px)}
+.chev b{font:inherit;background:linear-gradient(180deg,#fff8c8 0%,#ffe14d 45%,#f3b51b 100%);-webkit-background-clip:text;background-clip:text;color:transparent;animation:cv 1.5s ease-in-out infinite;opacity:.22}
+.chev b:nth-child(2){animation-delay:.18s}.chev b:nth-child(3){animation-delay:.36s}
+@keyframes cv{0%,100%{opacity:.22;transform:translateX(0)}40%{opacity:1;transform:translateX(4px)}}
+/* B: glint runs through the headline */
+.gB .hd{background:linear-gradient(100deg,#ffe14d 0%,#f3b51b 30%,#fffbe0 48%,#ffffff 50%,#fffbe0 52%,#f3b51b 70%,#ffe14d 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:txt 3.6s linear infinite}
+@keyframes txt{0%{background-position:130% 0}100%{background-position:-110% 0}}
+/* C: deep red, double frame, engraved gold */
+.gC{background:radial-gradient(110% 160% at 0% 0%,#ff4a63 0%,rgba(255,74,99,0) 42%),linear-gradient(135deg,#cf0f2d 0%,#8a071c 55%,#54030f 100%)}
+.gC .trim{inset:6px;border-width:2px}.gC .trim::after{content:'';position:absolute;inset:4px;border-radius:3px;border:1px solid rgba(255,214,90,.55)}
+.gC .gt,.gC .eb,.gC .sb,.gC .chev b{background-image:linear-gradient(180deg,#fff3b0 0%,#f6c530 36%,#b9790a 60%,#ffe680 100%)}
+/* D: bright site yellow, glossy */
+.gD .gt,.gD .eb,.gD .sb,.gD .chev b{background-image:linear-gradient(180deg,#fffde0 0%,#ffe14d 34%,#ffe14d 60%,#ffc928 100%)}
+.gD{box-shadow:0 30px 56px -26px rgba(200,13,42,.75),0 22px 44px -24px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.12),inset 0 -4px 0 #ffe14d,inset 0 -24px 34px -20px rgba(60,0,10,.75)}
+.gD .trim{display:none}
+.gD .pb{background:radial-gradient(circle at 32% 26%,#fffde0,#ffe14d 58%,#f0b90f)}
 /* ---------- small screens ---------- */
-@media (max-width:620px){.chip{display:none}.vb{border-radius:6px}.sb{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.ghost{right:-6%;opacity:.8}.c4{clip-path:polygon(3.4% 0,100% 0,96.6% 100%,0 100%)}}
-@media (max-width:400px){.eb{letter-spacing:.2em}.c5 .eb,.c8 .eb{letter-spacing:.1em}.c5 .chev{display:none}.hd{font-size:clamp(26px,8.4vw,34px)}}
-@media (prefers-reduced-motion:reduce){.sh::after,.pb::before,.c3 .rings,.c4 .streak,.c5 .chev b,.c6 .spot{animation:none}}
+@media (max-width:620px){.vb{border-radius:6px}.sb{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.vb{gap:12px}}
+@media (max-width:400px){.eb{letter-spacing:.2em}.hd{font-size:clamp(26px,8.4vw,34px)}.chev{font-size:30px;margin-right:2px}.chev b:nth-child(3){display:none}.g .sb{display:none}.g .hd{font-size:clamp(24px,7.9vw,30px);white-space:nowrap}.g{gap:10px;padding-left:14px;padding-right:12px}}
+@media (prefers-reduced-motion:reduce){.sh::after,.pb::before,.chev b,.gB .hd{animation:none}}
 </style></head>
 <body>
 <header class="top"><div class="wrap"><a class="logo" href="/">Jill <span>&amp;</span> Cody <small>reviews</small></a></div></header>
 <main><div class="wrap"><section class="sec">
-<h1 style="font-size:44px">Crimson gloss: 8 versions</h1>
-<p class="empty" style="padding:8px 0 0">Preview only. Round 4, all built on the crimson gloss banner.</p>
-<div class="opt"><h2>1 · Signature</h2><p class="d">The one you picked, polished: a curved glass reflection across the top, deeper red, a ghost play arrow and a fine gold line along the bottom.</p>
-<a class="vb cg c1 lines sh" href="#"><span class="gloss"></span><span class="ghost"></span><span class="pb"><i></i></span><span class="tx"><span class="eb">Jill &amp; Cody · cruise vlog</span><span class="hd">Watch the vlog</span><span class="sb">See the ship, the food and the ports for yourself</span></span><span class="chip">YouTube</span></a></div>
+<h1 style="font-size:44px">Gold trim: 4 versions</h1>
+<p class="empty" style="padding:8px 0 0">Preview only. Round 5: gold trim, gold lettering, arrows in place of the YouTube label.</p>
+<div class="opt"><h2>1 · Classic gold</h2><p class="d">Every word in polished gold, with gold arrows lighting up in turn.</p>
+<a class="vb cg c2 g gA lines sh" href="#"><span class="gloss"></span><span class="trim"></span><span class="pb"><i></i></span><span class="tx"><span class="eb">Now on YouTube</span><span class="hd gt">Watch the vlog</span><span class="sb">See the ship, the food and the ports for yourself</span></span><span class="chev"><b>›</b><b>›</b><b>›</b></span></a></div>
 
-<div class="opt"><h2>2 · Gold trim</h2><p class="d">A thin gold frame, gold play button, and a warm gold shimmer instead of white.</p>
-<a class="vb cg c2 lines sh" href="#"><span class="gloss"></span><span class="trim"></span><span class="pb"><i></i></span><span class="tx"><span class="eb">Now on YouTube</span><span class="hd">Watch the vlog</span><span class="sb">See the ship, the food and the ports for yourself</span></span><span class="chip">YouTube</span></a></div>
+<div class="opt"><h2>2 · Gold with a moving glint</h2><p class="d">Same gold, plus a bright glint that travels through "Watch the vlog".</p>
+<a class="vb cg c2 g gB lines sh" href="#"><span class="gloss"></span><span class="trim"></span><span class="pb"><i></i></span><span class="tx"><span class="eb">Now on YouTube</span><span class="hd">Watch the vlog</span><span class="sb">See the ship, the food and the ports for yourself</span></span><span class="chev"><b>›</b><b>›</b><b>›</b></span></a></div>
 
-<div class="opt"><h2>3 · Ripples</h2><p class="d">Fine rings spread out from the play button, like sound from a speaker.</p>
-<a class="vb cg c3 sh" href="#"><span class="gloss"></span><span class="rings"></span><span class="pb"><i></i></span><span class="tx"><span class="eb">Jill &amp; Cody · cruise vlog</span><span class="hd">Watch the vlog</span><span class="sb">See the ship, the food and the ports for yourself</span></span><span class="chip">YouTube</span></a></div>
+<div class="opt"><h2>3 · Deep red, engraved gold</h2><p class="d">A darker red, a double gold frame, and richer, deeper gold lettering.</p>
+<a class="vb cg c2 g gC lines sh" href="#"><span class="gloss"></span><span class="trim"></span><span class="pb"><i></i></span><span class="tx"><span class="eb">Now on YouTube</span><span class="hd gt">Watch the vlog</span><span class="sb">See the ship, the food and the ports for yourself</span></span><span class="chev"><b>›</b><b>›</b><b>›</b></span></a></div>
 
-<div class="opt"><h2>4 · Broadcast slant</h2><p class="d">Slanted ends like the sports-broadcast shapes on your site, with light streaks drifting across and a gold base line.</p>
-<a class="vb cg c4 sh" href="#"><span class="streak"></span><span class="bar"></span><span class="pb"><i></i></span><span class="tx"><span class="eb">Cruise vlog</span><span class="hd">Watch the vlog</span><span class="sb">Scarlet Lady: Caribbean</span></span></a></div>
-
-<div class="opt"><h2>5 · Chevrons</h2><p class="d">A dotted print texture on the right and three arrows that light up one after another, pulling the eye to tap.</p>
-<a class="vb cg c5 lines sh" href="#"><span class="gloss"></span><span class="dots"></span><span class="pb"><i></i></span><span class="tx"><span class="eb">Jill &amp; Cody · cruise vlog</span><span class="hd">Watch the vlog</span><span class="sb">Scarlet Lady: Caribbean on YouTube</span></span><span class="chev"><b>›</b><b>›</b><b>›</b></span></a></div>
-
-<div class="opt"><h2>6 · Ruby</h2><p class="d">Darker, jewel-like red with angled facets and a soft spotlight that drifts across.</p>
-<a class="vb cg c6 sh" href="#"><span class="f1"></span><span class="f2"></span><span class="f3"></span><span class="spot"></span><span class="pb"><i></i></span><span class="tx"><span class="eb">Jill &amp; Cody · cruise vlog</span><span class="hd">Watch the vlog</span><span class="sb">See the ship, the food and the ports for yourself</span></span><span class="chip">YouTube</span></a></div>
-
-<div class="opt"><h2>7 · Photo in the gloss</h2><p class="d">Your ship photo melts into the red on the right side, tinted to match.</p>
-<a class="vb cg c7 lines sh" href="#"><span class="duo photo"></span><span class="tint"></span><span class="gloss"></span><span class="pb"><i></i></span><span class="tx"><span class="eb">Jill &amp; Cody · cruise vlog</span><span class="hd">Watch the vlog</span><span class="sb">Scarlet Lady: Caribbean on YouTube</span></span><span class="chip">YouTube</span></a></div>
-
-<div class="opt"><h2>8 · Giant play button</h2><p class="d">An oversized glossy play button bursting off the left edge.</p>
-<a class="vb cg c8 lines sh" href="#"><span class="gloss"></span><span class="ghost"></span><span class="pb"><i></i></span><span class="tx"><span class="eb">Jill &amp; Cody · cruise vlog</span><span class="hd">Watch the vlog</span><span class="sb">See the ship, the food and the ports for yourself</span></span><span class="chip">YouTube</span></a></div>
+<div class="opt"><h2>4 · Bright yellow</h2><p class="d">The same yellow as the rest of your site, glossy, with a yellow base line instead of the frame.</p>
+<a class="vb cg c2 g gD lines sh" href="#"><span class="gloss"></span><span class="trim"></span><span class="pb"><i></i></span><span class="tx"><span class="eb">Now on YouTube</span><span class="hd gt">Watch the vlog</span><span class="sb">See the ship, the food and the ports for yourself</span></span><span class="chev"><b>›</b><b>›</b><b>›</b></span></a></div>
 
 </section></div></main>
 </body></html>

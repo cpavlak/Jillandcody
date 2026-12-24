@@ -19,5 +19,6 @@
   "cody_service": 10,
   "cody_atmosphere": 10,
   "cody_value": 10,
-  "website": "https://littlemissbbq.com"
+  "website": "https://littlemissbbq.com",
+  "website_logo": "/img/restaurants/little-miss-bbq/logo.png"
 }

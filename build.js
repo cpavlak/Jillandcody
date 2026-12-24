@@ -52,6 +52,7 @@ for (const cat of Object.keys(CATEGORIES)) {
       // "Did not review": that person shows N/A and the other person's score stands on its own.
       skipJ: d.jill_skip === true && J === null, skipC: d.cody_skip === true && Cd === null,
       // Optional link to our YouTube vlog; shows a "Watch the vlog" bar on the review page.
+      websiteLogo: /^\/img\/[\w\-./]+\.(png|jpe?g|webp|svg)$/i.test(String(d.website_logo || '').trim()) ? String(d.website_logo).trim() : '',
       website: /^https:\/\/[^\s"'<>]+$/.test(String(d.website || '').trim()) ? String(d.website).trim() : '',
       vlog: /^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(String(d.vlog || '').trim()) ? String(d.vlog).trim() : '',
       // Cruises only: length in days, cruise line and ship, used for the "days cruised" totals.
@@ -137,7 +138,7 @@ function cruiseTotals(list) {
 }
 // Yellow slanted "Watch the vlog" bar, only for reviews that have a YouTube link.
 // A gold bar at the very bottom of a review that opens the place's own website in a new tab.
-const siteBar = (m) => m.website ? `<a class="vlog site" href="${esc(m.website)}" target="_blank" rel="noopener" aria-label="Visit the ${esc(m.title)} website"><span class="vd"></span><span class="vx"><small>${esc(m.website.replace(/^https:\/\/(www\.)?/, '').replace(/\/.*$/, ''))}</small><b>Visit their website</b></span><span class="vch" aria-hidden="true"><b>›</b><b>›</b><b>›</b></span></a>` : '';
+const siteBar = (m) => m.website ? `<a class="vlog site" href="${esc(m.website)}" target="_blank" rel="noopener" aria-label="Visit the ${esc(m.title)} website">${m.websiteLogo ? `<img class="vl" src="${esc(m.websiteLogo)}" alt="${esc(m.title)} logo" loading="lazy">` : '<span class="vd"></span>'}<span class="vx"><small>${esc(m.website.replace(/^https:\/\/(www\.)?/, '').replace(/\/.*$/, ''))}</small><b>Visit their website</b></span><span class="vch" aria-hidden="true"><b>›</b><b>›</b><b>›</b></span></a>` : '';
 const vlogBar = (m) => m.vlog ? `<a class="vlog" href="${esc(m.vlog)}" target="_blank" rel="noopener" aria-label="Watch our vlog of ${esc(m.title)} on YouTube"><span class="vd"></span><span class="vx"><small>On YouTube</small><b>Watch the vlog</b></span><span class="vch" aria-hidden="true"><b>›</b><b>›</b><b>›</b></span></a>` : '';
 // Plain-language facts about our cruising, for readers, search engines and AI assistants alike.
 function cruiseAbout(list) {

@@ -289,3 +289,6 @@ body[data-sorted="j"] .tablewrap td.jt{background:#d9361f;box-shadow:0 0 0 2px #
 .vlog.site .vd::after{width:46%;aspect-ratio:1;margin:0;clip-path:none;border-radius:50%;background:radial-gradient(ellipse 34% 100% at 50% 50%,transparent 82%,var(--gold) 84% 96%,transparent 98%),linear-gradient(var(--gold),var(--gold)) center/100% 2px no-repeat;box-shadow:inset 0 0 0 2px var(--gold)}
 .vlog.site .vx small{color:#5a4300;text-transform:lowercase;letter-spacing:.14em}
 .vlog.site .vch{color:var(--ink)}
+.vlog.site .vl{flex:none;height:76px;width:auto;margin:-4px 0;border:3px solid var(--ink);box-shadow:0 8px 18px rgba(0,0,0,.35);background:#fff}
+@media (max-width:640px){.vlog.site .vl{height:58px}}
+@media (max-width:640px){.vlog.site{gap:10px;padding:8px 14px}.vlog.site .vch{display:none}.vlog.site .vx b{font-size:clamp(22px,6.4vw,34px)}}

@@ -80,6 +80,8 @@ const pic = (m, cls = '', alt = '') => m.img ? `<img class="${cls}" src="${esc(m
 function gallery(m, cls) {
   const photos = [...new Set(m.gallery)];
   if (photos.length < 2) return pic(m, cls || '', m.title);
+  // In the tilted poster frame the first slide is the cover picture, which is already cropped to that tall shape.
+  if (cls === 'poster' && m.img) photos[0] = m.img;
   const n = photos.length;
   return `<div class="gal${cls ? ' ' + cls : ''}" role="region" aria-roledescription="carousel" aria-label="${esc(m.title)} photos" tabindex="0">
     <div class="gal-track">${photos.map((p, i) => /\.(mp4|webm)$/i.test(p)
@@ -249,7 +251,8 @@ fs.cpSync('public', OUT, { recursive: true });
 
 // Home
 {
-  const latest = byDate(items)[0];
+  // The headline review is the newest one that has a score; a page still waiting for scores doesn't take the top spot.
+  const latest = byDate(items).find((m) => m.j !== null || m.c !== null) || byDate(items)[0];
   const sections = Object.keys(CATEGORIES).map((cat) => {
     const list = byDate(inCat(cat)), C = CATEGORIES[cat];
     return `<section class="sec"><div class="head"><h2>${C.label}</h2><a href="/${cat}/all/">All ${C.label.toLowerCase()} · ${list.length} reviewed</a></div>
@@ -265,7 +268,7 @@ for (const cat of Object.keys(CATEGORIES)) {
   const C = CATEGORIES[cat], list = byDate(inCat(cat)), lower = C.label.toLowerCase();
 
   // Category front page
-  const latest = list[0];
+  const latest = list.find((m) => m.j !== null || m.c !== null) || list[0];
   const thisYear = latest ? list.filter((m) => m.year === latest.year) : [];
   const isCruise = cat === 'cruises', about = isCruise ? cruiseAbout(list) : null;
   emit({ pathname: `/${cat}/`, nav: cat, crumbs: [['Home', '/'], [C.label, `/${cat}/`]], image: latest && latest.img,
@@ -275,7 +278,7 @@ for (const cat of Object.keys(CATEGORIES)) {
     body: subnav(cat, '') + (cat === 'cruises' ? cruiseTotals(list) : '') + (latest ? hero(latest, 'LATEST ' + C.one.toUpperCase() + ' REVIEW') + `<div class="wrap"><section class="sec"><div class="cols">
       <div class="a"><div class="head"><h2>The breakdown</h2><a href="${url(latest)}">Full review</a></div>${tape(latest)}
         <div class="head" style="margin-top:40px"><h2>${latest.year} ${lower}</h2><a href="/${cat}/scoreboard/">Scoreboard</a></div>${tiles(thisYear, C.label)}</div>
-      <div class="b"><div class="head"><h2>Recent ${lower}</h2><a href="/${cat}/all/">All ${lower}</a></div>${list.slice(1, 6).map(row).join('') || '<p class="empty">Only one review so far.</p>'}</div>
+      <div class="b"><div class="head"><h2>Recent ${lower}</h2><a href="/${cat}/all/">All ${lower}</a></div>${list.filter((m) => m !== latest).slice(0, 5).map(row).join('') || '<p class="empty">Only one review so far.</p>'}</div>
     </div></section>${about ? about.html : ''}</div>` + (new Set(latest.gallery).size > 1 ? GALLERY_JS : '') : `<div class="wrap"><p class="empty">No ${lower} reviewed yet.</p></div>`) });
 
   // Scoreboard: one table per year

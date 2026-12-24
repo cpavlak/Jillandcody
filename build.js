@@ -34,9 +34,10 @@ for (const cat of Object.keys(CATEGORIES)) {
     const date = String(d.date || '').slice(0, 10) || '1970-01-01';
     // A person's final score is the average of their category scores (ones left at 0 or empty don't count).
     // With no category scores at all, the final score typed into the form is used instead.
+    // An "override" score, when filled in, beats both.
     const rows = CATEGORIES[cat].rows.map(([key]) => [score(d['jill_' + key]), score(d['cody_' + key])]);
     const final = (i, typed) => { const v = rows.map((r) => r[i]).filter((x) => x); return v.length ? Number(r1(v.reduce((a, b) => a + b, 0) / v.length)) : score(typed); };
-    const J = final(0, d.jill_score), Cd = final(1, d.cody_score);
+    const J = score(d.jill_override) ?? final(0, d.jill_score), Cd = score(d.cody_override) ?? final(1, d.cody_score);
     if (process.env.SCORE_DIFF && (J !== score(d.jill_score) || Cd !== score(d.cody_score))) console.log(`DIFF\t${cat}\t${d.title}\tJill ${score(d.jill_score)} -> ${J}\tCody ${score(d.cody_score)} -> ${Cd}`);
     items.push({
       cat, id: file.replace(/\.json$/, ''), title: String(d.title), kind: String(d.kind || ''), date, year: Number(date.slice(0, 4)),

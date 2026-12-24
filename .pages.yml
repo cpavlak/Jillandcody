@@ -30,6 +30,13 @@ content:
       - name: jill_skip
         label: "Jill did not review this one (shows N/A; the other score stands on its own)"
         type: boolean
+      - name: jill_override
+        label: "Jill: override the final score (0-10). Leave empty to use the average of Jill's category scores"
+        type: number
+        options:
+          min: 0
+          max: 10
+          step: 0.1
       - name: jill_score
         label: "Jill: final score (0-10). Only used when no category scores are entered; otherwise the site averages the categories"
         type: number
@@ -57,6 +64,13 @@ content:
       - name: cody_skip
         label: "Cody did not review this one (shows N/A; the other score stands on its own)"
         type: boolean
+      - name: cody_override
+        label: "Cody: override the final score (0-10). Leave empty to use the average of Cody's category scores"
+        type: number
+        options:
+          min: 0
+          max: 10
+          step: 0.1
       - name: cody_score
         label: "Cody: final score (0-10). Only used when no category scores are entered; otherwise the site averages the categories"
         type: number
@@ -113,6 +127,13 @@ content:
       - name: jill_skip
         label: "Jill did not review this one (shows N/A; the other score stands on its own)"
         type: boolean
+      - name: jill_override
+        label: "Jill: override the final score (0-10). Leave empty to use the average of Jill's category scores"
+        type: number
+        options:
+          min: 0
+          max: 10
+          step: 0.1
       - name: jill_score
         label: "Jill: final score (0-10). Only used when no category scores are entered; otherwise the site averages the categories"
         type: number
@@ -152,6 +173,13 @@ content:
       - name: cody_skip
         label: "Cody did not review this one (shows N/A; the other score stands on its own)"
         type: boolean
+      - name: cody_override
+        label: "Cody: override the final score (0-10). Leave empty to use the average of Cody's category scores"
+        type: number
+        options:
+          min: 0
+          max: 10
+          step: 0.1
       - name: cody_score
         label: "Cody: final score (0-10). Only used when no category scores are entered; otherwise the site averages the categories"
         type: number
@@ -236,6 +264,13 @@ content:
       - name: jill_skip
         label: "Jill did not review this one (shows N/A; the other score stands on its own)"
         type: boolean
+      - name: jill_override
+        label: "Jill: override the final score (0-10). Leave empty to use the average of Jill's category scores"
+        type: number
+        options:
+          min: 0
+          max: 10
+          step: 0.1
       - name: jill_score
         label: "Jill: final score (0-10). Only used when no category scores are entered; otherwise the site averages the categories"
         type: number
@@ -275,6 +310,13 @@ content:
       - name: cody_skip
         label: "Cody did not review this one (shows N/A; the other score stands on its own)"
         type: boolean
+      - name: cody_override
+        label: "Cody: override the final score (0-10). Leave empty to use the average of Cody's category scores"
+        type: number
+        options:
+          min: 0
+          max: 10
+          step: 0.1
       - name: cody_score
         label: "Cody: final score (0-10). Only used when no category scores are entered; otherwise the site averages the categories"
         type: number

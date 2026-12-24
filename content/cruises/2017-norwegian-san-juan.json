@@ -1,8 +1,8 @@
 {
-  "title": "Norwegian: San Juan",
+  "title": "Norwegian Dawn: San Juan",
   "kind": "7 days",
   "line": "Norwegian",
-  "ship": "",
+  "ship": "Norwegian Dawn",
   "days": 7,
   "number": 7,
   "date": "2017-01-03",
@@ -10,5 +10,6 @@
   "jill_verdict": "",
   "cody_verdict": "",
   "jill_review": "",
-  "cody_review": ""
+  "cody_review": "",
+  "sailed": "2017-12-03"
 }

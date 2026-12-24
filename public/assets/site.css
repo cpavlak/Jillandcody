@@ -186,3 +186,6 @@ legend{font:italic 800 26px 'Barlow Condensed',sans-serif;text-transform:upperca
 @keyframes vchv{0%,100%{opacity:.25;transform:translateX(0)}40%{opacity:1;transform:translateX(4px)}}
 @media (max-width:520px){.vlog{gap:10px;padding-left:14px;padding-right:12px;margin-left:8px;margin-right:8px}.vlog .vd{width:48px}.vlog .vx small{font-size:11px;letter-spacing:.2em}.vlog .vch{font-size:34px}.vlog .vch b:nth-child(3){display:none}}
 @media (prefers-reduced-motion:reduce){.vlog::after,.vlog .vch b{animation:none}}
+
+/* Review pages on phones and narrow screens: category line and title sit above the photo */
+@media (max-width:940px){.detail{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:0}.detail .info{display:contents}.detail .info>.cond:first-child{order:-2}.detail .info>h1{order:-1;margin-bottom:18px}.detail>img,.detail>.ph,.detail>.gal{align-self:flex-start}}

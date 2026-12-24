@@ -2,7 +2,7 @@
   "title": "Forty1",
   "kind": "Sedona, AZ",
   "date": "2026-12-14",
-  "image": "/img/restaurants/forty1.jpg",
+  "image": "/img/restaurants/forty1/main.jpg",
   "cody_score": 10,
   "cody_food": 10,
   "cody_service": 10,
@@ -11,6 +11,7 @@
   "cody_verdict": "",
   "cody_review": "The entire staff at 41 were absolutely friendly and amazing. This place felt like a home away from home. The outdoor winter patio with fireflies and heaters allowed us to thoroughly enjoy our evening. Our server Maria was a pleasure as well. An evening here for dinner in Sedona will be a perfect cap to youe evening. Thank you to the chefs for allowing us to try a brand new menu item that was delicious.\n\nPrice per person: $90–100\nVisited on: Weekday\nReservation: Reservations not required\nNoise level: Very quiet\nParking options: Valet",
   "gallery": [
+    "/img/restaurants/forty1/main.jpg",
     "/img/restaurants/forty1/3.jpg",
     "/img/restaurants/forty1/1.jpg",
     "/img/restaurants/forty1/2.jpg",

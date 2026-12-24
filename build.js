@@ -27,7 +27,7 @@ const items = [];
 // Each cruise line's own website, used on its cruises unless a review gives its own link.
 const LINE_SITES = { 'Norwegian': 'https://www.ncl.com', 'Virgin Voyages': 'https://www.virginvoyages.com', 'Royal Caribbean': 'https://www.royalcaribbean.com', 'Carnival': 'https://www.carnival.com', 'Holland America': 'https://www.hollandamerica.com', 'Ritz-Carlton Yacht Collection': 'https://www.ritzcarltonyachtcollection.com', 'Princess': 'https://www.princess.com', 'MSC': 'https://www.msccruises.com' };
 // Each cruise line's logo for that bar, where we have one (files in public/img/cruises/lines/).
-const LINE_LOGOS = { 'Virgin Voyages': '/img/cruises/lines/virgin-voyages.png', 'Royal Caribbean': '/img/cruises/lines/royal-caribbean.png', 'Norwegian': '/img/cruises/lines/norwegian.png', 'Holland America': '/img/cruises/lines/holland-america.png', 'Carnival': '/img/cruises/lines/carnival.png', 'Ritz-Carlton Yacht Collection': '/img/cruises/lines/ritz-carlton-yacht-collection.png', 'Princess': '/img/cruises/lines/princess.png' };
+const LINE_LOGOS = { 'Virgin Voyages': '/img/cruises/lines/virgin-voyages.png', 'Royal Caribbean': '/img/cruises/lines/royal-caribbean.png', 'Norwegian': '/img/cruises/lines/norwegian.png', 'Holland America': '/img/cruises/lines/holland-america.png', 'Carnival': '/img/cruises/lines/carnival.png', 'Ritz-Carlton Yacht Collection': '/img/cruises/lines/ritz-carlton-yacht-collection.png', 'Princess': '/img/cruises/lines/princess.png', 'MSC': '/img/cruises/lines/msc.png' };
 for (const cat of Object.keys(CATEGORIES)) {
   const dir = path.join('content', cat);
   if (!fs.existsSync(dir)) continue;

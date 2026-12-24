@@ -43,14 +43,14 @@ content:
         label: "Jill did not review this one (shows N/A; the other score stands on its own)"
         type: boolean
       - name: jill_override
-        label: "Jill: override the final score (0-10). Leave empty to use the average of Jill's category scores"
+        label: "Jill: override the main score (0-10). Rarely needed for movies; leave empty to use the main score"
         type: number
         options:
           min: 0
           max: 10
           step: 0.1
       - name: jill_score
-        label: "Jill: final score (0-10). Only used when no category scores are entered; otherwise the site averages the categories"
+        label: "Jill: main score (0-10). This is the score shown; Story and Watch again are sub-scores and are not averaged into it"
         type: number
         options:
           min: 0
@@ -77,14 +77,14 @@ content:
         label: "Cody did not review this one (shows N/A; the other score stands on its own)"
         type: boolean
       - name: cody_override
-        label: "Cody: override the final score (0-10). Leave empty to use the average of Cody's category scores"
+        label: "Cody: override the main score (0-10). Rarely needed for movies; leave empty to use the main score"
         type: number
         options:
           min: 0
           max: 10
           step: 0.1
       - name: cody_score
-        label: "Cody: final score (0-10). Only used when no category scores are entered; otherwise the site averages the categories"
+        label: "Cody: main score (0-10). This is the score shown; Story and Watch again are sub-scores and are not averaged into it"
         type: number
         required: true
         options:

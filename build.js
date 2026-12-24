@@ -40,7 +40,8 @@ for (const cat of Object.keys(CATEGORIES)) {
     // With no category scores at all, the final score typed into the form is used instead.
     // An "override" score, when filled in, beats both.
     const rows = CATEGORIES[cat].rows.map(([key]) => [score(d['jill_' + key]), score(d['cody_' + key])]);
-    const final = (i, typed) => { const v = rows.map((r) => r[i]).filter((x) => x); return v.length ? Number(r1(v.reduce((a, b) => a + b, 0) / v.length)) : score(typed); };
+    // Movies: Story and Watch again are sub-scores only; the main score is the one we give. Everything else averages its category scores.
+    const final = (i, typed) => { const v = rows.map((r) => r[i]).filter((x) => x), mean = v.length ? Number(r1(v.reduce((a, b) => a + b, 0) / v.length)) : null; return cat === 'movies' ? (score(typed) ?? mean) : (mean ?? score(typed)); };
     const J = score(d.jill_override) ?? final(0, d.jill_score), Cd = score(d.cody_override) ?? final(1, d.cody_score);
     if (process.env.SCORE_DIFF && (J !== score(d.jill_score) || Cd !== score(d.cody_score))) console.log(`DIFF\t${cat}\t${d.title}\tJill ${score(d.jill_score)} -> ${J}\tCody ${score(d.cody_score)} -> ${Cd}`);
     items.push({

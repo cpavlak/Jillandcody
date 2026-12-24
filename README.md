@@ -26,3 +26,12 @@ Open the editor (jillandcody.com/admin links to it), choose Movies, Restaurants 
 - Scores are 1 to 10, and can have one decimal place (9.9 shows as 9.9). The JC score is the average of the two final scores.
 - "Agreed" means the final scores are within 2 points. Anything wider is a "Split".
 - Sample reviews are hidden from Google. Real ones are listed in the sitemap automatically.
+
+## Videos in a review's gallery
+
+A gallery entry ending in `.mp4` is shown as a video. House rules:
+
+- Publish videos at **1080p** (1080 pixels on the short side), H.264 video with AAC sound, so every phone and browser can play them.
+- If the clip we were given is smaller than 1080p (for example 720p), keep it at its own size. Do not upscale.
+- Keep each clip under about **45 seconds**: Cloudflare refuses any single file over 25 MiB.
+- Save a still frame as a `.jpg` with the same name next to the video; the gallery shows it until the video is played.

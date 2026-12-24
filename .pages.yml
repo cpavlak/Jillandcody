@@ -214,6 +214,10 @@ content:
       - name: image
         label: "Photo (tall pictures work best)"
         type: image
+      - name: gallery
+        label: "More photos (shown as a click-through gallery, the main photo first)"
+        type: image
+        list: true
       - name: jill_score
         label: "Jill: final score (0-10)"
         type: number

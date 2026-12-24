@@ -6,9 +6,17 @@
   "days": 5,
   "number": 36,
   "date": "2026-01-01",
-  "image": "/img/cruises/art-sunset.jpg",
+  "image": "/img/cruises/scarlet-lady-2026/cover.jpg",
   "jill_verdict": "",
   "cody_verdict": "",
   "jill_review": "",
-  "cody_review": ""
+  "cody_review": "",
+  "gallery": [
+    "/img/cruises/scarlet-lady-2026/ship.jpg",
+    "/img/cruises/scarlet-lady-2026/dinner-night.jpg",
+    "/img/cruises/scarlet-lady-2026/toast.jpg",
+    "/img/cruises/scarlet-lady-2026/atv-excursion.jpg",
+    "/img/cruises/scarlet-lady-2026/costume-night.jpg",
+    "/img/cruises/scarlet-lady-2026/mirror-room.jpg"
+  ]
 }

@@ -4,15 +4,16 @@
   "date": "2024-12-21",
   "image": "/img/restaurants/x-coffee-ginza.jpg",
   "cody_score": 10,
-  "cody_food": 10,
-  "cody_service": 10,
-  "cody_atmosphere": 10,
-  "cody_value": 0,
+  "cody_food": 9.7,
+  "cody_service": 9.2,
+  "cody_atmosphere": 8.7,
+  "cody_value": 8.3,
   "cody_verdict": "",
-  "cody_review": "WOW!\nMight have been the best coffee I've ever had!\n\nOrder type: Dine in\nPrice per person: ¥1,000–2,000",
+  "cody_review": "This little spot in Ginza for highly specialized coffee is definitely a place that you should stop in and try. The attention to detail of the coffee creation is bar none some of the best we've seen in the world.\n\nOrder type: Dine in\nPrice per person: ¥1,000–2,000",
   "gallery": [
     "/img/restaurants/x-coffee-ginza/2.jpg",
     "/img/restaurants/x-coffee-ginza/1.jpg",
     "/img/restaurants/x-coffee-ginza/3.jpg"
-  ]
+  ],
+  "food_label": "Coffee"
 }

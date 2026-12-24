@@ -45,6 +45,8 @@ for (const cat of Object.keys(CATEGORIES)) {
       rows,
       jq: String(d.jill_verdict || ''), cq: String(d.cody_verdict || ''), jr: String(d.jill_review || ''), cr: String(d.cody_review || ''),
       sample: d.sample === true,
+      // A review can rename a category for itself, e.g. "food_label": "Coffee" on a coffee shop.
+      names: CATEGORIES[cat].rows.map(([key, name]) => String(d[key + '_label'] || '').trim() || name),
       // draft: true keeps a page out of Google and the sitemap (test scores, unfinished write-ups).
       draft: d.draft === true,
       // "Did not review": that person shows N/A and the other person's score stands on its own.
@@ -97,7 +99,7 @@ function tape(m) {
     const w = (v || 0) * 10, out = !v || v < 3;
     return `<div class="fb" aria-label="${who} ${cf(v)} out of 10"><em>${who}</em><i class="${cls}" style="width:${w}%">${out ? '' : `<b>${cf(v)}</b>`}</i>${out ? `<b class="out" style="left:max(calc(${w}% + 8px),64px)">${cf(v)}</b>` : ''}</div>`;
   };
-  return `<div class="tape">${CATEGORIES[m.cat].rows.map(([, name], i) => {
+  return `<div class="tape">${m.names.map((name, i) => {
     const [j, c] = m.rows[i];
     return `<div><div class="lab cond">${name}</div>${m.skipJ ? '' : bar('Jill', 'j', j)}${m.skipC ? '' : bar('Cody', 'c', c)}</div>`;
   }).join('')}</div>`;

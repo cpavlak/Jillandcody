@@ -130,6 +130,9 @@ content:
       - name: vlog
         label: "YouTube vlog link (optional; adds a Watch the vlog bar to this restaurant's page. A link with a start time, like ?t=855, starts the video there)"
         type: string
+      - name: food_label
+        label: "Rename the Food category for this place (optional, e.g. Coffee or Drinks)"
+        type: string
       - name: jill_skip
         label: "Jill did not review this one (shows N/A; the other score stands on its own)"
         type: boolean

@@ -63,11 +63,11 @@ const mean = (list, key) => { const v = list.map((m) => m[key]).filter((x) => x 
 const url = (m) => `/${m.cat}/${m.id}/`;
 const pic = (m, cls = '', alt = '') => m.img ? `<img class="${cls}" src="${esc(m.img)}" alt="${esc(alt)}" loading="lazy">` : `<div class="ph ${cls}">${esc(m.title)}</div>`;
 // Review photo: a click/swipe gallery when there are several photos, otherwise the single cover picture.
-function gallery(m) {
+function gallery(m, cls) {
   const photos = [...new Set(m.gallery)];
-  if (photos.length < 2) return pic(m, '', m.title);
+  if (photos.length < 2) return pic(m, cls || '', m.title);
   const n = photos.length;
-  return `<div class="gal" role="region" aria-roledescription="carousel" aria-label="${esc(m.title)} photos" tabindex="0">
+  return `<div class="gal${cls ? ' ' + cls : ''}" role="region" aria-roledescription="carousel" aria-label="${esc(m.title)} photos" tabindex="0">
     <div class="gal-track">${photos.map((p, i) => `<img src="${esc(p)}" alt="${esc(m.title)} photo ${i + 1} of ${n}"${i ? ' loading="lazy"' : ''}>`).join('')}</div>
     <button class="gal-btn prev" type="button" aria-label="Previous photo">&#8249;</button><button class="gal-btn next" type="button" aria-label="Next photo">&#8250;</button>
     <span class="gal-n" aria-live="polite">1 / ${n}</span></div>`;
@@ -147,7 +147,7 @@ function hero(m, tag) {
     <div class="tag">${tag}</div>
     <div class="hgrid">
     ${box('j', 'Jill', f1(m.j), m.jq)}
-    <div class="mid">${pic(m, 'poster', m.title)}<h1>${esc(m.title)}</h1><div class="jc">JC SCORE <b>${avg(m)}</b></div><a class="btn" href="${url(m)}">Read both reviews →</a></div>
+    <div class="mid">${gallery(m, 'poster')}<h1>${esc(m.title)}</h1><div class="jc">JC SCORE <b>${avg(m)}</b></div><a class="btn" href="${url(m)}">Read both reviews →</a></div>
     ${box('c', 'Cody', f1(m.c), m.cq)}
     </div>
   </section>`;
@@ -229,7 +229,7 @@ fs.cpSync('public', OUT, { recursive: true });
   emit({ pathname: '/', nav: '', title: `${SITE.name} — movies, restaurants and cruises, scored out of ten`, description: SITE.description, image: latest && latest.img,
     jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', '@id': abs('/#site'), name: SITE.name, alternateName: ['Jill and Cody', 'Jill & Cody'], url: abs('/'), description: SITE.description, inLanguage: 'en', publisher: { '@id': abs('/#org') } },
       Object.assign({ '@context': 'https://schema.org' }, ORG)],
-    body: (latest ? hero(latest, 'LATEST REVIEW · ' + CATEGORIES[latest.cat].label.toUpperCase()) : '') + `<div class="wrap">${sections}</div>` });
+    body: (latest ? hero(latest, 'LATEST REVIEW · ' + CATEGORIES[latest.cat].label.toUpperCase()) : '') + `<div class="wrap">${sections}</div>` + (latest && new Set(latest.gallery).size > 1 ? GALLERY_JS : '') });
 }
 
 for (const cat of Object.keys(CATEGORIES)) {
@@ -247,7 +247,7 @@ for (const cat of Object.keys(CATEGORIES)) {
       <div class="a"><div class="head"><h2>The breakdown</h2><a href="${url(latest)}">Full review</a></div>${tape(latest)}
         <div class="head" style="margin-top:40px"><h2>${latest.year} ${lower}</h2><a href="/${cat}/scoreboard/">Scoreboard</a></div>${tiles(thisYear, C.label)}</div>
       <div class="b"><div class="head"><h2>Recent ${lower}</h2><a href="/${cat}/all/">All ${lower}</a></div>${list.slice(1, 6).map(row).join('') || '<p class="empty">Only one review so far.</p>'}</div>
-    </div></section>${about ? about.html : ''}</div>` : `<div class="wrap"><p class="empty">No ${lower} reviewed yet.</p></div>`) });
+    </div></section>${about ? about.html : ''}</div>` + (new Set(latest.gallery).size > 1 ? GALLERY_JS : '') : `<div class="wrap"><p class="empty">No ${lower} reviewed yet.</p></div>`) });
 
   // Scoreboard: one table per year
   const yrs = years(list);

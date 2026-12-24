@@ -195,3 +195,9 @@ legend{font:italic 800 26px 'Barlow Condensed',sans-serif;text-transform:upperca
 .about .qa{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
 .about .qa div{background:var(--panel);border-left:6px solid var(--gold);padding:16px 18px}
 .about .qa h3{font-size:22px;margin-bottom:6px}.about .qa p{margin:0;color:#e6e6ee;font-size:15px;line-height:1.5}
+
+/* Photo carousel inside the tilted poster frame at the top of the home and section pages */
+.mid .gal.poster{aspect-ratio:2/3;border-width:7px;object-fit:unset}
+.mid .gal.poster .gal-track img{object-fit:cover}
+.mid .gal.poster .gal-btn{width:40px;height:40px;font-size:30px}.mid .gal.poster .gal-btn.prev{left:8px}.mid .gal.poster .gal-btn.next{right:8px}
+@media (max-width:640px){.mid .gal.poster .gal-btn{width:34px;height:34px;font-size:26px}.mid .gal.poster .gal-n{font-size:13px;padding:2px 8px}}

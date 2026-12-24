@@ -321,8 +321,31 @@ for (const cat of Object.keys(CATEGORIES)) {
     <span class="t"><b>${esc(m.title)}</b><span>${esc(m.kind)}${m.kind ? ' · ' : ''}${m.year}${both(m) || none(m) ? '' : ' · ' + verdict(m)}</span></span>
     <span class="s j${m.j === null ? ' dim' : ''}" aria-label="Jill ${fj(m)}">${fj(m)}</span><span class="s c${m.c === null ? ' dim' : ''}" aria-label="Cody ${fc(m)}">${fc(m)}</span>
     <span class="s jc${both(m) ? '' : ' dim'}" aria-label="JC ${none(m) ? 'not scored yet' : f1(rank(m))}">${none(m) ? '–' : f1(rank(m))}</span>${none(m) ? '<span class="pill nsp">Not scored yet</span>' : ''}</a>`;
+  // Cruise lines ranked: each line's average across the cruises we have scored on it (podium for the top three)
+  const linesRanked = () => {
+    if (cat !== 'cruises') return '';
+    const mean = (v) => v.length ? v.reduce((x, y) => x + y, 0) / v.length : null;
+    const L = [...new Set(list.map((m) => m.line).filter(Boolean))].map((name) => {
+      const ms = list.filter((m) => m.line === name), sc = ms.filter((m) => !none(m));
+      const j = mean(sc.filter((m) => m.j !== null).map((m) => m.j)), c = mean(sc.filter((m) => m.c !== null).map((m) => m.c));
+      const jc = j !== null && c !== null ? (j + c) / 2 : (j ?? c);
+      return { name, n: ms.length, r: sc.length, j, c, jc, logo: LINE_LOGOS[name] || '' };
+    }).filter((l) => l.r).sort((x, y) => Number(r1(y.jc)) - Number(r1(x.jc)) || (y.j !== null && y.c !== null) - (x.j !== null && x.c !== null) || y.r - x.r || x.name.localeCompare(y.name));
+    if (!L.length) return '';
+    const s1 = (v) => v === null ? '–' : r1(v);
+    const lg = (l) => l.logo ? `<span class="lpl${/msc\.png$/.test(l.logo) ? ' dk' : ''}"><img src="${esc(l.logo)}" alt="${esc(l.name)} logo" loading="lazy"></span>` : '<span class="lpl"></span>';
+    const meta = (l) => `${l.n} cruise${l.n === 1 ? '' : 's'} · ${l.r} reviewed`;
+    const boxes = (l) => `<span class="lps j${l.j === null ? ' dim' : ''}" aria-label="Jill ${s1(l.j)}">${s1(l.j)}</span><span class="lps c${l.c === null ? ' dim' : ''}" aria-label="Cody ${s1(l.c)}">${s1(l.c)}</span>`;
+    const pc = (l, i) => `<div class="lpc${i === 0 ? ' first' : ''}"><span class="lpn">#${i + 1}</span>${lg(l)}<span class="lpt"><b>${esc(l.name)}</b><span>${meta(l)}</span></span><span class="lpbig" aria-label="JC ${s1(l.jc)}">${s1(l.jc)}</span><span class="lpjc">${boxes(l)}<span class="lps jc" aria-hidden="true">${s1(l.jc)}</span></span></div>`;
+    const top = L.slice(0, 3), order = top.length === 3 ? [1, 0, 2] : top.map((_, i) => i);
+    return `<h2 class="yearhead" id="lines">Cruise lines · <span class="rkby">best to worst</span> · ${L.length} line${L.length === 1 ? '' : 's'}</h2>
+      <p class="lpnote">Each line's score is the average of every cruise we have scored on it.</p>
+      <div class="lpod n${top.length}">${order.map((i) => pc(top[i], i)).join('')}</div>
+      ${L.slice(3).map((l, i) => `<div class="lpr"><span class="lpn">${i + 4}</span>${lg(l)}<span class="lpt"><b>${esc(l.name)}</b><span>${meta(l)}</span></span>${boxes(l)}<span class="lps jc">${s1(l.jc)}</span></div>`).join('')}`;
+  };
   emit({ pathname: `/${cat}/ranked/`, nav: cat, crumbs: [['Home', '/'], [C.label, `/${cat}/`], ['Ranked', `/${cat}/ranked/`]], title: `${C.label} ranked — ${SITE.name}`, description: `Every ${C.one} Jill and Cody have reviewed, ranked best to worst.`,
-    body: subnav(cat, 'ranked') + `<div class="wrap"><section class="sec"><div class="head"><h1 style="font-size:44px">${C.label} ranked</h1><div class="chips">${yrs.map((y) => `<a href="#y${y}">${y}</a>`).join('')}</div></div>
+    body: subnav(cat, 'ranked') + `<div class="wrap"><section class="sec"><div class="head"><h1 style="font-size:44px">${C.label} ranked</h1><div class="chips">${linesRanked() ? '<a href="#lines">Cruise lines</a>' : ''}${yrs.map((y) => `<a href="#y${y}">${y}</a>`).join('')}</div></div>
+      ${linesRanked()}
       ${yrs.length ? yrs.map((y) => {
         const yl = list.filter((m) => m.year === y).sort(byRank);
         return `<h2 class="yearhead" id="y${y}">${y} · <span class="rkby">best to worst</span> · ${yl.length} ${yl.length === 1 ? C.one : lower}</h2>

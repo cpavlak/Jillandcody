@@ -369,3 +369,11 @@ body[data-sorted="j"] .tablewrap td.jt{background:#d9361f;box-shadow:0 0 0 2px #
 .nav a.l.p10{background:linear-gradient(100deg,transparent 30%,#fff 44%,#fff 56%,transparent 70%) no-repeat,linear-gradient(135deg,#fff3a6,#ffe14d 40%,#ffc928);background-size:300% 100%,100% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 6px rgba(255,225,77,.6));animation:navp10 3.8s linear infinite}
 @keyframes navp10{0%{background-position:150% 0,0 0}45%,100%{background-position:-50% 0,0 0}}
 @media (prefers-reduced-motion:reduce){.nav a.l.p10{animation:none;background-position:-50% 0,0 0}}
+
+/* Movies: timeline bar in place of a long row of year buttons */
+.tl{display:grid;gap:4px;margin:0 0 22px}
+.tls{background:none;border:0;padding:0;text-align:left;color:#fff;cursor:pointer;min-width:0}
+.tls i{display:block;height:10px;background:#2a2a36}.tls:hover i{background:#55556a}.tls[aria-pressed=true] i{background:var(--gold)}
+.tls b{display:block;font:700 18px 'Barlow Condensed',sans-serif;letter-spacing:1.5px;margin-top:6px}.tls[aria-pressed=true] b{color:var(--gold)}
+.tls small{color:var(--muted);font:600 12px 'Barlow',sans-serif}
+@media (max-width:600px){.tl{gap:3px}.tls b{font-size:14px;letter-spacing:0}.tls small span{display:none}}

@@ -196,6 +196,21 @@ const SORTALL_JS = `<script>(function(){var b=document.querySelector('.sortall')
 g.forEach(function(x){[].forEach.call(x.children,function(c,i){c.setAttribute('data-o',i);var e=c.querySelector('.cap i'),n=e?parseFloat(e.textContent):NaN;c.setAttribute('data-s',isNaN(n)?-1:n)})});
 b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'Sort: newest first':'Sort: best to worst';
 g.forEach(function(x){[].slice.call(x.children).sort(function(p,q){return on?(q.getAttribute('data-s')-p.getAttribute('data-s')||p.getAttribute('data-o')-q.getAttribute('data-o')):p.getAttribute('data-o')-q.getAttribute('data-o')}).forEach(function(c){x.appendChild(c)})})})})();</script>`;
+// Year navigation: plain year buttons, or (movies, many years) a timeline bar: the two newest years on their own, then decades.
+// Tapping a segment shows only that group; tapping it again shows everything.
+const TL_JS = `<script>(function(){var t=document.querySelector('[data-tl]');if(!t)return;
+function show(ys){[].slice.call(document.querySelectorAll('h2.yearhead[id^=y]')).forEach(function(h){var on=!ys||ys.indexOf(h.id.slice(1))>-1,e=h;while(e&&(e===h||!(e.matches&&e.matches('h2.yearhead')))){e.style.display=on?'':'none';e=e.nextElementSibling}})}
+t.addEventListener('click',function(ev){var b=ev.target.closest('.tls');if(!b)return;var was=b.getAttribute('aria-pressed')==='true';[].forEach.call(t.querySelectorAll('.tls'),function(x){x.setAttribute('aria-pressed','false')});
+if(was){show(null)}else{b.setAttribute('aria-pressed','true');show(b.getAttribute('data-y').split(','))}})})();</script>`;
+function yearNav(cat, yrs, list) {
+  const chips = `<div class="chips">${yrs.map((y) => `<a href="#y${y}">${y}</a>`).join('')}</div>`;
+  if (cat !== 'movies' || yrs.length <= 6) return chips;
+  const sorted = [...yrs].sort((a, b) => b - a), groups = sorted.slice(0, 2).map((y) => ({ label: String(y), ys: [y] }));
+  for (const y of sorted.slice(2)) { const label = Math.floor(y / 10) * 10 + 's'; const g = groups.find((x) => x.label === label); if (g) g.ys.push(y); else groups.push({ label, ys: [y] }); }
+  return `</div><div class="tl" data-tl style="grid-template-columns:repeat(${groups.length},1fr)">${groups.map((g) => { const n = list.filter((m) => g.ys.includes(m.year)).length;
+    return `<button class="tls" type="button" aria-pressed="false" data-y="${g.ys.join(',')}"><i></i><b>${g.label}</b><small>${n}<span> ${C_ONE(cat, n)}</span></small></button>`; }).join('')}</div><div>${TL_JS}`;
+}
+const C_ONE = (cat, n) => n === 1 ? CATEGORIES[cat].one : CATEGORIES[cat].label.toLowerCase();
 function subnav(cat, view) {
   const link = (v, text) => `<a href="/${cat}/${v ? v + '/' : ''}"${view === v ? ' aria-current="page"' : ''}>${text}</a>`;
   return `<div class="sub"><div class="wrap">${link('', 'Latest review')}${link('scoreboard', 'Scoreboard')}${link('ranked', 'Ranked')}${cat === 'cruises' ? link('lines', 'Cruise lines') : ''}${link('all', 'All ' + CATEGORIES[cat].label.toLowerCase())}</div></div>`;
@@ -313,7 +328,7 @@ for (const cat of Object.keys(CATEGORIES)) {
   // Scoreboard: one table per year
   const yrs = years(list);
   emit({ pathname: `/${cat}/scoreboard/`, nav: cat, crumbs: [['Home', '/'], [C.label, `/${cat}/`], ['Scoreboard', `/${cat}/scoreboard/`]], title: `${C.label} scoreboard — ${SITE.name}`, description: `Jill and Cody's ${lower} ranked by combined score, year by year.`,
-    body: subnav(cat, 'scoreboard') + `<div class="wrap"><section class="sec"><div class="head"><h1 style="font-size:44px">${C.label} scoreboard</h1><div class="chips">${yrs.map((y) => `<a href="#y${y}">${y}</a>`).join('')}</div></div>
+    body: subnav(cat, 'scoreboard') + `<div class="wrap"><section class="sec"><div class="head"><h1 style="font-size:44px">${C.label} scoreboard</h1>${yearNav(cat, yrs, list)}</div>
       ${yrs.length ? yrs.map((y) => {
         const yl = list.filter((m) => m.year === y).sort((a, b) => rank(b) - rank(a) || b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
         return `<h2 class="yearhead" id="y${y}">${y}</h2>${tiles(yl, C.label)}
@@ -353,7 +368,7 @@ for (const cat of Object.keys(CATEGORIES)) {
     body: subnav(cat, 'lines') + `<div class="wrap"><section class="sec"><div class="head"><h1 style="font-size:44px">Cruise lines ranked</h1></div>
       ${linesRanked() || '<p class="lpnote">No cruise lines scored yet.</p>'}</section></div>` });
   emit({ pathname: `/${cat}/ranked/`, nav: cat, crumbs: [['Home', '/'], [C.label, `/${cat}/`], ['Ranked', `/${cat}/ranked/`]], title: `${C.label} ranked — ${SITE.name}`, description: `Every ${C.one} Jill and Cody have reviewed, ranked best to worst.`,
-    body: subnav(cat, 'ranked') + `<div class="wrap"><section class="sec"><div class="head"><h1 style="font-size:44px">${C.label} ranked</h1><div class="chips">${yrs.map((y) => `<a href="#y${y}">${y}</a>`).join('')}</div></div>
+    body: subnav(cat, 'ranked') + `<div class="wrap"><section class="sec"><div class="head"><h1 style="font-size:44px">${C.label} ranked</h1>${yearNav(cat, yrs, list)}</div>
       ${yrs.length ? yrs.map((y) => {
         const yl = list.filter((m) => m.year === y).sort(byRank);
         return `<h2 class="yearhead" id="y${y}">${y} · <span class="rkby">best to worst</span> · ${yl.length} ${yl.length === 1 ? C.one : lower}</h2>
@@ -365,7 +380,7 @@ for (const cat of Object.keys(CATEGORIES)) {
   emit({ pathname: `/${cat}/all/`, nav: cat, crumbs: [['Home', '/'], [C.label, `/${cat}/`], [`All ${lower}`, `/${cat}/all/`]],
     jsonld: !list.some((m) => !thin(m)) ? null : { '@context': 'https://schema.org', '@type': 'ItemList', name: `${C.label} reviewed by Jill and Cody`, numberOfItems: list.filter((m) => !thin(m)).length,
       itemListElement: list.filter((m) => !thin(m)).map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.title, url: abs(url(m)) })) }, title: `All ${lower} — ${SITE.name}`, description: `The full list of ${lower} reviewed by Jill and Cody, newest first, grouped by year.`,
-    body: subnav(cat, 'all') + `<div class="wrap"><section class="sec"><div class="head"><h1 style="font-size:44px">All ${lower}</h1><div class="chips">${cat === 'movies' && yrs.length ? '<button class="sortall" type="button" aria-pressed="false">Sort: best to worst</button>' : ''}${yrs.map((y) => `<a href="#y${y}">${y}</a>`).join('')}</div></div>
+    body: subnav(cat, 'all') + `<div class="wrap"><section class="sec"><div class="head"><h1 style="font-size:44px">All ${lower}</h1>${cat === 'movies' && yrs.length ? '<div class="chips"><button class="sortall" type="button" aria-pressed="false">Sort: best to worst</button></div>' : ''}${yearNav(cat, yrs, list)}</div>
       ${yrs.length ? yrs.map((y) => `<h2 class="yearhead" id="y${y}">${y}</h2><div class="grid">${list.filter((m) => m.year === y).map(card).join('')}</div>`).join('') : `<p class="empty">No ${lower} reviewed yet.</p>`}</section></div>${cat === 'movies' ? SORTALL_JS : ''}` });
 
   // One page per review

@@ -12,7 +12,8 @@ const CATEGORIES = {
 const OUT = 'dist';
 
 // ---------- Load content ----------
-// Scores are 0 to 10 with one decimal place (9.9 stays 9.9). A score left empty
+// Scores are 0 to 10 with one decimal place (9.9 stays 9.9). Final scores are worked out as the average of the
+// category scores (see below). A score left empty
 // (for example Jill has not scored the movie yet) is null and shows as "–".
 const score = (v) => (v === null || v === undefined || v === '' || !Number.isFinite(Number(v))) ? null
   : Math.max(0, Math.min(10, Math.round(Number(v) * 10) / 10));
@@ -31,16 +32,22 @@ for (const cat of Object.keys(CATEGORIES)) {
     try { d = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')); } catch (e) { console.warn('Skipped unreadable file: ' + file); continue; }
     if (!d || !d.title) continue;
     const date = String(d.date || '').slice(0, 10) || '1970-01-01';
+    // A person's final score is the average of their category scores (ones left at 0 or empty don't count).
+    // With no category scores at all, the final score typed into the form is used instead.
+    const rows = CATEGORIES[cat].rows.map(([key]) => [score(d['jill_' + key]), score(d['cody_' + key])]);
+    const final = (i, typed) => { const v = rows.map((r) => r[i]).filter((x) => x); return v.length ? Number(r1(v.reduce((a, b) => a + b, 0) / v.length)) : score(typed); };
+    const J = final(0, d.jill_score), Cd = final(1, d.cody_score);
+    if (process.env.SCORE_DIFF && (J !== score(d.jill_score) || Cd !== score(d.cody_score))) console.log(`DIFF\t${cat}\t${d.title}\tJill ${score(d.jill_score)} -> ${J}\tCody ${score(d.cody_score)} -> ${Cd}`);
     items.push({
       cat, id: file.replace(/\.json$/, ''), title: String(d.title), kind: String(d.kind || ''), date, year: Number(date.slice(0, 4)),
-      img: d.image ? String(d.image) : '', gallery: (Array.isArray(d.gallery) ? d.gallery : []).map((g) => String(g && typeof g === 'object' ? g.photo || '' : g)).filter(Boolean), j: score(d.jill_score), c: score(d.cody_score),
-      rows: CATEGORIES[cat].rows.map(([key]) => [score(d['jill_' + key]), score(d['cody_' + key])]),
+      img: d.image ? String(d.image) : '', gallery: (Array.isArray(d.gallery) ? d.gallery : []).map((g) => String(g && typeof g === 'object' ? g.photo || '' : g)).filter(Boolean), j: J, c: Cd,
+      rows,
       jq: String(d.jill_verdict || ''), cq: String(d.cody_verdict || ''), jr: String(d.jill_review || ''), cr: String(d.cody_review || ''),
       sample: d.sample === true,
       // draft: true keeps a page out of Google and the sitemap (test scores, unfinished write-ups).
       draft: d.draft === true,
       // "Did not review": that person shows N/A and the other person's score stands on its own.
-      skipJ: d.jill_skip === true && score(d.jill_score) === null, skipC: d.cody_skip === true && score(d.cody_score) === null,
+      skipJ: d.jill_skip === true && J === null, skipC: d.cody_skip === true && Cd === null,
       // Optional link to our YouTube vlog; shows a "Watch the vlog" bar on the review page.
       vlog: /^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(String(d.vlog || '').trim()) ? String(d.vlog).trim() : '',
       // Cruises only: length in days, cruise line and ship, used for the "days cruised" totals.

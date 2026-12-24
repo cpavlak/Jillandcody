@@ -31,7 +31,7 @@ content:
         label: "Jill did not review this one (shows N/A; the other score stands on its own)"
         type: boolean
       - name: jill_score
-        label: "Jill: final score (0-10)"
+        label: "Jill: final score (0-10). Only used when no category scores are entered; otherwise the site averages the categories"
         type: number
         options:
           min: 0
@@ -58,7 +58,7 @@ content:
         label: "Cody did not review this one (shows N/A; the other score stands on its own)"
         type: boolean
       - name: cody_score
-        label: "Cody: final score (0-10)"
+        label: "Cody: final score (0-10). Only used when no category scores are entered; otherwise the site averages the categories"
         type: number
         required: true
         options:
@@ -114,7 +114,7 @@ content:
         label: "Jill did not review this one (shows N/A; the other score stands on its own)"
         type: boolean
       - name: jill_score
-        label: "Jill: final score (0-10)"
+        label: "Jill: final score (0-10). Only used when no category scores are entered; otherwise the site averages the categories"
         type: number
         options:
           min: 0
@@ -153,7 +153,7 @@ content:
         label: "Cody did not review this one (shows N/A; the other score stands on its own)"
         type: boolean
       - name: cody_score
-        label: "Cody: final score (0-10)"
+        label: "Cody: final score (0-10). Only used when no category scores are entered; otherwise the site averages the categories"
         type: number
         required: true
         options:
@@ -237,7 +237,7 @@ content:
         label: "Jill did not review this one (shows N/A; the other score stands on its own)"
         type: boolean
       - name: jill_score
-        label: "Jill: final score (0-10)"
+        label: "Jill: final score (0-10). Only used when no category scores are entered; otherwise the site averages the categories"
         type: number
         options:
           min: 0
@@ -276,7 +276,7 @@ content:
         label: "Cody did not review this one (shows N/A; the other score stands on its own)"
         type: boolean
       - name: cody_score
-        label: "Cody: final score (0-10)"
+        label: "Cody: final score (0-10). Only used when no category scores are entered; otherwise the site averages the categories"
         type: number
         required: true
         options:

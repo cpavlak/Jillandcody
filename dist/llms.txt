@@ -57,13 +57,13 @@ Jill and Cody are a married couple who review the cruises they have taken, the m
 - [Forty1](https://jillandcody.com/restaurants/forty1/): Sedona, AZ, 2026. Cody 10.0/10.
 - [Catch](https://jillandcody.com/restaurants/catch/): Scottsdale, AZ, 2026. Cody 10.0/10.
 - [Hokkaido Japanese & Ramen](https://jillandcody.com/restaurants/hokkaido-japanese-and-ramen/): Southampton, UK, 2025. Cody 10.0/10.
-- [No Drama Burger](https://jillandcody.com/restaurants/no-drama-burger/): Bangkok, Thailand, 2025. Cody 10.0/10.
 - [Summer Seaside Restaurant](https://jillandcody.com/restaurants/summer-seaside-restaurant/): Phuket, Thailand, 2025. Cody 10.0/10.
+- [No Drama Burger](https://jillandcody.com/restaurants/no-drama-burger/): Bangkok, Thailand, 2025. Cody 9.4/10.
 - [X coffee GINZA](https://jillandcody.com/restaurants/x-coffee-ginza/): Tokyo, Japan, 2024. Cody 10.0/10.
 
 ## Movies reviews
 
-- [DIgger](https://jillandcody.com/movies/digger/): Sci-Fi, 2026. Jill 7.0/10, Cody 9.0/10, JC score 8.0/10.
+- [DIgger](https://jillandcody.com/movies/digger/): Sci-Fi, 2026. Jill 7.5/10, Cody 9.6/10, JC score 8.6/10.
 - [Project Hail Mary](https://jillandcody.com/movies/project-hail-mary/): 2026. Cody 9.8/10.
 - [Mayday](https://jillandcody.com/movies/mayday/): 2026. Cody 9.6/10.
 - [Michael](https://jillandcody.com/movies/michael/): 2026. Cody 9.6/10.
@@ -110,11 +110,11 @@ Jill and Cody are a married couple who review the cruises they have taken, the m
 - [Young Washington](https://jillandcody.com/movies/young-washington/): 2026. Cody 6.7/10.
 - [Spider Island](https://jillandcody.com/movies/spider-island/): 2026. Cody 6.6/10.
 - [Other Mommy](https://jillandcody.com/movies/other-mommy/): 2026. Cody 5.9/10.
-- [Avengers DoomsDay](https://jillandcody.com/movies/avengers-doomsday/): 2026. Jill 5.0/10, Cody 6.7/10, JC score 5.9/10.
 - [Greenland 2](https://jillandcody.com/movies/greenland-2/): 2026. Cody 5.8/10.
 - [It Ends](https://jillandcody.com/movies/it-ends/): 2026. Cody 5.6/10.
 - [Primetime](https://jillandcody.com/movies/primetime/): 2026. Cody 5.5/10.
 - [Backrooms](https://jillandcody.com/movies/backrooms/): 2026. Cody 4.1/10.
 - [We Bury The Dead](https://jillandcody.com/movies/we-bury-the-dead/): 2026. Cody 2.7/10.
+- [Avengers DoomsDay](https://jillandcody.com/movies/avengers-doomsday/): 2026. Jill 1.1/10, Cody 4.0/10, JC score 2.6/10.
 - [Hokum](https://jillandcody.com/movies/hokum/): 2026. Cody 1.0/10.
 - [I'd Kick You If I Had Legs](https://jillandcody.com/movies/id-kick-you-if-i-had-legs/): 2026. Cody 0.0/10.

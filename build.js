@@ -105,13 +105,12 @@ function cruiseTotals(list) {
   const days = list.reduce((s, m) => s + m.days, 0);
   if (!days) return '';
   const uniq = (key) => new Set(list.map((m) => m[key]).filter(Boolean)).size;
-  const longest = Math.max(...list.map((m) => m.days));
   return `<section class="totals" aria-label="Cruise totals"><div class="wrap">
     <div class="tot main"><b>${days}</b><span>Total days cruised</span></div>
     <div class="tot"><b>${list.length}</b><span>Cruises</span></div>
     <div class="tot"><b>${uniq('line')}</b><span>Cruise lines</span></div>
-    <div class="tot"><b>${uniq('ship')}</b><span>Named ships</span></div>
-    <div class="tot"><b>${longest}</b><span>Longest, in days</span></div></div></section>`;
+    <div class="tot"><b>${uniq('ship')}</b><span>Ships</span></div>
+    ${SITE.countries_visited ? `<div class="tot"><b>${esc(SITE.countries_visited)}</b><span>Countries</span></div>` : ''}</div></section>`;
 }
 function subnav(cat, view) {
   const link = (v, text) => `<a href="/${cat}/${v ? v + '/' : ''}"${view === v ? ' aria-current="page"' : ''}>${text}</a>`;

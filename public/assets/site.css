@@ -161,10 +161,11 @@ legend{font:italic 800 26px 'Barlow Condensed',sans-serif;text-transform:upperca
 .rk .dim{opacity:.45}
 @media (max-width:700px){.sec .yearhead{font-size:26px}.rkhead,.rk{grid-template-columns:30px 40px minmax(0,1fr) 46px 46px 50px;gap:8px}.rkhead{padding:0 8px 6px 12px;font-size:12px;letter-spacing:1px}.rk{padding:6px 8px 6px 6px}.rk .n{font-size:26px}.rk .p{width:40px;height:60px}.rk .t b{font-size:19px;white-space:normal;overflow:visible;overflow-wrap:anywhere}.rk .t span{font-size:12px}.rk .s{font-size:21px;padding:7px 0}.rk .jc{padding:5px 0}}
 
-/* Cruise totals band (top of the cruises page) */
+/* Cruise totals band (top of the cruises page): each number centred over its centred label */
 .totals{background:linear-gradient(90deg,rgba(255,59,78,.16),rgba(47,124,255,.16));border-bottom:1px solid var(--line)}
 .totals .wrap{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:12px;padding-top:18px;padding-bottom:18px;align-items:end}
+.tot{text-align:center;min-width:0}
 .tot b{display:block;font:italic 800 46px/1 'Barlow Condensed',sans-serif}
-.tot span{font:700 15px 'Barlow Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.tot span{display:block;margin-top:6px;font:700 15px/1.1 'Barlow Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .tot.main b{font-size:84px;color:var(--gold)}.tot.main span{font-size:20px;color:#fff}
-@media (max-width:700px){.totals .wrap{grid-template-columns:repeat(4,1fr);gap:10px}.tot.main{grid-column:1/-1}.tot.main b{font-size:68px}.tot b{font-size:34px}.tot span{font-size:12px;letter-spacing:1px}}
+@media (max-width:700px){.totals .wrap{grid-template-columns:repeat(4,1fr);gap:10px 6px}.tot.main{grid-column:1/-1}.tot.main b{font-size:68px}.tot b{font-size:36px}.tot span{font-size:clamp(11px,3.3vw,14px);letter-spacing:.5px}}

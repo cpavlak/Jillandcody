@@ -15,5 +15,10 @@
     "/img/restaurants/x-coffee-ginza/1.jpg",
     "/img/restaurants/x-coffee-ginza/3.jpg"
   ],
-  "food_label": "Coffee"
+  "food_label": "Coffee",
+  "jill_food": 9.9,
+  "jill_service": 10,
+  "jill_atmosphere": 7.8,
+  "jill_value": 9.8,
+  "jill_review": "I loved this coffee place. They took their time. They made the coffee an art form. The coffee was wonderful. The service was wonderful. The only thing I would say could have been better was it was just a very small place, so it was almost like you couldn't get a guaranteed seat. But overall, highly recommend. Almost a 10 out of 10."
 }

@@ -285,8 +285,8 @@ for (const cat of Object.keys(CATEGORIES)) {
       ${yrs.length ? yrs.map((y) => {
         const yl = list.filter((m) => m.year === y).sort((a, b) => rank(b) - rank(a) || b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
         return `<h2 class="yearhead" id="y${y}">${y}</h2>${tiles(yl, C.label)}
-        <div class="tablewrap" style="margin-top:22px"><table><thead><tr><th>RK</th><th>${C.one.toUpperCase()}</th><th class="n">${sortBtn('j', 'JILL')}</th><th class="n">${sortBtn('c', 'CODY')}</th><th class="n">${sortBtn('jc', 'JC')}</th><th class="n">VERDICT</th></tr></thead>
-        <tbody data-sortlist>${yl.map((m, i) => `<tr data-i="${i}" data-j="${m.j ?? ''}" data-c="${m.c ?? ''}" data-jc="${avg(m) === '–' ? '' : avg(m)}"><td data-rk>${i + 1}</td><td><a href="${url(m)}">${pic(m)}${esc(m.title)}</a></td><td class="n jt">${fj(m)}</td><td class="n ct">${fc(m)}</td><td class="n g">${avg(m)}</td><td class="n"><span class="pill">${verdict(m)}</span></td></tr>`).join('')}</tbody></table></div>`;
+        <div class="tablewrap" style="margin-top:22px"><table><thead><tr><th>RK</th><th>${C.one.toUpperCase()}</th><th class="n sth">${sortBtn('j', 'JILL')}</th><th class="n sth">${sortBtn('c', 'CODY')}</th><th class="n sth">${sortBtn('jc', 'JC')}</th><th class="n">VERDICT</th></tr></thead>
+        <tbody data-sortlist>${yl.map((m, i) => `<tr data-i="${i}" data-j="${m.j ?? ''}" data-c="${m.c ?? ''}" data-jc="${avg(m) === '–' ? '' : avg(m)}"><td data-rk>${i + 1}</td><td><a href="${url(m)}">${pic(m)}<span class="tn">${esc(m.title)}</span></a></td><td class="n jt${m.j === null ? ' dm' : ''}">${fj(m)}</td><td class="n ct${m.c === null ? ' dm' : ''}">${fc(m)}</td><td class="n g${avg(m) === '–' ? ' dm' : ''}">${avg(m)}</td><td class="n vd"><span class="pill">${verdict(m)}</span></td></tr>`).join('')}</tbody></table></div>`;
       }).join('') : `<p class="empty">No ${lower} reviewed yet.</p>`}</section></div>` + SORT_JS });
 
   // Ranked: one line per review, best first, year by year

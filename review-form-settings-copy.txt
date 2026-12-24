@@ -296,6 +296,9 @@ content:
       - name: route
         label: "Animated route map (optional; a route.mp4 file path. It always shows as the second photo)"
         type: string
+      - name: part
+        label: "Back-to-back cruise (optional; write it like: 1 of 3)"
+        type: string
       - name: gallery
         label: "More photos (shown as a click-through gallery, the main photo first)"
         type: image

@@ -345,10 +345,22 @@ body[data-sorted="j"] .tablewrap td.jt{background:#d9361f;box-shadow:0 0 0 2px #
 /* Movie cards: score colour by rating */
 .card .cap i .ht{text-shadow:0 1px 3px #000}
 .card .cap i .h0{color:#fff}.card .cap i .h3{color:#78c8ff}.card .cap i .h6{color:#ff9632}.card .cap i .h8{color:#ff2d2d}
-.card .cap i .h10{background:linear-gradient(100deg,transparent 38%,rgba(255,255,255,.95) 50%,transparent 62%) no-repeat,linear-gradient(135deg,#fff3a6,#ffe14d 40%,#ffc928);background-size:260% 100%,100% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 7px rgba(255,225,77,.75));animation:p10box 3.8s cubic-bezier(.4,0,.2,1) infinite}
-@media (prefers-reduced-motion:reduce){.card .cap i .h10{animation:none;background-position:-60% 0,0 0}}
+/* Gold 10 - variant C: whole card lights up */
+.card:has(.h10){border-color:#ffe14d;box-shadow:0 0 0 1px #ffe14d,0 0 16px 1px rgba(255,225,77,.5);animation:scCard 3.8s ease-out infinite}
+.card:has(.h10)::after{content:"";position:absolute;z-index:3;top:-20%;bottom:-20%;left:0;width:70%;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,244,190,.35) 28%,rgba(255,255,255,.97) 44%,rgba(255,255,255,.97) 56%,rgba(255,244,190,.35) 72%,rgba(255,255,255,0) 100%);transform:translateX(-165%) skewX(-20deg);opacity:0;animation:scSweep 3.8s cubic-bezier(.35,0,.65,1) infinite}
+.card .cap i .h10{display:inline-block;background:linear-gradient(135deg,#fff3a6,#ffe14d 40%,#ffc928);background-size:100% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 0 6px rgba(255,225,77,.8));animation:scNum 3.8s ease-out infinite}
+@keyframes scSweep{0%{transform:translateX(-165%) skewX(-20deg);opacity:0}3%{opacity:1}31%{opacity:1}34%,100%{transform:translateX(205%) skewX(-20deg);opacity:0}}
+@keyframes scCard{0%,10%{box-shadow:0 0 0 1px #ffe14d,0 0 16px 1px rgba(255,225,77,.5)}24%{box-shadow:0 0 0 2px #fff6c4,0 0 34px 8px rgba(255,236,140,.95)}54%,100%{box-shadow:0 0 0 1px #ffe14d,0 0 16px 1px rgba(255,225,77,.5)}}
+@keyframes scNum{0%,20%{-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 6px rgba(255,225,77,.8));transform:scale(1)}27%{-webkit-text-fill-color:#fff;filter:drop-shadow(0 0 12px #fff) drop-shadow(0 0 20px rgba(255,225,77,1));transform:scale(1.12)}37%{-webkit-text-fill-color:#fff;filter:drop-shadow(0 0 10px #fff) drop-shadow(0 0 18px rgba(255,225,77,1));transform:scale(1.06)}62%,100%{-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 6px rgba(255,225,77,.8));transform:scale(1)}}
+.card .cap i .h10{transform-origin:100% 100%}
+@media (prefers-reduced-motion:reduce){.card:has(.h10),.card:has(.h10)::after,.card .cap i .h10{animation:none}.card:has(.h10)::after{display:none}}
 
 /* All movies: sort button */
 .sortall{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--gold);background:transparent;color:var(--gold);font:700 20px 'Barlow Condensed',sans-serif;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer}
 .sortall:hover,.sortall[aria-pressed=true]{background:var(--gold);color:var(--ink)}
 @media (max-width:600px){.sortall{font-size:17px;padding:0 12px}}
+
+/* Back-to-back cruises: "1 of 3" tag on cards and on the cruise page */
+.card .pt{position:absolute;left:8px;top:36px;background:var(--gold);color:var(--ink);font:700 14px 'Barlow Condensed',sans-serif;letter-spacing:1.5px;text-transform:uppercase;padding:2px 8px;z-index:2}
+.ptd{display:inline-flex;align-items:stretch;margin:6px 0 4px;font:700 16px 'Barlow Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase}
+.ptd span{border:2px solid var(--gold);border-right:0;color:var(--gold);padding:4px 10px}.ptd b{background:var(--gold);color:var(--ink);padding:6px 12px;font-weight:700}

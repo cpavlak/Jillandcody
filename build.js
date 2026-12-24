@@ -65,7 +65,7 @@ for (const cat of Object.keys(CATEGORIES)) {
       website: /^https:\/\/[^\s"'<>]+$/.test(String(d.website || '').trim()) ? String(d.website).trim() : (cat === 'cruises' && LINE_SITES[String(d.line || '').trim()]) || '',
       vlog: /^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(String(d.vlog || '').trim()) ? String(d.vlog).trim() : '',
       // Cruises only: length in days, cruise line and ship, used for the "days cruised" totals.
-      days: Number.isFinite(Number(d.days)) ? Math.max(0, Math.round(Number(d.days))) : 0, line: String(d.line || ''), ship: String(d.ship || '')
+      days: Number.isFinite(Number(d.days)) ? Math.max(0, Math.round(Number(d.days))) : 0, line: String(d.line || ''), ship: String(d.ship || ''), part: /^\d{1,2} of \d{1,2}$/i.test(String(d.part || '').trim()) ? String(d.part).trim().toLowerCase() : ''
     });
   }
 }
@@ -129,7 +129,7 @@ const row = (m) => `<a class="row" href="${url(m)}">${pic(m)}<span class="t"><b>
   <span class="pill">${verdict(m)}</span><span class="sc" aria-label="Jill ${fj(m)}, Cody ${fc(m)}"><span class="sj">${fj(m)}</span><span class="scd">${fc(m)}</span></span></a>`;
 // Movie cards: the score's colour shows the rating (white under 3, light blue 3 to 5.9, orange 6 to 7.9, red 8 and up, gold for a 10)
 const heat = (v) => { const n = Number(v); return n >= 10 ? 'ht h10' : n >= 8 ? 'ht h8' : n >= 6 ? 'ht h6' : n >= 3 ? 'ht h3' : 'ht h0'; };
-const card = (m) => `<a class="card" href="${url(m)}">${pic(m)}${m.cat === 'cruises' && m.websiteLogo ? `<span class="lb${/msc\.png$/.test(m.websiteLogo) ? ' dk' : ''}"><img src="${esc(m.websiteLogo)}" alt="" loading="lazy"></span>` : ''}<span class="yr">${m.year}</span><span class="cap"><b>${esc(m.title)}</b><i>${m.cat === 'movies' && (m.j ?? m.c) !== null ? `<span class="${heat(both(m) ? avg(m) : f1(m.j ?? m.c))}">${both(m) ? avg(m) : f1(m.j ?? m.c)}</span>` : both(m) ? avg(m) : `<span class="${m.j === null ? 'ct' : 'jt'}">${f1(m.j ?? m.c)}</span>`}</i></span></a>`;
+const card = (m) => `<a class="card" href="${url(m)}">${pic(m)}${m.cat === 'cruises' && m.websiteLogo ? `<span class="lb${/msc\.png$/.test(m.websiteLogo) ? ' dk' : ''}"><img src="${esc(m.websiteLogo)}" alt="" loading="lazy"></span>` : ''}<span class="yr">${m.year}</span>${m.part ? `<span class="pt">${esc(m.part)}</span>` : ''}<span class="cap"><b>${esc(m.title)}</b><i>${m.cat === 'movies' && (m.j ?? m.c) !== null ? `<span class="${heat(both(m) ? avg(m) : f1(m.j ?? m.c))}">${both(m) ? avg(m) : f1(m.j ?? m.c)}</span>` : both(m) ? avg(m) : `<span class="${m.j === null ? 'ct' : 'jt'}">${f1(m.j ?? m.c)}</span>`}</i></span></a>`;
 function tiles(list, noun) {
   const agreed = list.filter((m) => verdict(m) === 'Agreed').length;
   const split = list.filter((m) => verdict(m) === 'Split').length;
@@ -386,7 +386,7 @@ for (const cat of Object.keys(CATEGORIES)) {
         review: [m.j !== null && reviewLd('Jill', m.j, m.jr), m.c !== null && reviewLd('Cody', m.c, m.cr)].filter(Boolean) },
       body: subnav(cat, null) + `<div class="wrap"><article class="sec"><div class="detail">${m.website ? `<div class="leftcol">${gallery(m)}${siteBar(m, 'side')}</div>` : gallery(m)}<div class="info">
         <div class="cond" style="letter-spacing:4px;font-weight:700;color:var(--gold)">${C.one.toUpperCase()}${m.kind ? ' · ' + esc(m.kind).toUpperCase() : ''} · ${m.year} · ${verdict(m).toUpperCase()}</div>
-        <h1>${esc(m.title)}${sampleTag(m)}</h1>${!m.sample && !m.draft && (m.j === 10 || m.c === 10) ? '<a class="p10b" href="/perfect-10s/"><b>★</b><span>Perfect 10</span></a>' : ''}
+        <h1>${esc(m.title)}${sampleTag(m)}</h1>${m.part ? `<div class="ptd"><span>Back-to-back cruise</span><b>${esc(m.part)}</b></div>` : ''}${!m.sample && !m.draft && (m.j === 10 || m.c === 10) ? '<a class="p10b" href="/perfect-10s/"><b>★</b><span>Perfect 10</span></a>' : ''}
         <div class="big"><div class="bj"><img class="av" src="/img/people/jill.webp" alt="" width="600" height="600"><span>JILL</span><b>${fj(m)}</b></div><div class="bc"><img class="av" src="/img/people/cody.webp" alt="" width="600" height="600"><span>CODY</span><b>${fc(m)}</b></div><div class="bb${avg(m) === '10.0' && !m.sample && !m.draft ? ' star' : ''}"><span>JC SCORE</span><b>${avg(m)}</b></div></div>
         ${vlogBar(m)}<div class="head"><h2>The breakdown</h2></div>${tape(m)}</div></div>
         <div class="rev"><article><h3>Jill's review</h3>${m.jq ? `<p><strong>“${esc(m.jq)}”</strong></p>` : ''}${paragraphs(m.jr, m.skipJ ? 'Jill sat this one out.' : 'Review coming soon.')}</article>

@@ -191,7 +191,7 @@ rows.forEach(function(r,i){list.appendChild(r);var n=r.querySelector('[data-rk]'
 document.querySelectorAll('.rkby').forEach(function(x){x.textContent=names[k]+(d==='d'?'best to worst':'worst to best')})})})();</script>`;
 function subnav(cat, view) {
   const link = (v, text) => `<a href="/${cat}/${v ? v + '/' : ''}"${view === v ? ' aria-current="page"' : ''}>${text}</a>`;
-  return `<div class="sub"><div class="wrap">${link('', 'Latest review')}${link('scoreboard', 'Scoreboard')}${link('ranked', 'Ranked')}${link('all', 'All ' + CATEGORIES[cat].label.toLowerCase())}</div></div>`;
+  return `<div class="sub"><div class="wrap">${link('', 'Latest review')}${link('scoreboard', 'Scoreboard')}${link('ranked', 'Ranked')}${cat === 'cruises' ? link('lines', 'Cruise lines') : ''}${link('all', 'All ' + CATEGORIES[cat].label.toLowerCase())}</div></div>`;
 }
 function hero(m, tag) {
   // Score boxes with our cut-out headshots popping out of the top (same look as the Instagram card).
@@ -338,14 +338,16 @@ for (const cat of Object.keys(CATEGORIES)) {
     const boxes = (l) => `<span class="lps j${l.j === null ? ' dim' : ''}" aria-label="Jill ${s1(l.j)}">${s1(l.j)}</span><span class="lps c${l.c === null ? ' dim' : ''}" aria-label="Cody ${s1(l.c)}">${s1(l.c)}</span>`;
     const pc = (l, i) => `<div class="lpc${i === 0 ? ' first' : ''}"><span class="lpn">#${i + 1}</span>${lg(l)}<span class="lpt"><b>${esc(l.name)}</b><span>${meta(l)}</span></span><span class="lpbig" aria-label="JC ${s1(l.jc)}">${s1(l.jc)}</span><span class="lpjc">${boxes(l)}<span class="lps jc" aria-hidden="true">${s1(l.jc)}</span></span></div>`;
     const top = L.slice(0, 3), order = top.length === 3 ? [1, 0, 2] : top.map((_, i) => i);
-    return `<h2 class="yearhead" id="lines">Cruise lines · <span class="rkby">best to worst</span> · ${L.length} line${L.length === 1 ? '' : 's'}</h2>
+    return `<h2 class="yearhead" id="lines">Best to worst · ${L.length} line${L.length === 1 ? '' : 's'}</h2>
       <p class="lpnote">Each line's score is the average of every cruise we have scored on it.</p>
       <div class="lpod n${top.length}">${order.map((i) => pc(top[i], i)).join('')}</div>
       ${L.slice(3).map((l, i) => `<div class="lpr"><span class="lpn">${i + 4}</span>${lg(l)}<span class="lpt"><b>${esc(l.name)}</b><span>${meta(l)}</span></span>${boxes(l)}<span class="lps jc">${s1(l.jc)}</span></div>`).join('')}`;
   };
+  if (cat === 'cruises') emit({ pathname: '/cruises/lines/', nav: cat, crumbs: [['Home', '/'], [C.label, '/cruises/'], ['Cruise lines', '/cruises/lines/']], title: `Cruise lines ranked — ${SITE.name}`, description: 'The cruise lines Jill and Cody have reviewed, ranked best to worst by the average score of the cruises they have taken on each.',
+    body: subnav(cat, 'lines') + `<div class="wrap"><section class="sec"><div class="head"><h1 style="font-size:44px">Cruise lines ranked</h1></div>
+      ${linesRanked() || '<p class="lpnote">No cruise lines scored yet.</p>'}</section></div>` });
   emit({ pathname: `/${cat}/ranked/`, nav: cat, crumbs: [['Home', '/'], [C.label, `/${cat}/`], ['Ranked', `/${cat}/ranked/`]], title: `${C.label} ranked — ${SITE.name}`, description: `Every ${C.one} Jill and Cody have reviewed, ranked best to worst.`,
-    body: subnav(cat, 'ranked') + `<div class="wrap"><section class="sec"><div class="head"><h1 style="font-size:44px">${C.label} ranked</h1><div class="chips">${linesRanked() ? '<a href="#lines">Cruise lines</a>' : ''}${yrs.map((y) => `<a href="#y${y}">${y}</a>`).join('')}</div></div>
-      ${linesRanked()}
+    body: subnav(cat, 'ranked') + `<div class="wrap"><section class="sec"><div class="head"><h1 style="font-size:44px">${C.label} ranked</h1><div class="chips">${yrs.map((y) => `<a href="#y${y}">${y}</a>`).join('')}</div></div>
       ${yrs.length ? yrs.map((y) => {
         const yl = list.filter((m) => m.year === y).sort(byRank);
         return `<h2 class="yearhead" id="y${y}">${y} · <span class="rkby">best to worst</span> · ${yl.length} ${yl.length === 1 ? C.one : lower}</h2>

@@ -23,7 +23,7 @@
 <meta name="theme-color" content="#0b0b10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&family=Barlow:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=a119fe9e">
+<link rel="stylesheet" href="/assets/site.css?v=646d18b7">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jillandcody.com/"},{"@type":"ListItem","position":2,"name":"Restaurants","item":"https://jillandcody.com/restaurants/"}]}</script>
 </head>
 <body>
@@ -59,7 +59,7 @@
 function cur(){return Math.round(t.scrollLeft/t.clientWidth)}function go(i){i=(i+n)%n;t.scrollTo({left:i*t.clientWidth,behavior:'smooth'})}
 g.querySelector('.prev').onclick=function(){go(cur()-1)};g.querySelector('.next').onclick=function(){go(cur()+1)};
 g.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){go(cur()-1);e.preventDefault()}if(e.key==='ArrowRight'){go(cur()+1);e.preventDefault()}});
-t.addEventListener('scroll',function(){c.textContent=(cur()+1)+' / '+n},{passive:true});});</script></main>
+t.addEventListener('scroll',function(){var k=cur();c.textContent=(k+1)+' / '+n;[].forEach.call(t.children,function(el,i){if(i!==k&&el.tagName==='VIDEO'&&!el.paused)el.pause()})},{passive:true});});</script></main>
 <footer class="foot"><div class="wrap">© 2026 Jill &amp; Cody Reviews. Every score is out of ten. <a href="https://www.instagram.com/jillandcody" target="_blank" rel="noopener">Contact us via Instagram</a></div></footer>
 </body>
 </html>

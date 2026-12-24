@@ -213,3 +213,8 @@ body[data-sorted="j"] .rk .s.j,body[data-sorted="c"] .rk .s.c,body[data-sorted="
 .rkhead .sl{display:none}.rkhead .sb{text-align:center}
 @media (max-width:700px){.rkhead{display:flex;align-items:center;gap:6px;padding:0 0 10px}.rkhead span{display:none}.rkhead .sl,.rkhead .sb{display:block}.rkhead .sl{margin-right:4px}.rkhead .sortb{border:1.5px solid var(--line);padding:6px 10px}
 body[data-sorted="j"] .rkhead .sortb[data-sort="j"],body[data-sorted="c"] .rkhead .sortb[data-sort="c"],body[data-sorted="jc"] .rkhead .sortb[data-sort="jc"]{border-color:currentColor}}
+
+/* Videos inside a photo gallery */
+.gal-track video{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:center;background:#000}
+.mid .gal.poster .gal-track video{object-fit:cover}
+.gal:has(video) .gal-n{bottom:auto;top:10px}

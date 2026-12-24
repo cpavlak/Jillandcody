@@ -76,12 +76,15 @@ const mean = (list, key) => { const v = list.map((m) => m[key]).filter((x) => x 
 const url = (m) => `/${m.cat}/${m.id}/`;
 const pic = (m, cls = '', alt = '') => m.img ? `<img class="${cls}" src="${esc(m.img)}" alt="${esc(alt)}" loading="lazy">` : `<div class="ph ${cls}">${esc(m.title)}</div>`;
 // Review photo: a click/swipe gallery when there are several photos, otherwise the single cover picture.
+// A gallery entry ending in .mp4 is shown as a video (tap to play, with sound); its still picture is the .jpg of the same name.
 function gallery(m, cls) {
   const photos = [...new Set(m.gallery)];
   if (photos.length < 2) return pic(m, cls || '', m.title);
   const n = photos.length;
   return `<div class="gal${cls ? ' ' + cls : ''}" role="region" aria-roledescription="carousel" aria-label="${esc(m.title)} photos" tabindex="0">
-    <div class="gal-track">${photos.map((p, i) => `<img src="${esc(p)}" alt="${esc(m.title)} photo ${i + 1} of ${n}"${i ? ' loading="lazy"' : ''}>`).join('')}</div>
+    <div class="gal-track">${photos.map((p, i) => /\.(mp4|webm)$/i.test(p)
+      ? `<video src="${esc(p)}" poster="${esc(p.replace(/\.(mp4|webm)$/i, '.jpg'))}" controls playsinline preload="none" aria-label="${esc(m.title)} video ${i + 1} of ${n}"></video>`
+      : `<img src="${esc(p)}" alt="${esc(m.title)} photo ${i + 1} of ${n}"${i ? ' loading="lazy"' : ''}>`).join('')}</div>
     <button class="gal-btn prev" type="button" aria-label="Previous photo">&#8249;</button><button class="gal-btn next" type="button" aria-label="Next photo">&#8250;</button>
     <span class="gal-n" aria-live="polite">1 / ${n}</span></div>`;
 }
@@ -89,7 +92,7 @@ const GALLERY_JS = `<script>document.querySelectorAll('.gal').forEach(function(g
 function cur(){return Math.round(t.scrollLeft/t.clientWidth)}function go(i){i=(i+n)%n;t.scrollTo({left:i*t.clientWidth,behavior:'smooth'})}
 g.querySelector('.prev').onclick=function(){go(cur()-1)};g.querySelector('.next').onclick=function(){go(cur()+1)};
 g.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){go(cur()-1);e.preventDefault()}if(e.key==='ArrowRight'){go(cur()+1);e.preventDefault()}});
-t.addEventListener('scroll',function(){c.textContent=(cur()+1)+' / '+n},{passive:true});});</script>`;
+t.addEventListener('scroll',function(){var k=cur();c.textContent=(k+1)+' / '+n;[].forEach.call(t.children,function(el,i){if(i!==k&&el.tagName==='VIDEO'&&!el.paused)el.pause()})},{passive:true});});</script>`;
 const sampleTag = (m) => m.sample ? '<span class="sample">SAMPLE</span>' : '';
 const paragraphs = (text, fallback) => (text.trim() ? text.trim().split(/\n\s*\n/) : [fallback]).map((p) => `<p>${esc(p)}</p>`).join('');
 

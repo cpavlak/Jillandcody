@@ -13,7 +13,12 @@
   "gallery": [
     "/img/restaurants/x-coffee-ginza/2.jpg",
     "/img/restaurants/x-coffee-ginza/1.jpg",
-    "/img/restaurants/x-coffee-ginza/3.jpg"
+    "/img/restaurants/x-coffee-ginza/3.jpg",
+    "/img/restaurants/x-coffee-ginza/bar.jpg",
+    "/img/restaurants/x-coffee-ginza/pour.mp4",
+    "/img/restaurants/x-coffee-ginza/cups.mp4",
+    "/img/restaurants/x-coffee-ginza/menu.jpg",
+    "/img/restaurants/x-coffee-ginza/counter.mp4"
   ],
   "food_label": "Coffee",
   "jill_food": 9.9,

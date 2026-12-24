@@ -28,6 +28,9 @@ const items = [];
 const LINE_SITES = { 'Norwegian': 'https://www.ncl.com', 'Virgin Voyages': 'https://www.virginvoyages.com', 'Royal Caribbean': 'https://www.royalcaribbean.com', 'Carnival': 'https://www.carnival.com', 'Holland America': 'https://www.hollandamerica.com', 'Ritz-Carlton Yacht Collection': 'https://www.ritzcarltonyachtcollection.com', 'Princess': 'https://www.princess.com', 'MSC': 'https://www.msccruises.com' };
 // Each cruise line's logo for that bar, where we have one (files in public/img/cruises/lines/).
 const LINE_LOGOS = { 'Virgin Voyages': '/img/cruises/lines/virgin-voyages.png', 'Royal Caribbean': '/img/cruises/lines/royal-caribbean.png', 'Norwegian': '/img/cruises/lines/norwegian.png', 'Holland America': '/img/cruises/lines/holland-america.png', 'Carnival': '/img/cruises/lines/carnival.png', 'Ritz-Carlton Yacht Collection': '/img/cruises/lines/ritz-carlton-yacht-collection.png', 'Princess': '/img/cruises/lines/princess.png', 'MSC': '/img/cruises/lines/msc.png' };
+// A cruise's animated route map (the `route` field, a .../route.mp4 file) is always the second slide, after the first photo.
+const withRoute = (list, d) => { const r = String(d.route || '').trim(); if (!/^\/img\/[\w\-./]+route\.mp4$/.test(r)) return list;
+  const base = (list.length ? list : (d.image ? [String(d.image)] : [])).filter((p) => p !== r); return base.length ? [base[0], r, ...base.slice(1)] : [r]; };
 for (const cat of Object.keys(CATEGORIES)) {
   const dir = path.join('content', cat);
   if (!fs.existsSync(dir)) continue;
@@ -46,7 +49,7 @@ for (const cat of Object.keys(CATEGORIES)) {
     if (process.env.SCORE_DIFF && (J !== score(d.jill_score) || Cd !== score(d.cody_score))) console.log(`DIFF\t${cat}\t${d.title}\tJill ${score(d.jill_score)} -> ${J}\tCody ${score(d.cody_score)} -> ${Cd}`);
     items.push({
       cat, id: file.replace(/\.json$/, ''), title: String(d.title), kind: String(d.kind || ''), date, year: Number(date.slice(0, 4)),
-      img: d.image ? String(d.image) : '', gallery: (Array.isArray(d.gallery) ? d.gallery : []).map((g) => String(g && typeof g === 'object' ? g.photo || '' : g)).filter(Boolean), j: J, c: Cd,
+      img: d.image ? String(d.image) : '', gallery: withRoute((Array.isArray(d.gallery) ? d.gallery : []).map((g) => String(g && typeof g === 'object' ? g.photo || '' : g)).filter(Boolean), d), j: J, c: Cd,
       rows,
       jq: String(d.jill_verdict || ''), cq: String(d.cody_verdict || ''), jr: String(d.jill_review || ''), cr: String(d.cody_review || ''),
       sample: d.sample === true,
@@ -93,7 +96,10 @@ function gallery(m, cls) {
   const n = photos.length;
   return `<div class="gal${cls ? ' ' + cls : ''}" role="region" aria-roledescription="carousel" aria-label="${esc(m.title)} photos" tabindex="0">
     <div class="gal-track">${photos.map((p, i) => /\.(mp4|webm)$/i.test(p)
-      ? `<video src="${esc(p)}" poster="${esc(p.replace(/\.(mp4|webm)$/i, '.jpg'))}" controls playsinline preload="none" aria-label="${esc(m.title)} video ${i + 1} of ${n}"></video>`
+      ? (/route\.mp4$/i.test(p)
+        // A route map animation: silent, no controls, plays by itself each time its slide comes into view.
+        ? `<video class="auto" src="${esc(p)}" poster="${esc(p.replace(/\.mp4$/i, '.jpg'))}" muted playsinline preload="metadata" aria-label="${esc(m.title)} animated route map"></video>`
+        : `<video src="${esc(p)}" poster="${esc(p.replace(/\.(mp4|webm)$/i, '.jpg'))}" controls playsinline preload="none" aria-label="${esc(m.title)} video ${i + 1} of ${n}"></video>`)
       : `<img src="${esc(p)}" alt="${esc(m.title)} photo ${i + 1} of ${n}"${i ? ' loading="lazy"' : ''}>`).join('')}</div>
     <button class="gal-btn prev" type="button" aria-label="Previous photo">&#8249;</button><button class="gal-btn next" type="button" aria-label="Next photo">&#8250;</button>
     <span class="gal-n" aria-live="polite">1 / ${n}</span></div>`;
@@ -102,7 +108,9 @@ const GALLERY_JS = `<script>document.querySelectorAll('.gal').forEach(function(g
 function cur(){return Math.round(t.scrollLeft/t.clientWidth)}function go(i){i=(i+n)%n;t.scrollTo({left:i*t.clientWidth,behavior:'smooth'})}
 g.querySelector('.prev').onclick=function(){go(cur()-1)};g.querySelector('.next').onclick=function(){go(cur()+1)};
 g.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){go(cur()-1);e.preventDefault()}if(e.key==='ArrowRight'){go(cur()+1);e.preventDefault()}});
-t.addEventListener('scroll',function(){var k=cur();c.textContent=(k+1)+' / '+n;[].forEach.call(t.children,function(el,i){if(i!==k&&el.tagName==='VIDEO'&&!el.paused)el.pause()})},{passive:true});});</script>`;
+t.addEventListener('scroll',function(){var k=cur();c.textContent=(k+1)+' / '+n;[].forEach.call(t.children,function(el,i){if(i!==k&&el.tagName==='VIDEO'&&!el.paused)el.pause()});auto(k)},{passive:true});
+var last=-1;function auto(k){if(k===last)return;last=k;var v=t.children[k];if(v&&v.tagName==='VIDEO'&&v.classList.contains('auto')){try{v.currentTime=0}catch(e){}var p=v.play();if(p&&p.catch)p.catch(function(){})}}
+[].forEach.call(t.querySelectorAll('video.auto'),function(v){v.onclick=function(){v.currentTime=0;v.play()}});auto(cur());});</script>`;
 const sampleTag = (m) => m.sample ? '<span class="sample">SAMPLE</span>' : '';
 const paragraphs = (text, fallback) => (text.trim() ? text.trim().split(/\n\s*\n/) : [fallback]).map((p) => `<p>${esc(p)}</p>`).join('');
 

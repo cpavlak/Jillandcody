@@ -293,6 +293,9 @@ content:
       - name: website_logo
         label: "Their logo (optional; shown on the left of the Visit their website bar)"
         type: image
+      - name: route
+        label: "Animated route map (optional; a route.mp4 file path. It always shows as the second photo)"
+        type: string
       - name: gallery
         label: "More photos (shown as a click-through gallery, the main photo first)"
         type: image

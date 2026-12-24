@@ -6,9 +6,15 @@
   "days": 7,
   "number": 2,
   "date": "2014-01-01",
-  "image": "/img/cruises/art-sunset.jpg",
+  "image": "/img/cruises/norwegian-breakaway-2014/cover.jpg",
   "jill_verdict": "",
   "cody_verdict": "",
   "jill_review": "",
-  "cody_review": ""
+  "cody_review": "",
+  "gallery": [
+    "/img/cruises/norwegian-breakaway-2014/rock-arch-together.jpg",
+    "/img/cruises/norwegian-breakaway-2014/beach-loungers.jpg",
+    "/img/cruises/norwegian-breakaway-2014/rock-arch-cody.jpg",
+    "/img/cruises/norwegian-breakaway-2014/beach-jill.jpg"
+  ]
 }

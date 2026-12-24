@@ -274,3 +274,11 @@ body[data-sorted="j"] .tablewrap td.jt{background:#d9361f;box-shadow:0 0 0 2px #
 .big .bb.star{border-color:#fff3a6;box-shadow:0 0 26px rgba(255,225,77,.55);background:linear-gradient(100deg,transparent 38%,rgba(255,255,255,.9) 50%,transparent 62%) no-repeat,linear-gradient(135deg,#fff3a6,#ffe14d 40%,#ffc928);background-size:260% 100%,100% 100%;animation:p10box 3.8s cubic-bezier(.4,0,.2,1) infinite}
 .big .bb.star span,.big .bb.star b{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.p10b::after,.big .bb.star{animation:none}.big .bb.star{background-position:-60% 0,0 0}}
+
+/* Perfect 10 as the headline review: shining tag over the photo, and the JC score as a glowing gold box */
+.mid .p10b{margin:-34px 0 0;z-index:3;font-size:20px;padding:8px 20px 8px 14px;box-shadow:0 10px 24px rgba(0,0,0,.5)}.mid .p10b b{font-size:26px}
+.mid .jc.star{position:relative;display:flex;flex-direction:column;align-items:center;padding:10px 34px 8px;font-size:20px;letter-spacing:4px;color:var(--ink);border:2px solid #fff3a6;box-shadow:0 0 34px rgba(255,225,77,.65);background:linear-gradient(100deg,transparent 38%,rgba(255,255,255,.9) 50%,transparent 62%) no-repeat,linear-gradient(135deg,#fff3a6,#ffe14d 40%,#ffc928);background-size:260% 100%,100% 100%;animation:p10box 3.8s cubic-bezier(.4,0,.2,1) infinite}
+.mid .jc.star b{color:var(--ink);font:italic 800 76px/.95 'Barlow Condensed',sans-serif}
+.mid .jc.star::after{content:'★';position:absolute;right:-16px;top:-22px;font-size:42px;line-height:1;color:var(--gold);text-shadow:0 0 14px rgba(255,225,77,.7),0 2px 0 #7a5a00}
+@media (max-width:640px){.mid .p10b{font-size:17px;margin-top:-30px}.mid .jc.star b{font-size:62px}}
+@media (prefers-reduced-motion:reduce){.mid .jc.star{animation:none;background-position:-60% 0,0 0}}

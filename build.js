@@ -178,7 +178,7 @@ function hero(m, tag) {
     <div class="tag">${tag}</div>
     <div class="hgrid">
     ${box('j', 'Jill', fj(m), m.jq)}
-    <div class="mid">${gallery(m, 'poster')}<h1>${esc(m.title)}</h1><div class="jc">JC SCORE <b>${avg(m)}</b></div><a class="btn" href="${url(m)}">Read both reviews →</a></div>
+    <div class="mid">${gallery(m, 'poster')}${!m.sample && !m.draft && (m.j === 10 || m.c === 10) ? '<a class="p10b" href="/perfect-10s/"><b>★</b><span>Perfect 10</span></a>' : ''}<h1>${esc(m.title)}</h1><div class="jc${avg(m) === '10.0' && !m.sample && !m.draft ? ' star' : ''}">JC SCORE <b>${avg(m)}</b></div><a class="btn" href="${url(m)}">Read both reviews →</a></div>
     ${box('c', 'Cody', fc(m), m.cq)}
     </div>
   </section>`;

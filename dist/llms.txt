@@ -1,0 +1,120 @@
+# Jill & Cody Reviews
+
+> Jill and Cody review cruises, movies and restaurants. Each of them scores everything out of ten, with a breakdown showing where they agreed and where they split.
+
+Jill and Cody are a married couple who review the cruises they have taken, the movies they have watched and the restaurants they have eaten at. Each of them gives every review their own score out of ten; the JC score is the average of the two. "Agreed" means the two scores are within two points; "Split" means they are further apart.
+
+## Sections
+
+- [Cruise reviews](https://jillandcody.com/cruises/): 36 cruises, 338 days at sea, 8 cruise lines. Each cruise is scored on Ship, Food, Ports and Value.
+- [All cruises by year](https://jillandcody.com/cruises/all/)
+- [Cruises ranked](https://jillandcody.com/cruises/ranked/)
+- [Movie reviews](https://jillandcody.com/movies/)
+- [Restaurant reviews](https://jillandcody.com/restaurants/)
+
+## Cruises taken
+
+- 2026: Scarlet Lady: Caribbean (Virgin Voyages · 5 days)
+- 2025: Norwegian Sun: Australia and Fiji (Norwegian · 14 days)
+- 2025: Royal Princess: Alaska (Princess · 7 days)
+- 2025: Norwegian Sun: Vancouver to Hawaii (Norwegian · 12 days)
+- 2025: Norwegian Sun: Hawaii to Alaska (Norwegian · 15 days)
+- 2025: Ovation of the Seas: Transpacific (Royal Caribbean · 17 days)
+- 2025: Rotterdam: Transatlantic (Holland America · 14 days)
+- 2025: Norwegian Aqua: Transatlantic to New York (Norwegian · 10 days)
+- 2025: MSC Preziosa: Europe (MSC · 7 days)
+- 2025: Norwegian Breakaway: Transatlantic to the UK (Norwegian · 12 days)
+- 2025: Navigator of the Seas: Mexico (Royal Caribbean · 7 days)
+- 2024: Quantum of the Seas: Japan (Royal Caribbean · 15 days)
+- 2023: Virgin Voyages: Australia (15 days)
+- 2023: Virgin Voyages: Dubai (14 days)
+- 2023: Virgin Voyages: Athens (15 days)
+- 2023: Norwegian Escape: Caribbean (Norwegian · 7 days)
+- 2023: Virgin Voyages: Barcelona (7 days)
+- 2023: Virgin Voyages: Transatlantic (15 days)
+- 2023: Ritz-Carlton Yacht (7 days)
+- 2022: Wonder of the Seas (Royal Caribbean · 7 days)
+- 2022: Norwegian Joy (Norwegian · The Haven · 7 days)
+- 2022: Norwegian Prima (Norwegian · The Haven · 12 days)
+- 2022: Norwegian Bliss: Alaska (Norwegian · The Haven · 7 days)
+- 2022: Virgin Voyages: Back-to-back, part 2 (RockStar · 5 days)
+- 2022: Virgin Voyages: Back-to-back, part 1 (RockStar · 4 days)
+- 2022: Norwegian Breakaway: New Orleans (Norwegian · 7 days)
+- 2022: Norwegian Bliss: Panama Canal (Norwegian · 14 days)
+- 2019: Harmony of the Seas (Royal Caribbean · 7 days)
+- 2018: Carnival: Mexico (7 days)
+- 2017: Norwegian: San Juan (7 days)
+- 2017: Norwegian Escape (Norwegian · 7 days)
+- 2017: Harmony of the Seas (Royal Caribbean · 7 days)
+- 2016: Norwegian Escape (Norwegian · 7 days)
+- 2015: Carnival: Mexico (4 days)
+- 2014: Norwegian Breakaway: Bermuda (Norwegian · 7 days)
+- 2009: Norwegian Spirit: Our wedding cruise (Norwegian · 7 days)
+
+
+## Restaurants reviews
+
+- [Forty1](https://jillandcody.com/restaurants/forty1/): Sedona, AZ, 2026. Cody 10.0/10.
+- [Catch](https://jillandcody.com/restaurants/catch/): Scottsdale, AZ, 2026. Cody 10.0/10.
+- [Hokkaido Japanese & Ramen](https://jillandcody.com/restaurants/hokkaido-japanese-and-ramen/): Southampton, UK, 2025. Cody 10.0/10.
+- [No Drama Burger](https://jillandcody.com/restaurants/no-drama-burger/): Bangkok, Thailand, 2025. Cody 10.0/10.
+- [Summer Seaside Restaurant](https://jillandcody.com/restaurants/summer-seaside-restaurant/): Phuket, Thailand, 2025. Cody 10.0/10.
+- [X coffee GINZA](https://jillandcody.com/restaurants/x-coffee-ginza/): Tokyo, Japan, 2024. Cody 10.0/10.
+
+## Movies reviews
+
+- [DIgger](https://jillandcody.com/movies/digger/): Sci-Fi, 2026. Jill 7.0/10, Cody 9.0/10, JC score 8.0/10.
+- [Project Hail Mary](https://jillandcody.com/movies/project-hail-mary/): 2026. Cody 9.8/10.
+- [Mayday](https://jillandcody.com/movies/mayday/): 2026. Cody 9.6/10.
+- [Michael](https://jillandcody.com/movies/michael/): 2026. Cody 9.6/10.
+- [Send Help](https://jillandcody.com/movies/send-help/): 2026. Cody 9.6/10.
+- [The Sheep Detective](https://jillandcody.com/movies/the-sheep-detective/): 2026. Cody 9.6/10.
+- [Resident Evil](https://jillandcody.com/movies/resident-evil/): 2026. Cody 9.4/10.
+- [You Can See Everything](https://jillandcody.com/movies/you-can-see-everything/): 2026. Cody 9.3/10.
+- [Disclosure Day](https://jillandcody.com/movies/disclosure-day/): 2026. Cody 9.1/10.
+- [The Weight](https://jillandcody.com/movies/the-weight/): 2026. Cody 9.1/10.
+- [Pressure](https://jillandcody.com/movies/pressure/): 2026. Cody 8.9/10.
+- [The End of Oak Street](https://jillandcody.com/movies/the-end-of-oak-street/): 2026. Cody 8.9/10.
+- [Devil Wears Prada 2](https://jillandcody.com/movies/devil-wears-prada-2/): 2026. Cody 8.8/10.
+- [Good Luck Have Fun Don't Die](https://jillandcody.com/movies/good-luck-have-fun-dont-die/): 2026. Cody 8.8/10.
+- [Coyote vs. ACME](https://jillandcody.com/movies/coyote-vs-acme/): 2026. Cody 8.6/10.
+- [Heart of the Beast](https://jillandcody.com/movies/heart-of-the-beast/): 2026. Cody 8.4/10.
+- [Obsession](https://jillandcody.com/movies/obsession/): 2026. Cody 8.2/10.
+- [Tuner](https://jillandcody.com/movies/tuner/): 2026. Cody 8.2/10.
+- [One Night Only](https://jillandcody.com/movies/one-night-only/): 2026. Cody 8.1/10.
+- [Signal One](https://jillandcody.com/movies/signal-one/): 2026. Cody 8.1/10.
+- [SoulM8te](https://jillandcody.com/movies/soulm8te/): 2026. Cody 8.1/10.
+- [The Breadwinner](https://jillandcody.com/movies/the-breadwinner/): 2026. Cody 8.1/10.
+- [The Brink of War](https://jillandcody.com/movies/the-brink-of-war/): 2026. Cody 8.1/10.
+- [Ebenezer](https://jillandcody.com/movies/ebenezer/): 2026. Cody 8.0/10.
+- [I Play Rocky](https://jillandcody.com/movies/i-play-rocky/): 2026. Cody 8.0/10.
+- [Mercy](https://jillandcody.com/movies/mercy/): 2026. Cody 8.0/10.
+- [Whalefall](https://jillandcody.com/movies/whalefall/): 2026. Cody 8.0/10.
+- [Cold Storage](https://jillandcody.com/movies/cold-storage/): 2026. Cody 7.9/10.
+- [Mutiny](https://jillandcody.com/movies/mutiny/): 2026. Cody 7.8/10.
+- [The Invite](https://jillandcody.com/movies/the-invite/): 2026. Cody 7.8/10.
+- [Verity](https://jillandcody.com/movies/verity/): 2026. Cody 7.8/10.
+- [Clayface](https://jillandcody.com/movies/clayface/): 2026. Cody 7.7/10.
+- [Super Mario Galaxy](https://jillandcody.com/movies/super-mario-galaxy/): 2026. Cody 7.6/10.
+- [The Drama](https://jillandcody.com/movies/the-drama/): 2026. Cody 7.6/10.
+- [Normal](https://jillandcody.com/movies/normal/): 2026. Cody 7.2/10.
+- [The Gates](https://jillandcody.com/movies/the-gates/): 2026. Cody 7.2/10.
+- [Runner](https://jillandcody.com/movies/runner/): 2026. Cody 7.1/10.
+- [Focker In Law](https://jillandcody.com/movies/focker-in-law/): 2026. Cody 7.0/10.
+- [The Odyssey](https://jillandcody.com/movies/the-odyssey/): 2026. Cody 7.0/10.
+- [The Social Reckoning](https://jillandcody.com/movies/the-social-reckoning/): 2026. Cody 7.0/10.
+- [The Uprising](https://jillandcody.com/movies/the-uprising/): 2026. Cody 6.9/10.
+- [Breeder](https://jillandcody.com/movies/breeder/): 2026. Cody 6.7/10.
+- [Master's of The Universe](https://jillandcody.com/movies/masters-of-the-universe/): 2026. Cody 6.7/10.
+- [Scary Movie 7](https://jillandcody.com/movies/scary-movie-7/): 2026. Cody 6.7/10.
+- [Young Washington](https://jillandcody.com/movies/young-washington/): 2026. Cody 6.7/10.
+- [Spider Island](https://jillandcody.com/movies/spider-island/): 2026. Cody 6.6/10.
+- [Other Mommy](https://jillandcody.com/movies/other-mommy/): 2026. Cody 5.9/10.
+- [Avengers DoomsDay](https://jillandcody.com/movies/avengers-doomsday/): 2026. Jill 5.0/10, Cody 6.7/10, JC score 5.9/10.
+- [Greenland 2](https://jillandcody.com/movies/greenland-2/): 2026. Cody 5.8/10.
+- [It Ends](https://jillandcody.com/movies/it-ends/): 2026. Cody 5.6/10.
+- [Primetime](https://jillandcody.com/movies/primetime/): 2026. Cody 5.5/10.
+- [Backrooms](https://jillandcody.com/movies/backrooms/): 2026. Cody 4.1/10.
+- [We Bury The Dead](https://jillandcody.com/movies/we-bury-the-dead/): 2026. Cody 2.7/10.
+- [Hokum](https://jillandcody.com/movies/hokum/): 2026. Cody 1.0/10.
+- [I'd Kick You If I Had Legs](https://jillandcody.com/movies/id-kick-you-if-i-had-legs/): 2026. Cody 0.0/10.

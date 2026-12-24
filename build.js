@@ -37,6 +37,8 @@ for (const cat of Object.keys(CATEGORIES)) {
       rows: CATEGORIES[cat].rows.map(([key]) => [score(d['jill_' + key]), score(d['cody_' + key])]),
       jq: String(d.jill_verdict || ''), cq: String(d.cody_verdict || ''), jr: String(d.jill_review || ''), cr: String(d.cody_review || ''),
       sample: d.sample === true,
+      // draft: true keeps a page out of Google and the sitemap (test scores, unfinished write-ups).
+      draft: d.draft === true,
       // Optional link to our YouTube vlog; shows a "Watch the vlog" bar on the review page.
       vlog: /^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(String(d.vlog || '').trim()) ? String(d.vlog).trim() : '',
       // Cruises only: length in days, cruise line and ship, used for the "days cruised" totals.
@@ -116,6 +118,24 @@ function cruiseTotals(list) {
 }
 // Yellow slanted "Watch the vlog" bar, only for reviews that have a YouTube link.
 const vlogBar = (m) => m.vlog ? `<a class="vlog" href="${esc(m.vlog)}" target="_blank" rel="noopener" aria-label="Watch our vlog of ${esc(m.title)} on YouTube"><span class="vd"></span><span class="vx"><small>On YouTube</small><b>Watch the vlog</b></span><span class="vch" aria-hidden="true"><b>›</b><b>›</b><b>›</b></span></a>` : '';
+// Plain-language facts about our cruising, for readers, search engines and AI assistants alike.
+function cruiseAbout(list) {
+  if (!list.length) return null;
+  const count = (key) => { const c = {}; for (const m of list) if (m[key]) c[m[key]] = (c[m[key]] || 0) + 1; return Object.entries(c).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])); };
+  const lines = count('line'), ships = count('ship'), days = list.reduce((s, m) => s + m.days, 0), first = Math.min(...list.map((m) => m.year)), last = Math.max(...list.map((m) => m.year));
+  const longest = [...list].sort((a, b) => b.days - a.days)[0];
+  const qa = [
+    ['How many cruises have Jill and Cody taken?', `${list.length} cruises between ${first} and ${last}, adding up to ${days} days at sea. Our longest so far was ${longest.days} days (${longest.title}, ${longest.year}).`],
+    ['Which cruise lines have you sailed with?', lines.map(([n, c]) => `${n} (${c})`).join(', ') + '.'],
+    ['Which cruise ships have you been on?', ships.map(([n, c]) => c > 1 ? `${n} (${c} times)` : n).join(', ') + '.'],
+    ['How do you score a cruise?', 'Jill and Cody each give every cruise their own final score out of ten, plus separate scores out of ten for the ship, the food, the ports and the value for money. The JC score is the average of our two final scores.'],
+    ['What do "Agreed" and "Split" mean?', 'Agreed means our two final scores landed within two points of each other. Split means we were further apart than that.']
+  ];
+  return { html: `<section class="sec about"><div class="head"><h2>About our cruise reviews</h2></div>
+    <p class="lede">We are Jill and Cody, a married couple. Every cruise on this page is one we took ourselves, and we each score it separately so you can see where we agreed and where we did not.</p>
+    <div class="qa">${qa.map(([q, a]) => `<div><h3>${esc(q)}</h3><p>${esc(a)}</p></div>`).join('')}</div></section>`,
+    ld: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) } };
+}
 function subnav(cat, view) {
   const link = (v, text) => `<a href="/${cat}/${v ? v + '/' : ''}"${view === v ? ' aria-current="page"' : ''}>${text}</a>`;
   return `<div class="sub"><div class="wrap">${link('', 'Latest review')}${link('scoreboard', 'Scoreboard')}${link('ranked', 'Ranked')}${link('all', 'All ' + CATEGORIES[cat].label.toLowerCase())}</div></div>`;
@@ -133,11 +153,20 @@ function hero(m, tag) {
   </section>`;
 }
 
+// A page with nothing to say yet (no scores, no write-up), a sample or a draft stays out of search results.
+const thin = (m) => m.sample || m.draft || (m.j === null && m.c === null && !m.jr.trim() && !m.cq.trim() && !m.cr.trim() && !m.jq.trim());
+const abs = (p) => SITE.url + p;
+const ORG = { '@type': 'Organization', '@id': abs('/#org'), name: SITE.name, alternateName: ['Jill and Cody', 'Jill & Cody', 'jillandcody.com'], url: abs('/'), logo: abs('/icon-512.png'), sameAs: ['https://www.instagram.com/jillandcody'] };
+
 // ---------- Page shell ----------
 // Changes whenever site.css changes, so phones never keep showing an old saved copy.
 const CSS_VERSION = require('crypto').createHash('md5').update(fs.readFileSync(path.join('public', 'assets', 'site.css'))).digest('hex').slice(0, 8);
-function page({ pathname, title, description, nav, body, image, jsonld, noindex }) {
+function page({ pathname, title, description, nav, body, image, jsonld, noindex, crumbs }) {
   const canonical = SITE.url + pathname;
+  // Breadcrumbs tell Google how the site is laid out (Home > Cruises > a review).
+  const crumbLd = crumbs && crumbs.length > 1 ? { '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(p) })) } : null;
+  const lds = [].concat(jsonld || [], crumbLd || []).filter(Boolean);
   const navLink = (cat) => `<a class="l" href="/${cat}/"${nav === cat ? ' aria-current="page"' : ''}>${CATEGORIES[cat].label}</a>`;
   return `<!DOCTYPE html>
 <html lang="en">
@@ -147,13 +176,17 @@ function page({ pathname, title, description, nav, body, image, jsonld, noindex 
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(canonical)}">
-${noindex ? '<meta name="robots" content="noindex">' : ''}
+${noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">'}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(SITE.name)}">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}">
 <meta property="og:url" content="${esc(canonical)}">
 ${image ? `<meta property="og:image" content="${esc(SITE.url + image)}">` : ''}
 <link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -161,7 +194,7 @@ ${image ? `<meta property="og:image" content="${esc(SITE.url + image)}">` : ''}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&family=Barlow:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v=${CSS_VERSION}">
-${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}
+${lds.map((ld) => `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -194,6 +227,8 @@ fs.cpSync('public', OUT, { recursive: true });
       ${list.length ? `<div class="grid">${list.slice(0, 6).map(card).join('')}</div>` : `<p class="empty">No ${C.label.toLowerCase()} reviewed yet.</p>`}</section>`;
   }).join('');
   emit({ pathname: '/', nav: '', title: `${SITE.name} — movies, restaurants and cruises, scored out of ten`, description: SITE.description, image: latest && latest.img,
+    jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', '@id': abs('/#site'), name: SITE.name, alternateName: ['Jill and Cody', 'Jill & Cody'], url: abs('/'), description: SITE.description, inLanguage: 'en', publisher: { '@id': abs('/#org') } },
+      Object.assign({ '@context': 'https://schema.org' }, ORG)],
     body: (latest ? hero(latest, 'LATEST REVIEW · ' + CATEGORIES[latest.cat].label.toUpperCase()) : '') + `<div class="wrap">${sections}</div>` });
 }
 
@@ -203,16 +238,20 @@ for (const cat of Object.keys(CATEGORIES)) {
   // Category front page
   const latest = list[0];
   const thisYear = latest ? list.filter((m) => m.year === latest.year) : [];
-  emit({ pathname: `/${cat}/`, nav: cat, title: `${C.label} reviews — ${SITE.name}`, description: `Every ${C.one} Jill and Cody have reviewed, each scored out of ten by both of them.`, image: latest && latest.img,
+  const isCruise = cat === 'cruises', about = isCruise ? cruiseAbout(list) : null;
+  emit({ pathname: `/${cat}/`, nav: cat, crumbs: [['Home', '/'], [C.label, `/${cat}/`]], image: latest && latest.img,
+    title: isCruise ? `Cruise reviews by Jill & Cody: ${list.length} cruises on ${new Set(list.map((m) => m.line).filter(Boolean)).size} cruise lines — ${SITE.name}` : `${C.label} reviews — ${SITE.name}`,
+    description: isCruise ? `Honest cruise reviews from a couple who have spent ${list.reduce((s, m) => s + m.days, 0)} days at sea on ${list.length} cruises. Jill and Cody each score the ship, food, ports and value out of ten.` : `Every ${C.one} Jill and Cody have reviewed, each scored out of ten by both of them.`,
+    jsonld: about && about.ld,
     body: subnav(cat, '') + (cat === 'cruises' ? cruiseTotals(list) : '') + (latest ? hero(latest, 'LATEST ' + C.one.toUpperCase() + ' REVIEW') + `<div class="wrap"><section class="sec"><div class="cols">
       <div class="a"><div class="head"><h2>The breakdown</h2><a href="${url(latest)}">Full review</a></div>${tape(latest)}
         <div class="head" style="margin-top:40px"><h2>${latest.year} ${lower}</h2><a href="/${cat}/scoreboard/">Scoreboard</a></div>${tiles(thisYear, C.label)}</div>
       <div class="b"><div class="head"><h2>Recent ${lower}</h2><a href="/${cat}/all/">All ${lower}</a></div>${list.slice(1, 6).map(row).join('') || '<p class="empty">Only one review so far.</p>'}</div>
-    </div></section></div>` : `<div class="wrap"><p class="empty">No ${lower} reviewed yet.</p></div>`) });
+    </div></section>${about ? about.html : ''}</div>` : `<div class="wrap"><p class="empty">No ${lower} reviewed yet.</p></div>`) });
 
   // Scoreboard: one table per year
   const yrs = years(list);
-  emit({ pathname: `/${cat}/scoreboard/`, nav: cat, title: `${C.label} scoreboard — ${SITE.name}`, description: `Jill and Cody's ${lower} ranked by combined score, year by year.`,
+  emit({ pathname: `/${cat}/scoreboard/`, nav: cat, crumbs: [['Home', '/'], [C.label, `/${cat}/`], ['Scoreboard', `/${cat}/scoreboard/`]], title: `${C.label} scoreboard — ${SITE.name}`, description: `Jill and Cody's ${lower} ranked by combined score, year by year.`,
     body: subnav(cat, 'scoreboard') + `<div class="wrap"><section class="sec"><div class="head"><h1 style="font-size:44px">${C.label} scoreboard</h1><div class="chips">${yrs.map((y) => `<a href="#y${y}">${y}</a>`).join('')}</div></div>
       ${yrs.length ? yrs.map((y) => {
         const yl = list.filter((m) => m.year === y).sort((a, b) => rank(b) - rank(a) || b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
@@ -228,7 +267,7 @@ for (const cat of Object.keys(CATEGORIES)) {
     <span class="t"><b>${esc(m.title)}</b><span>${esc(m.kind)}${m.kind ? ' · ' : ''}${m.year}${both(m) || none(m) ? '' : ' · ' + verdict(m)}</span></span>
     <span class="s j${m.j === null ? ' dim' : ''}" aria-label="Jill ${f1(m.j)}">${f1(m.j)}</span><span class="s c${m.c === null ? ' dim' : ''}" aria-label="Cody ${f1(m.c)}">${f1(m.c)}</span>
     <span class="s jc${both(m) ? '' : ' dim'}" aria-label="JC ${none(m) ? 'not scored yet' : f1(rank(m))}">${none(m) ? '–' : f1(rank(m))}</span>${none(m) ? '<span class="pill nsp">Not scored yet</span>' : ''}</a>`;
-  emit({ pathname: `/${cat}/ranked/`, nav: cat, title: `${C.label} ranked — ${SITE.name}`, description: `Every ${C.one} Jill and Cody have reviewed, ranked best to worst.`,
+  emit({ pathname: `/${cat}/ranked/`, nav: cat, crumbs: [['Home', '/'], [C.label, `/${cat}/`], ['Ranked', `/${cat}/ranked/`]], title: `${C.label} ranked — ${SITE.name}`, description: `Every ${C.one} Jill and Cody have reviewed, ranked best to worst.`,
     body: subnav(cat, 'ranked') + `<div class="wrap"><section class="sec"><div class="head"><h1 style="font-size:44px">${C.label} ranked</h1><div class="chips">${yrs.map((y) => `<a href="#y${y}">${y}</a>`).join('')}</div></div>
       ${yrs.length ? yrs.map((y) => {
         const yl = list.filter((m) => m.year === y).sort(byRank);
@@ -238,20 +277,27 @@ for (const cat of Object.keys(CATEGORIES)) {
       }).join('') : `<p class="empty">No ${lower} reviewed yet.</p>`}</section></div>` });
 
   // All, grouped by year
-  emit({ pathname: `/${cat}/all/`, nav: cat, title: `All ${lower} — ${SITE.name}`, description: `The full list of ${lower} reviewed by Jill and Cody, newest first, grouped by year.`,
+  emit({ pathname: `/${cat}/all/`, nav: cat, crumbs: [['Home', '/'], [C.label, `/${cat}/`], [`All ${lower}`, `/${cat}/all/`]],
+    jsonld: !list.some((m) => !thin(m)) ? null : { '@context': 'https://schema.org', '@type': 'ItemList', name: `${C.label} reviewed by Jill and Cody`, numberOfItems: list.filter((m) => !thin(m)).length,
+      itemListElement: list.filter((m) => !thin(m)).map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.title, url: abs(url(m)) })) }, title: `All ${lower} — ${SITE.name}`, description: `The full list of ${lower} reviewed by Jill and Cody, newest first, grouped by year.`,
     body: subnav(cat, 'all') + `<div class="wrap"><section class="sec"><div class="head"><h1 style="font-size:44px">All ${lower}</h1><div class="chips">${yrs.map((y) => `<a href="#y${y}">${y}</a>`).join('')}</div></div>
       ${yrs.length ? yrs.map((y) => `<h2 class="yearhead" id="y${y}">${y}</h2><div class="grid">${list.filter((m) => m.year === y).map(card).join('')}</div>`).join('') : `<p class="empty">No ${lower} reviewed yet.</p>`}</section></div>` });
 
   // One page per review
   for (const m of list) {
-    const reviewLd = (who, rating, text) => ({ '@type': 'Review', author: { '@type': 'Person', name: who }, datePublished: m.date, reviewBody: text || undefined,
+    const reviewLd = (who, rating, text) => ({ '@type': 'Review', author: { '@type': 'Person', name: who }, publisher: { '@id': abs('/#org'), '@type': 'Organization', name: SITE.name }, datePublished: isCruise ? undefined : m.date, reviewBody: text || undefined,
       reviewRating: { '@type': 'Rating', ratingValue: rating, bestRating: 10, worstRating: 0 } });
-    emit({ pathname: url(m), nav: cat, noindex: m.sample, image: m.img,
-      title: `${m.title} review: ${[m.j !== null && 'Jill ' + f1(m.j), m.c !== null && 'Cody ' + f1(m.c)].filter(Boolean).join(', ')} — ${SITE.name}`,
-      description: `${m.title}${m.kind ? ' (' + m.kind + ')' : ''}: ` + (both(m)
+    const facts = isCruise ? [m.line && m.line !== m.title.split(':')[0] ? m.line : '', m.days ? m.days + '-day cruise' : '', String(m.year)].filter(Boolean).join(', ') : m.kind;
+    const scored = m.j !== null || m.c !== null;
+    emit({ pathname: url(m), nav: cat, noindex: thin(m), image: m.img, crumbs: [['Home', '/'], [C.label, `/${cat}/`], [m.title, url(m)]],
+      title: scored ? `${m.title} ${C.one} review: ${[m.j !== null && 'Jill ' + f1(m.j), m.c !== null && 'Cody ' + f1(m.c)].filter(Boolean).join(', ')} — ${SITE.name}` : `${m.title} ${C.one} review (coming soon) — ${SITE.name}`,
+      description: `${m.title}${facts ? ' (' + facts + ')' : ''}: ` + (!scored ? `Jill and Cody's scores and full ${C.one} review are coming soon.` : both(m)
         ? `Jill gives it ${f1(m.j)}/10 and Cody gives it ${f1(m.c)}/10, for a JC score of ${avg(m)}. ${verdict(m) === 'Agreed' ? 'They agreed.' : 'A split decision.'}`
         : m.j === null ? `Cody gives it ${f1(m.c)}/10. Jill's score is coming soon.` : `Jill gives it ${f1(m.j)}/10. Cody's score is coming soon.`),
-      jsonld: m.sample ? null : { '@context': 'https://schema.org', '@type': C.schema, name: m.title, image: m.img ? SITE.url + m.img : undefined,
+      jsonld: thin(m) || !scored ? null : { '@context': 'https://schema.org', '@type': C.schema, name: isCruise ? `${m.title} cruise${m.ship && m.line ? ' on ' + m.ship + ' (' + m.line + ')' : ''}` : m.title, image: m.img ? SITE.url + m.img : undefined, url: abs(url(m)),
+        category: isCruise ? 'Cruise' : undefined, brand: isCruise && m.line ? { '@type': 'Brand', name: m.line } : undefined,
+        description: isCruise ? `${m.days ? m.days + '-day ' : ''}${m.line} cruise${m.ship ? ' aboard ' + m.ship : ''}, taken in ${m.year} and reviewed by Jill and Cody.` : undefined,
+        aggregateRating: both(m) ? { '@type': 'AggregateRating', ratingValue: Number(avg(m)), bestRating: 10, worstRating: 0, reviewCount: 2 } : undefined,
         review: [m.j !== null && reviewLd('Jill', m.j, m.jr), m.c !== null && reviewLd('Cody', m.c, m.cr)].filter(Boolean) },
       body: subnav(cat, null) + `<div class="wrap"><article class="sec"><div class="detail">${gallery(m)}<div class="info">
         <div class="cond" style="letter-spacing:4px;font-weight:700;color:var(--gold)">${C.one.toUpperCase()}${m.kind ? ' · ' + esc(m.kind).toUpperCase() : ''} · ${m.year} · ${verdict(m).toUpperCase()}</div>
@@ -266,6 +312,15 @@ for (const cat of Object.keys(CATEGORIES)) {
 // 404, robots and sitemap
 write('/404.html', page({ pathname: '/404.html', nav: '', noindex: true, title: `Page not found — ${SITE.name}`, description: 'That page does not exist.',
   body: '<div class="wrap"><section class="sec"><h1 style="font-size:60px">Page not found</h1><p class="empty"><a href="/">Back to the latest reviews</a></p></section></div>' }));
-fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: ${SITE.url}/sitemap.xml\n`);
+// Search engines and AI assistants are all welcome; only the admin page is off limits.
+const BOTS = ['Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot', 'Applebot-Extended', 'CCBot', 'meta-externalagent'];
+fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin/\n\n${BOTS.map((b) => `User-agent: ${b}`).join('\n')}\nAllow: /\nDisallow: /admin/\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
+// llms.txt: a plain-text guide to the site for AI assistants.
+{
+  const cr = inCat('cruises'), days = cr.reduce((s, m) => s + m.days, 0);
+  const line = (m) => `- [${m.title}](${abs(url(m))}): ${[m.kind, String(m.year)].filter(Boolean).join(', ')}. ${[m.j !== null && 'Jill ' + f1(m.j) + '/10', m.c !== null && 'Cody ' + f1(m.c) + '/10', both(m) && 'JC score ' + avg(m) + '/10'].filter(Boolean).join(', ')}.`;
+  const sec = (cat) => { const l = byDate(inCat(cat)).filter((m) => !thin(m)); return l.length ? `## ${CATEGORIES[cat].label} reviews\n\n${l.map(line).join('\n')}\n` : ''; };
+  fs.writeFileSync(path.join(OUT, 'llms.txt'), `# ${SITE.name}\n\n> ${SITE.description}\n\nJill and Cody are a married couple who review the cruises they have taken, the movies they have watched and the restaurants they have eaten at. Each of them gives every review their own score out of ten; the JC score is the average of the two. "Agreed" means the two scores are within two points; "Split" means they are further apart.\n\n## Sections\n\n- [Cruise reviews](${abs('/cruises/')}): ${cr.length} cruises, ${days} days at sea, ${new Set(cr.map((m) => m.line).filter(Boolean)).size} cruise lines. Each cruise is scored on Ship, Food, Ports and Value.\n- [All cruises by year](${abs('/cruises/all/')})\n- [Cruises ranked](${abs('/cruises/ranked/')})\n- [Movie reviews](${abs('/movies/')})\n- [Restaurant reviews](${abs('/restaurants/')})\n\n## Cruises taken\n\n${byDate(cr).map((m) => `- ${m.year}: ${m.title}${m.kind ? ' (' + m.kind + ')' : ''}`).join('\n')}\n\n${sec('cruises')}\n${sec('restaurants')}\n${sec('movies')}`);
+}
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${built.map((p) => `  <url><loc>${SITE.url}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 console.log(`Built ${built.length} pages from ${items.length} reviews into ${OUT}/`);

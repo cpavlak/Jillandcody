@@ -33,6 +33,9 @@ content:
       - name: vlog_title
         label: "Vlog bar wording (optional; for example: Watch the Azores Vlog. Leave empty for: Watch the vlog)"
         type: string
+      - name: theme
+        label: "Page theme (optional; write halloween to give this page the Halloween night look. Leave empty for the normal look)"
+        type: string
       - name: website
         label: "Their website (optional; adds a Visit <company>'s website bar at the bottom of the page. Must start with https://)"
         type: string
@@ -144,6 +147,9 @@ content:
         type: string
       - name: vlog_title
         label: "Vlog bar wording (optional; for example: Watch the Azores Vlog. Leave empty for: Watch the vlog)"
+        type: string
+      - name: theme
+        label: "Page theme (optional; write halloween to give this page the Halloween night look. Leave empty for the normal look)"
         type: string
       - name: website
         label: "Their website (optional; adds a Visit <company>'s website bar at the bottom of the page. Must start with https://)"
@@ -292,6 +298,9 @@ content:
         type: string
       - name: vlog_title
         label: "Vlog bar wording (optional; for example: Watch the Azores Vlog. Leave empty for: Watch the vlog)"
+        type: string
+      - name: theme
+        label: "Page theme (optional; write halloween to give this page the Halloween night look. Leave empty for the normal look)"
         type: string
       - name: website
         label: "Their website (optional; adds a Visit <company>'s website bar at the bottom of the page. Must start with https://)"

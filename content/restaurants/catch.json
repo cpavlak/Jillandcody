@@ -19,5 +19,6 @@
     "/img/restaurants/catch/6.jpg"
   ],
   "jill_skip": true,
-  "website": "https://www.catchrestaurants.com/location/catch-scottsdale"
+  "website": "https://www.catchrestaurants.com/location/catch-scottsdale",
+  "website_logo": "/img/restaurants/catch/logo.png"
 }

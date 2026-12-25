@@ -129,7 +129,7 @@ const row = (m) => `<a class="row" href="${url(m)}">${pic(m)}<span class="t"><b>
   <span class="pill">${verdict(m)}</span><span class="sc" aria-label="Jill ${fj(m)}, Cody ${fc(m)}"><span class="sj">${fj(m)}</span><span class="scd">${fc(m)}</span></span></a>`;
 // Movies with a JC score of 8.0 to 9.9 get fire behind the score; the flames grow with the score (clip fire-80 = 8.0 ... fire-99 = 9.9)
 const fireLv = (m, cat) => { const v = Number(avg(m)); return cat === 'movies' && !m.sample && !m.draft && v >= 8 && v < 10 ? 80 + Math.min(19, Math.round((v - 8) * 10)) : null; };
-// Movies with a JC score below 6.4 get a snow drift behind the score: it starts at 6.3 and rises each tenth to 5.5; below 5.5 the box is fully snowed in
+// Movies with a JC score below 6.4 get an ice cube with falling snow behind the score: the ice starts at 6.3 and rises each tenth to 5.5; below 5.5 the box is fully frozen
 const iceLv = (m, cat) => { const t = avg(m), v = Number(t); return cat === 'movies' && !m.sample && !m.draft && t !== '–' && !Number.isNaN(v) && v < 6.4 ? (v >= 5.5 ? String(Math.round(v * 10)) : 'full') : null; };
 // Movie cards: the score's colour shows the rating (white under 3, light blue 3 to 5.9, orange 6 to 7.9, red 8 and up, gold for a 10)
 const heat = (v) => { const n = Number(v); return n >= 10 ? 'ht h10' : n >= 8 ? 'ht h8' : n >= 6 ? 'ht h6' : n >= 3 ? 'ht h3' : 'ht h0'; };

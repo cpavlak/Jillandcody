@@ -6,11 +6,23 @@
   "days": 7,
   "number": 1,
   "date": "2009-01-01",
-  "image": "/img/cruises/art-sunset.jpg",
+  "image": "/img/cruises/norwegian-spirit-2009/main.jpg",
   "jill_verdict": "",
   "cody_verdict": "",
   "jill_review": "",
   "cody_review": "",
   "route": "/img/cruises/norwegian-spirit-2009/route.mp4",
-  "sailed": "2009-06-05"
+  "sailed": "2009-06-05",
+  "gallery": [
+    "/img/cruises/norwegian-spirit-2009/main.jpg",
+    "/img/cruises/norwegian-spirit-2009/first-kiss.jpg",
+    "/img/cruises/norwegian-spirit-2009/just-married.jpg",
+    "/img/cruises/norwegian-spirit-2009/family-staircase.jpg",
+    "/img/cruises/norwegian-spirit-2009/family-spiral.jpg",
+    "/img/cruises/norwegian-spirit-2009/pirate-pool.jpg",
+    "/img/cruises/norwegian-spirit-2009/game-show.jpg",
+    "/img/cruises/norwegian-spirit-2009/game-show-couples.jpg",
+    "/img/cruises/norwegian-spirit-2009/bermuda-dockyard.jpg",
+    "/img/cruises/norwegian-spirit-2009/bermuda-bridge.jpg"
+  ]
 }

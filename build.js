@@ -136,7 +136,7 @@ function tape(m) {
   }).join('')}</div>`;
 }
 const fxLazy = (m) => { const f = fireLv(m, m.cat), i = iceLv(m, m.cat), n = f !== null ? 'fire-' + f : i !== null ? 'ice-' + i : ''; return n ? `<video class="fx lz" muted loop playsinline preload="none" poster="/img/fx/${n}.jpg" src="/img/fx/${n}.mp4" aria-hidden="true"></video>` : ''; };
-const fxCls = (m) => fireLv(m, m.cat) !== null ? ' fire' : iceLv(m, m.cat) !== null ? ' ice' : '';
+const fxCls = (m) => avg(m) === '10.0' && !m.sample && !m.draft ? ' p10' : fireLv(m, m.cat) !== null ? ' fire' : iceLv(m, m.cat) !== null ? ' ice' : '';
 const row = (m) => `<a class="row" href="${url(m)}">${pic(m)}<span class="t"><b>${esc(m.title)}</b><span>${esc(m.kind)}${m.kind ? ' · ' : ''}${m.year}</span></span>
   ${status(m) ? `<span class="pill">${status(m)}</span>` : ''}<span class="sc" aria-label="Jill ${fj(m)}, Cody ${fc(m)}, JC score ${avg(m)}"><span class="sj">${fj(m)}</span><span class="scd">${fc(m)}</span><span class="sjc${fxCls(m)}">${fxLazy(m)}<b>${avg(m)}</b></span></span></a>`;
 // Movies with a JC score of 8.0 to 9.9 get fire behind the score; the flames grow with the score (clip fire-80 = 8.0 ... fire-99 = 9.9)
@@ -361,7 +361,7 @@ for (const cat of Object.keys(CATEGORIES)) {
   const rline = (m, i) => `<a class="rk${none(m) ? ' ns' : ''}" href="${url(m)}" data-i="${i}" data-j="${m.j ?? ''}" data-c="${m.c ?? ''}" data-jc="${none(m) ? '' : rank(m)}"><span class="n" data-rk>${i + 1}</span>${pic(m, 'p', m.title + ' poster')}
     <span class="t"><b>${esc(m.title)}</b><span>${esc(m.kind)}${m.kind ? ' · ' : ''}${m.year}${both(m) || none(m) ? '' : ' · ' + status(m)}</span></span>
     <span class="s j${m.j === null ? ' dim' : ''}" aria-label="Jill ${fj(m)}">${fj(m)}</span><span class="s c${m.c === null ? ' dim' : ''}" aria-label="Cody ${fc(m)}">${fc(m)}</span>
-    <span class="s jc${both(m) ? '' : ' dim'}${none(m) ? '' : fxCls(m)}" aria-label="JC ${none(m) ? 'not scored yet' : f1(rank(m))}">${none(m) ? '' : fxLazy(m)}<b>${none(m) ? '–' : f1(rank(m))}</b></span>${none(m) ? '<span class="pill nsp">Not scored yet</span>' : ''}</a>`;
+    <span class="s jc${avg(m) === '–' ? ' dim' : ''}${none(m) ? '' : fxCls(m)}" aria-label="JC ${none(m) ? 'not scored yet' : f1(rank(m))}">${none(m) ? '' : fxLazy(m)}<b>${none(m) ? '–' : f1(rank(m))}</b></span>${none(m) ? '<span class="pill nsp">Not scored yet</span>' : ''}</a>`;
   // Cruise lines ranked: each line's average across the cruises we have scored on it (podium for the top three)
   const linesRanked = () => {
     if (cat !== 'cruises') return '';

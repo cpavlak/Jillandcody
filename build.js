@@ -226,7 +226,7 @@ function yearNav(cat, yrs, list) {
 const C_ONE = (cat, n) => n === 1 ? CATEGORIES[cat].one : CATEGORIES[cat].label.toLowerCase();
 function subnav(cat, view) {
   const link = (v, text) => `<a href="/${cat}/${v ? v + '/' : ''}"${view === v ? ' aria-current="page"' : ''}>${text}</a>`;
-  return `<div class="sub"><div class="wrap">${link('', 'Latest review')}${link('scoreboard', 'Scoreboard')}${link('ranked', 'Ranked')}${cat === 'cruises' ? link('lines', 'Cruise lines') : ''}${link('all', 'All ' + CATEGORIES[cat].label.toLowerCase())}</div></div>`;
+  return `<div class="sub"><div class="wrap">${link('', 'Latest review')}${cat === 'movies' ? '' : link('scoreboard', 'Scoreboard')}${link('ranked', 'Ranked')}${cat === 'cruises' ? link('lines', 'Cruise lines') : ''}${link('all', 'All ' + CATEGORIES[cat].label.toLowerCase())}</div></div>`;
 }
 function hero(m, tag) {
   // Score boxes with our cut-out headshots popping out of the top (same look as the Instagram card).
@@ -339,13 +339,14 @@ for (const cat of Object.keys(CATEGORIES)) {
     jsonld: about && about.ld,
     body: subnav(cat, '') + (cat === 'cruises' ? cruiseTotals(list) : '') + (latest ? hero(latest, 'LATEST ' + C.one.toUpperCase() + ' REVIEW') + `<div class="wrap"><section class="sec"><div class="cols">
       <div class="a"><div class="head"><h2>The breakdown</h2><a href="${url(latest)}">Full review</a></div>${tape(latest)}
-        <div class="head" style="margin-top:40px"><h2>${latest.year} ${lower}</h2><a href="/${cat}/scoreboard/">Scoreboard</a></div>${tiles(thisYear, C.label)}</div>
+        <div class="head" style="margin-top:40px"><h2>${latest.year} ${lower}</h2><a href="/${cat}/${cat === 'movies' ? 'ranked' : 'scoreboard'}/">${cat === 'movies' ? 'Ranked' : 'Scoreboard'}</a></div>${tiles(thisYear, C.label)}</div>
       <div class="b"><div class="head"><h2>Recent ${lower}</h2><a href="/${cat}/all/">All ${lower}</a></div>${list.filter((m) => m !== latest).slice(0, 5).map(row).join('') || '<p class="empty">Only one review so far.</p>'}</div>
     </div></section>${about ? about.html : ''}</div>` + (new Set(latest.gallery).size > 1 ? GALLERY_JS : '') : `<div class="wrap"><p class="empty">No ${lower} reviewed yet.</p></div>`) });
 
   // Scoreboard: one table per year
   const yrs = years(list);
-  emit({ pathname: `/${cat}/scoreboard/`, nav: cat, crumbs: [['Home', '/'], [C.label, `/${cat}/`], ['Scoreboard', `/${cat}/scoreboard/`]], title: `${C.label} scoreboard — ${SITE.name}`, description: `Jill and Cody's ${lower} ranked by combined score, year by year.`,
+  // Movies have no scoreboard page (the ranked page covers it); old links are sent to Ranked by public/_redirects.
+  if (cat !== 'movies') emit({ pathname: `/${cat}/scoreboard/`, nav: cat, crumbs: [['Home', '/'], [C.label, `/${cat}/`], ['Scoreboard', `/${cat}/scoreboard/`]], title: `${C.label} scoreboard — ${SITE.name}`, description: `Jill and Cody's ${lower} ranked by combined score, year by year.`,
     body: subnav(cat, 'scoreboard') + `<div class="wrap"><section class="sec"><div class="head"><h1 style="font-size:44px">${C.label} scoreboard</h1>${yearNav(cat, yrs, list)}</div>
       ${yrs.length ? yrs.map((y) => {
         const yl = list.filter((m) => m.year === y).sort((a, b) => rank(b) - rank(a) || b.date.localeCompare(a.date) || a.title.localeCompare(b.title));

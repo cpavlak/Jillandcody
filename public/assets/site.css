@@ -420,3 +420,14 @@ body[data-sorted="j"] .tablewrap td.jt{background:#d9361f;box-shadow:0 0 0 2px #
 
 /* A vlog bar with longer custom wording: on phones the text shrinks a little and the chevrons step aside so nothing overlaps */
 @media (max-width:480px){.vlog.long .vch{display:none}.vlog.long .vx b{font-size:min(6.5vw,30px);white-space:nowrap}}
+
+/* List rows: JC score box after Jill's and Cody's scores; on the ranked page the JC box too. Movies get the fire (8.0 to 9.9) or ice (below 6.4) clip behind the number. */
+.sc .sjc{position:relative;overflow:hidden;isolation:isolate;box-sizing:border-box;width:84px;margin-left:8px;padding:6px 0;border:2px solid var(--gold);color:var(--gold)}
+.sc .sjc b,.rk .jc b{position:relative;z-index:1;font:inherit}
+.rk .jc{position:relative;overflow:hidden;isolation:isolate}.rk .jc::before{position:relative;z-index:1}
+.sjc .fx,.rk .jc .fx{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);object-fit:cover;object-position:50% 100%;z-index:0;pointer-events:none}
+.sjc.fire,.rk .jc.fire{border-color:#ffb02e;color:#fff;text-shadow:0 2px 0 #3a0a00,0 0 8px rgba(0,0,0,.85),0 0 2px #000}
+.sjc.ice,.rk .jc.ice{border-color:#9fdcff;color:#fff;text-shadow:0 2px 0 #06284d,0 0 8px rgba(0,20,50,.9)}
+.sjc.ice b,.rk .jc.ice b{-webkit-text-stroke:1.5px #0b2a55;paint-order:stroke fill}
+@media (max-width:520px){.sc .sjc{width:58px;margin-left:5px;padding:4px 0}.row .pill{font-size:12px;padding:2px 5px;letter-spacing:.5px}}
+@media (max-width:520px){.row .pill~.sc .sjc{display:none}}

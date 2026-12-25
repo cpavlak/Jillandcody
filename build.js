@@ -83,6 +83,8 @@ const fj = (m) => m.skipJ ? 'N/A' : f1(m.j), fc = (m) => m.skipC ? 'N/A' : f1(m.
 // Ranking key: the JC score, or the one score there is while the other is pending.
 const rank = (m) => both(m) ? (m.j + m.c) / 2 : (m.j ?? m.c ?? 0);
 const verdict = (m) => m.j === null && m.c === null ? 'Not scored yet' : m.skipJ && m.c !== null ? 'Cody only' : m.skipC && m.j !== null ? 'Jill only' : !both(m) ? (m.j === null ? 'Awaiting Jill' : 'Awaiting Cody') : Math.abs(m.j - m.c) <= 2 ? 'Agreed' : 'Split';
+// What we show beside a review: only when one of us has not scored it (the old Agreed / Split wording is gone; the JC score says it).
+const status = (m) => { const v = verdict(m); return v === 'Agreed' || v === 'Split' ? '' : v; };
 // Newest first; reviews on the same day show the highest score first.
 const byDate = (list) => [...list].sort((a, b) => b.date.localeCompare(a.date) || rank(b) - rank(a) || a.title.localeCompare(b.title));
 const inCat = (cat) => items.filter((m) => m.cat === cat);
@@ -131,8 +133,10 @@ function tape(m) {
     return `<div><div class="lab cond">${name}</div>${m.skipJ ? '' : bar('Jill', 'j', j)}${m.skipC ? '' : bar('Cody', 'c', c)}</div>`;
   }).join('')}</div>`;
 }
+const fxLazy = (m) => { const f = fireLv(m, m.cat), i = iceLv(m, m.cat), n = f !== null ? 'fire-' + f : i !== null ? 'ice-' + i : ''; return n ? `<video class="fx lz" muted loop playsinline preload="none" poster="/img/fx/${n}.jpg" src="/img/fx/${n}.mp4" aria-hidden="true"></video>` : ''; };
+const fxCls = (m) => fireLv(m, m.cat) !== null ? ' fire' : iceLv(m, m.cat) !== null ? ' ice' : '';
 const row = (m) => `<a class="row" href="${url(m)}">${pic(m)}<span class="t"><b>${esc(m.title)}</b><span>${esc(m.kind)}${m.kind ? ' · ' : ''}${m.year}</span></span>
-  <span class="pill">${verdict(m)}</span><span class="sc" aria-label="Jill ${fj(m)}, Cody ${fc(m)}"><span class="sj">${fj(m)}</span><span class="scd">${fc(m)}</span></span></a>`;
+  ${status(m) ? `<span class="pill">${status(m)}</span>` : ''}<span class="sc" aria-label="Jill ${fj(m)}, Cody ${fc(m)}, JC score ${avg(m)}"><span class="sj">${fj(m)}</span><span class="scd">${fc(m)}</span><span class="sjc${fxCls(m)}">${fxLazy(m)}<b>${avg(m)}</b></span></span></a>`;
 // Movies with a JC score of 8.0 to 9.9 get fire behind the score; the flames grow with the score (clip fire-80 = 8.0 ... fire-99 = 9.9)
 const fireLv = (m, cat) => { const v = Number(avg(m)); return cat === 'movies' && !m.sample && !m.draft && v >= 8 && v < 10 ? 80 + Math.min(19, Math.round((v - 8) * 10)) : null; };
 // Movies with a JC score below 6.4 get an ice cube with falling snow behind the score: the ice starts at 6.3 and rises each tenth to 5.5; below 5.5 the box is fully frozen
@@ -143,12 +147,8 @@ const fxVideo = (m) => { const f = fireLv(m, m.cat), i = iceLv(m, m.cat), n = f 
 const heat = (v) => { const n = Number(v); return n >= 10 ? 'ht h10' : n >= 8 ? 'ht h8' : n >= 6 ? 'ht h6' : n >= 3 ? 'ht h3' : 'ht h0'; };
 const card = (m) => `<a class="card" href="${url(m)}">${pic(m)}${m.cat === 'cruises' && m.websiteLogo ? `<span class="lb${/msc\.png$/.test(m.websiteLogo) ? ' dk' : ''}"><img src="${esc(m.websiteLogo)}" alt="" loading="lazy"></span>` : ''}<span class="yr">${m.year}</span>${m.part ? `<span class="pt">${esc(m.part)}</span>` : ''}<span class="cap"><b>${esc(m.title)}</b><i>${m.cat === 'movies' && (m.j ?? m.c) !== null ? `<span class="${heat(both(m) ? avg(m) : f1(m.j ?? m.c))}">${both(m) ? avg(m) : f1(m.j ?? m.c)}</span>` : both(m) ? avg(m) : `<span class="${m.j === null ? 'ct' : 'jt'}">${f1(m.j ?? m.c)}</span>`}</i></span></a>`;
 function tiles(list, noun) {
-  const agreed = list.filter((m) => verdict(m) === 'Agreed').length;
-  const split = list.filter((m) => verdict(m) === 'Split').length;
   return `<div class="tiles">
     <div class="tile"><b>${list.length}</b><span>${noun}</span></div>
-    <div class="tile"><b>${agreed}</b><span>Agreed</span></div>
-    <div class="tile"><b>${split}</b><span>Split</span></div>
     <div class="tile" style="border-color:var(--jill)"><b>${mean(list, 'j')}</b><span>Jill's average</span></div>
     <div class="tile" style="border-color:var(--cody)"><b>${mean(list, 'c')}</b><span>Cody's average</span></div></div>`;
 }
@@ -183,7 +183,6 @@ function cruiseAbout(list) {
     ['Which cruise lines have you sailed with?', lines.map(([n, c]) => `${n} (${c})`).join(', ') + '.'],
     ['Which cruise ships have you been on?', ships.map(([n, c]) => c > 1 ? `${n} (${c} times)` : n).join(', ') + '.'],
     ['How do you score a cruise?', 'Jill and Cody each give every cruise their own final score out of ten, plus separate scores out of ten for the ship, the food, the ports and the value for money. The JC score is the average of our two final scores.'],
-    ['What do "Agreed" and "Split" mean?', 'Agreed means our two final scores landed within two points of each other. Split means we were further apart than that.']
   ];
   return { html: `<section class="sec about"><div class="head"><h2>About our cruise reviews</h2></div>
     <p class="lede">We are Jill and Cody, a married couple. Every cruise on this page is one we took ourselves, and we each score it separately so you can see where we agreed and where we did not.</p>
@@ -250,7 +249,10 @@ const ORG = { '@type': 'Organization', '@id': abs('/#org'), name: SITE.name, alt
 const CSS_VERSION = require('crypto').createHash('md5').update(fs.readFileSync(path.join('public', 'assets', 'site.css'))).digest('hex').slice(0, 8);
 const HW = JSON.parse(fs.readFileSync(path.join('themes', 'halloween.json'), 'utf8'));
 const HW_CSS_VERSION = require('crypto').createHash('md5').update(fs.readFileSync(path.join('public', 'assets', 'halloween.css'))).digest('hex').slice(0, 8);
+// List rows: a fire or ice clip plays only while its row is on screen (and not at all when the visitor asks for reduced motion).
+const FXLZ_JS = `<script>(function(){var v=document.querySelectorAll('video.lz');if(!v.length||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var o=new IntersectionObserver(function(es){es.forEach(function(e){var x=e.target;if(e.isIntersecting){var p=x.play();if(p&&p.catch)p.catch(function(){})}else x.pause()})},{rootMargin:'120px'});[].forEach.call(v,function(x){o.observe(x)})})();</script>`;
 function page({ pathname, title, description, nav, body, image, jsonld, noindex, crumbs, theme }) {
+  if (body.includes('class="fx lz"')) body += FXLZ_JS;
   const canonical = SITE.url + pathname;
   // Breadcrumbs tell Google how the site is laid out (Home > Cruises > a review).
   const crumbLd = crumbs && crumbs.length > 1 ? { '@context': 'https://schema.org', '@type': 'BreadcrumbList',
@@ -346,17 +348,17 @@ for (const cat of Object.keys(CATEGORIES)) {
       ${yrs.length ? yrs.map((y) => {
         const yl = list.filter((m) => m.year === y).sort((a, b) => rank(b) - rank(a) || b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
         return `<h2 class="yearhead" id="y${y}">${y}</h2>${tiles(yl, C.label)}
-        <div class="tablewrap" style="margin-top:22px"><table><thead><tr><th>RK</th><th>${C.one.toUpperCase()}</th><th class="n sth">${sortBtn('j', 'JILL')}</th><th class="n sth">${sortBtn('c', 'CODY')}</th><th class="n sth">${sortBtn('jc', 'JC')}</th><th class="n">VERDICT</th></tr></thead>
-        <tbody data-sortlist>${yl.map((m, i) => `<tr data-i="${i}" data-j="${m.j ?? ''}" data-c="${m.c ?? ''}" data-jc="${avg(m) === '–' ? '' : avg(m)}"><td data-rk>${i + 1}</td><td><a href="${url(m)}">${pic(m)}<span class="tn">${esc(m.title)}</span></a></td><td class="n jt${m.j === null ? ' dm' : ''}">${fj(m)}</td><td class="n ct${m.c === null ? ' dm' : ''}">${fc(m)}</td><td class="n g${avg(m) === '–' ? ' dm' : ''}">${avg(m)}</td><td class="n vd"><span class="pill">${verdict(m)}</span></td></tr>`).join('')}</tbody></table></div>`;
+        <div class="tablewrap" style="margin-top:22px"><table><thead><tr><th>RK</th><th>${C.one.toUpperCase()}</th><th class="n sth">${sortBtn('j', 'JILL')}</th><th class="n sth">${sortBtn('c', 'CODY')}</th><th class="n sth">${sortBtn('jc', 'JC')}</th><th class="n"></th></tr></thead>
+        <tbody data-sortlist>${yl.map((m, i) => `<tr data-i="${i}" data-j="${m.j ?? ''}" data-c="${m.c ?? ''}" data-jc="${avg(m) === '–' ? '' : avg(m)}"><td data-rk>${i + 1}</td><td><a href="${url(m)}">${pic(m)}<span class="tn">${esc(m.title)}</span></a></td><td class="n jt${m.j === null ? ' dm' : ''}">${fj(m)}</td><td class="n ct${m.c === null ? ' dm' : ''}">${fc(m)}</td><td class="n g${avg(m) === '–' ? ' dm' : ''}">${avg(m)}</td><td class="n vd">${status(m) ? `<span class="pill">${status(m)}</span>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
       }).join('') : `<p class="empty">No ${lower} reviewed yet.</p>`}</section></div>` + SORT_JS });
 
   // Ranked: one line per review, best first, year by year
   const byRank = (a, b) => rank(b) - rank(a) || b.date.localeCompare(a.date) || a.title.localeCompare(b.title);
   const none = (m) => m.j === null && m.c === null;
   const rline = (m, i) => `<a class="rk${none(m) ? ' ns' : ''}" href="${url(m)}" data-i="${i}" data-j="${m.j ?? ''}" data-c="${m.c ?? ''}" data-jc="${none(m) ? '' : rank(m)}"><span class="n" data-rk>${i + 1}</span>${pic(m, 'p', m.title + ' poster')}
-    <span class="t"><b>${esc(m.title)}</b><span>${esc(m.kind)}${m.kind ? ' · ' : ''}${m.year}${both(m) || none(m) ? '' : ' · ' + verdict(m)}</span></span>
+    <span class="t"><b>${esc(m.title)}</b><span>${esc(m.kind)}${m.kind ? ' · ' : ''}${m.year}${both(m) || none(m) ? '' : ' · ' + status(m)}</span></span>
     <span class="s j${m.j === null ? ' dim' : ''}" aria-label="Jill ${fj(m)}">${fj(m)}</span><span class="s c${m.c === null ? ' dim' : ''}" aria-label="Cody ${fc(m)}">${fc(m)}</span>
-    <span class="s jc${both(m) ? '' : ' dim'}" aria-label="JC ${none(m) ? 'not scored yet' : f1(rank(m))}">${none(m) ? '–' : f1(rank(m))}</span>${none(m) ? '<span class="pill nsp">Not scored yet</span>' : ''}</a>`;
+    <span class="s jc${both(m) ? '' : ' dim'}${none(m) ? '' : fxCls(m)}" aria-label="JC ${none(m) ? 'not scored yet' : f1(rank(m))}">${none(m) ? '' : fxLazy(m)}<b>${none(m) ? '–' : f1(rank(m))}</b></span>${none(m) ? '<span class="pill nsp">Not scored yet</span>' : ''}</a>`;
   // Cruise lines ranked: each line's average across the cruises we have scored on it (podium for the top three)
   const linesRanked = () => {
     if (cat !== 'cruises') return '';
@@ -406,7 +408,7 @@ for (const cat of Object.keys(CATEGORIES)) {
     emit({ pathname: url(m), nav: cat, noindex: thin(m), image: m.img, crumbs: [['Home', '/'], [C.label, `/${cat}/`], [m.title, url(m)]],
       title: scored ? `${m.title} ${C.one} review: ${[m.j !== null && 'Jill ' + fj(m), m.c !== null && 'Cody ' + fc(m)].filter(Boolean).join(', ')} — ${SITE.name}` : `${m.title} ${C.one} review (coming soon) — ${SITE.name}`,
       description: `${m.title}${facts ? ' (' + facts + ')' : ''}: ` + (!scored ? `Jill and Cody's scores and full ${C.one} review are coming soon.` : both(m)
-        ? `Jill gives it ${fj(m)}/10 and Cody gives it ${fc(m)}/10, for a JC score of ${avg(m)}. ${verdict(m) === 'Agreed' ? 'They agreed.' : 'A split decision.'}`
+        ? `Jill gives it ${fj(m)}/10 and Cody gives it ${fc(m)}/10, for a JC score of ${avg(m)}.`
         : m.j === null ? `Cody gives it ${fc(m)}/10. ${m.skipJ ? 'Jill sat this one out.' : "Jill's score is coming soon."}` : `Jill gives it ${fj(m)}/10. ${m.skipC ? 'Cody sat this one out.' : "Cody's score is coming soon."}`),
       jsonld: thin(m) || !scored ? null : { '@context': 'https://schema.org', '@type': C.schema, name: isCruise ? `${m.title} cruise${m.ship && m.line ? ' on ' + m.ship + ' (' + m.line + ')' : ''}` : m.title, image: m.img ? SITE.url + m.img : undefined, url: abs(url(m)),
         category: isCruise ? 'Cruise' : undefined, brand: isCruise && m.line ? { '@type': 'Brand', name: m.line } : undefined,
@@ -414,7 +416,7 @@ for (const cat of Object.keys(CATEGORIES)) {
         aggregateRating: both(m) ? { '@type': 'AggregateRating', ratingValue: Number(avg(m)), bestRating: 10, worstRating: 0, reviewCount: 2 } : undefined,
         review: [m.j !== null && reviewLd('Jill', m.j, m.jr), m.c !== null && reviewLd('Cody', m.c, m.cr)].filter(Boolean) },
       body: subnav(cat, null) + `<div class="wrap"><article class="sec"><div class="detail">${m.website || m.theme ? `<div class="leftcol">${gallery(m)}${m.website ? siteBar(m, 'side') : ''}${m.theme === 'halloween' ? HW.scene : ''}</div>` : gallery(m)}<div class="info">
-        <div class="cond" style="letter-spacing:4px;font-weight:700;color:var(--gold)">${C.one.toUpperCase()}${m.kind ? ' · ' + esc(m.kind).toUpperCase() : ''} · ${m.year} · ${verdict(m).toUpperCase()}${m.theme === 'halloween' ? HW.pill : ''}</div>
+        <div class="cond" style="letter-spacing:4px;font-weight:700;color:var(--gold)">${C.one.toUpperCase()}${m.kind ? ' · ' + esc(m.kind).toUpperCase() : ''} · ${m.year}${status(m) ? ' · ' + status(m).toUpperCase() : ''}${m.theme === 'halloween' ? HW.pill : ''}</div>
         <h1>${esc(m.title)}${sampleTag(m)}</h1>${m.part ? `<div class="ptd"><span>Back-to-back cruise</span><b>${esc(m.part)}</b></div>` : ''}${!m.sample && !m.draft && (m.j === 10 || m.c === 10) ? '<a class="p10b" href="/perfect-10s/"><b>★</b><span>Perfect 10</span></a>' : ''}
         <div class="big"><div class="bj"><img class="av" src="/img/people/jill.webp" alt="" width="600" height="600"><span>JILL</span><b>${fj(m)}</b></div><div class="bc"><img class="av" src="/img/people/cody.webp" alt="" width="600" height="600"><span>CODY</span><b>${fc(m)}</b></div><div class="bb${avg(m) === '10.0' && !m.sample && !m.draft ? ' star' : ''}${fireLv(m, cat) !== null ? ' fire' : ''}${iceLv(m, cat) !== null ? ' ice' : ''}">${iceLv(m, cat) !== null ? `<video class="fx" muted loop playsinline autoplay preload="auto" onloadeddata="if(matchMedia('(prefers-reduced-motion:reduce)').matches)this.pause()" poster="/img/fx/ice-${iceLv(m, cat)}.jpg" aria-hidden="true"><source src="/img/fx/ice-${iceLv(m, cat)}.mp4" type="video/mp4"></video>` : ''}${fireLv(m, cat) !== null ? `<video class="fx" muted loop playsinline autoplay preload="auto" onloadeddata="if(matchMedia('(prefers-reduced-motion:reduce)').matches)this.pause()" poster="/img/fx/fire-${fireLv(m, cat)}.jpg" aria-hidden="true"><source src="/img/fx/fire-${fireLv(m, cat)}.mp4" type="video/mp4"></video>` : ''}<span>JC SCORE</span><b${cat === 'movies' && avg(m) !== '–' && avg(m) !== '10.0' ? ` class="${heat(avg(m)).replace('ht ', 'jch ')}"` : ''}>${avg(m)}</b></div></div>
         ${vlogBar(m)}<div class="head"><h2>The breakdown</h2>${m.theme === 'halloween' ? HW.head : ''}</div>${tape(m)}</div></div>
@@ -455,7 +457,7 @@ fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallo
   const cr = inCat('cruises'), days = cr.reduce((s, m) => s + m.days, 0);
   const line = (m) => `- [${m.title}](${abs(url(m))}): ${[m.kind, String(m.year)].filter(Boolean).join(', ')}. ${[m.j !== null && 'Jill ' + fj(m) + '/10', m.c !== null && 'Cody ' + fc(m) + '/10', both(m) && 'JC score ' + avg(m) + '/10'].filter(Boolean).join(', ')}.`;
   const sec = (cat) => { const l = byDate(inCat(cat)).filter((m) => !thin(m)); return l.length ? `## ${CATEGORIES[cat].label} reviews\n\n${l.map(line).join('\n')}\n` : ''; };
-  fs.writeFileSync(path.join(OUT, 'llms.txt'), `# ${SITE.name}\n\n> ${SITE.description}\n\nJill and Cody are a married couple who review the cruises they have taken, the movies they have watched and the restaurants they have eaten at. Each of them gives every review their own score out of ten; the JC score is the average of the two. "Agreed" means the two scores are within two points; "Split" means they are further apart.\n\n## Sections\n\n- [Cruise reviews](${abs('/cruises/')}): ${cr.length} cruises, ${days} days at sea, ${new Set(cr.map((m) => m.line).filter(Boolean)).size} cruise lines. Each cruise is scored on Ship, Food, Ports and Value.\n- [All cruises by year](${abs('/cruises/all/')})\n- [Cruises ranked](${abs('/cruises/ranked/')})\n- [Movie reviews](${abs('/movies/')})\n- [Restaurant reviews](${abs('/restaurants/')})\n\n## Cruises taken\n\n${byDate(cr).map((m) => `- ${m.year}: ${m.title}${m.kind ? ' (' + m.kind + ')' : ''}`).join('\n')}\n\n${sec('cruises')}\n${sec('restaurants')}\n${sec('movies')}`);
+  fs.writeFileSync(path.join(OUT, 'llms.txt'), `# ${SITE.name}\n\n> ${SITE.description}\n\nJill and Cody are a married couple who review the cruises they have taken, the movies they have watched and the restaurants they have eaten at. Each of them gives every review their own score out of ten; the JC score is the average of the two.\n\n## Sections\n\n- [Cruise reviews](${abs('/cruises/')}): ${cr.length} cruises, ${days} days at sea, ${new Set(cr.map((m) => m.line).filter(Boolean)).size} cruise lines. Each cruise is scored on Ship, Food, Ports and Value.\n- [All cruises by year](${abs('/cruises/all/')})\n- [Cruises ranked](${abs('/cruises/ranked/')})\n- [Movie reviews](${abs('/movies/')})\n- [Restaurant reviews](${abs('/restaurants/')})\n\n## Cruises taken\n\n${byDate(cr).map((m) => `- ${m.year}: ${m.title}${m.kind ? ' (' + m.kind + ')' : ''}`).join('\n')}\n\n${sec('cruises')}\n${sec('restaurants')}\n${sec('movies')}`);
 }
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${built.map((p) => `  <url><loc>${SITE.url}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 console.log(`Built ${built.length} pages from ${items.length} reviews into ${OUT}/`);

@@ -4,8 +4,8 @@
   "date": "2026-09-25",
   "image": "/img/movies/primetime.jpg",
   "cody_score": 5.5,
-  "cody_story": 0,
-  "cody_rewatch": 0,
+  "cody_story": 5,
+  "cody_rewatch": 0.1,
   "cody_verdict": "",
   "cody_review": "Malaise filled melodrama."
 }

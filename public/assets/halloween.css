@@ -12,7 +12,7 @@ body.hw .detail .head{position:relative}
 @media (max-width:640px){.hw-pill{margin:7px 0 3px 8px}}
 /* Ghost ship scene: fills the empty space under the website bar, never making the page longer on computers */
 body.hw .detail>.leftcol{align-self:stretch}
-.hw-scene{flex:none;position:relative;width:100%;aspect-ratio:32/15;margin-top:-2px;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 16%,#000 84%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.hw-scene{flex:none;position:relative;width:100%;aspect-ratio:32/15;margin-top:-2px;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 12%,#000 82%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 12%,#000 82%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
 .hw-vid{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 
 @media (max-width:940px){.hw-scene{margin:6px 0 0}}

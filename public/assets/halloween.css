@@ -52,6 +52,10 @@ body.hw .detail>.leftcol{align-self:stretch}
 .hw-art .sk .ar1,.hw-art .sk .ar2{transform-origin:0 -10.3px}
 @keyframes hw_sw1{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
 @keyframes hw_sw2{from{transform:rotate(24deg)}to{transform:rotate(-24deg)}}
+.hw-art .cap .hk{transform-origin:4.6px -23px;animation:hw_hkw 2s ease-in-out infinite}
+@keyframes hw_hkw{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(10deg)}}
+.hw-art .cfl{animation:hw_cfl 4s ease-in-out infinite}
+@keyframes hw_cfl{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.6px)}}
 .hw-art .wob{transform-box:fill-box;transform-origin:50% 100%;animation:hw_wob 2s ease-in-out infinite}
 @keyframes hw_wob{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 @media (prefers-reduced-motion:reduce){.hw-art *{animation:none!important}}

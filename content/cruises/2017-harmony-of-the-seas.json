@@ -6,11 +6,25 @@
   "days": 7,
   "number": 5,
   "date": "2017-01-01",
-  "image": "/img/cruises/art-sunset.jpg",
+  "image": "/img/cruises/harmony-of-the-seas-2017/dinner-portrait.jpg",
   "jill_verdict": "",
   "cody_verdict": "",
   "jill_review": "",
   "cody_review": "",
   "sailed": "2017-09-30",
-  "route": "/img/cruises/harmony-of-the-seas-2017/route.mp4"
+  "route": "/img/cruises/harmony-of-the-seas-2017/route.mp4",
+  "gallery": [
+    "/img/cruises/harmony-of-the-seas-2017/dinner-portrait.jpg",
+    "/img/cruises/harmony-of-the-seas-2017/photo-wall.jpg",
+    "/img/cruises/harmony-of-the-seas-2017/ship-labadee-rocks.jpg",
+    "/img/cruises/harmony-of-the-seas-2017/waterfall.jpg",
+    "/img/cruises/harmony-of-the-seas-2017/river-tubing.jpg",
+    "/img/cruises/harmony-of-the-seas-2017/promenade.jpg",
+    "/img/cruises/harmony-of-the-seas-2017/beach-palm-ship.jpg",
+    "/img/cruises/harmony-of-the-seas-2017/beach-sand.jpg",
+    "/img/cruises/harmony-of-the-seas-2017/labadee-sign.jpg",
+    "/img/cruises/harmony-of-the-seas-2017/pier-selfie.jpg",
+    "/img/cruises/harmony-of-the-seas-2017/dinner-jill.jpg",
+    "/img/cruises/harmony-of-the-seas-2017/rose-wall.jpg"
+  ]
 }

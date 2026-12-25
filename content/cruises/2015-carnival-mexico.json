@@ -6,13 +6,12 @@
   "days": 4,
   "number": 3,
   "date": "2015-01-01",
-  "image": "/img/cruises/carnival-inspiration-2015/ship-side.jpg",
+  "image": "/img/cruises/carnival-inspiration-2015/sailaway-drinks.jpg",
   "jill_verdict": "",
   "cody_verdict": "",
   "jill_review": "",
   "cody_review": "",
   "gallery": [
-    "/img/cruises/carnival-inspiration-2015/ship-side.jpg",
     "/img/cruises/carnival-inspiration-2015/sailaway-drinks.jpg",
     "/img/cruises/carnival-inspiration-2015/sunset-bow.jpg",
     "/img/cruises/carnival-inspiration-2015/atrium.jpg",
@@ -21,8 +20,7 @@
     "/img/cruises/carnival-inspiration-2015/wake.jpg",
     "/img/cruises/carnival-inspiration-2015/hat-swap.jpg",
     "/img/cruises/carnival-inspiration-2015/pool-deck.jpg",
-    "/img/cruises/carnival-inspiration-2015/ship.jpg",
-    "/img/cruises/carnival-inspiration-2015/cover.jpg"
+    "/img/cruises/carnival-inspiration-2015/ship.jpg"
   ],
   "route": "/img/cruises/carnival-inspiration-2015/route.mp4"
 }

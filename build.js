@@ -78,8 +78,10 @@ for (const cat of Object.keys(CATEGORIES)) {
 const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 // A review is complete once both of them have a final score.
 const both = (m) => m.j !== null && m.c !== null;
-const avg = (m) => both(m) ? r1((m.j + m.c) / 2) : m.skipJ && m.c !== null ? r1(m.c) : m.skipC && m.j !== null ? r1(m.j) : '–';
-const fj = (m) => m.skipJ ? 'N/A' : f1(m.j), fc = (m) => m.skipC ? 'N/A' : f1(m.c);
+// Movies: when only one of us has scored it, the JC score is that one score (and the other name shows N/A).
+const solo = (m) => m.cat === 'movies' && (m.j === null) !== (m.c === null);
+const avg = (m) => both(m) ? r1((m.j + m.c) / 2) : (m.skipJ || solo(m)) && m.c !== null ? r1(m.c) : (m.skipC || solo(m)) && m.j !== null ? r1(m.j) : '–';
+const fj = (m) => m.skipJ || (solo(m) && m.j === null) ? 'N/A' : f1(m.j), fc = (m) => m.skipC || (solo(m) && m.c === null) ? 'N/A' : f1(m.c);
 // Ranking key: the JC score, or the one score there is while the other is pending.
 const rank = (m) => both(m) ? (m.j + m.c) / 2 : (m.j ?? m.c ?? 0);
 const verdict = (m) => m.j === null && m.c === null ? 'Not scored yet' : m.skipJ && m.c !== null ? 'Cody only' : m.skipC && m.j !== null ? 'Jill only' : !both(m) ? (m.j === null ? 'Awaiting Jill' : 'Awaiting Cody') : Math.abs(m.j - m.c) <= 2 ? 'Agreed' : 'Split';

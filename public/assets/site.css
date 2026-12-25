@@ -409,3 +409,8 @@ body[data-sorted="j"] .tablewrap td.jt{background:#d9361f;box-shadow:0 0 0 2px #
 .mid .jc.ice{border-color:#9fdcff;box-shadow:0 0 22px rgba(90,190,255,.4)}
 .mid .jc.ice>b{color:#fff;-webkit-text-stroke:2px #0b2a55;paint-order:stroke fill;text-shadow:0 2px 0 #06284d,0 0 12px rgba(0,20,50,.85)}
 .mid .jc.ice>span{color:#fff;-webkit-text-stroke:3px #0b2a55;paint-order:stroke fill;text-shadow:0 0 8px rgba(0,20,50,.8)}
+
+/* Perfect 10 star: a gold star in a black medallion, its centre exactly on the score box's top-right corner */
+.big .bb.star::after,.mid .jc.star::after{content:'';left:100%;right:auto;top:0;width:46px;height:46px;transform:translate(-50%,-50%);background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff7b8%22/%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23ffe14d%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f0a800%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2246%22%20fill%3D%22%230b0b10%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%226%22/%3E%3Cpolygon%20points%3D%2250.0%2C20.0%2057.6%2C40.5%2079.5%2C41.4%2062.4%2C55.0%2068.2%2C76.1%2050.0%2C64.0%2031.8%2C76.1%2037.6%2C55.0%2020.5%2C41.4%2042.4%2C40.5%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 7px rgba(255,225,77,.75)) drop-shadow(0 2px 2px rgba(0,0,0,.5));text-shadow:none;font-size:0}
+.mid .jc.star::after{width:54px;height:54px}
+@media (max-width:940px){.big .bb.star{margin-right:14px}.big .bb.star::after{width:38px;height:38px}}

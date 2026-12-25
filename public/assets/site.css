@@ -381,3 +381,10 @@ body[data-sorted="j"] .tablewrap td.jt{background:#d9361f;box-shadow:0 0 0 2px #
 /* Review pages: JC score centred in its box; on movies the number takes the rating colour */
 .big .bb{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .big .bb b.h0{color:#fff}.big .bb b.h3{color:#78c8ff}.big .bb b.h6{color:#ff9632}.big .bb b.h8{color:#ff2d2d}
+
+/* Movies scoring 9.0 to 9.9: looping fire behind the JC score */
+.big .bb.fire{position:relative;overflow:hidden;isolation:isolate;border-color:#ffb02e;box-shadow:0 0 22px rgba(255,110,20,.45)}
+.big .bb.fire .fx{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);object-fit:cover;object-position:50% 100%;z-index:0;pointer-events:none}
+.big .bb.fire>span,.big .bb.fire>b{position:relative;z-index:1}
+.big .bb.fire>b{color:#fff!important;text-shadow:0 2px 0 #3a0a00,0 0 12px rgba(0,0,0,.8),0 0 3px #000}
+.big .bb.fire>span{text-shadow:0 1px 3px #000,0 0 8px rgba(0,0,0,.7)}

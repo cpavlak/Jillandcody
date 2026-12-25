@@ -6,12 +6,13 @@
   "days": 4,
   "number": 3,
   "date": "2015-01-01",
-  "image": "/img/cruises/carnival-inspiration-2015/cover.jpg",
+  "image": "/img/cruises/carnival-inspiration-2015/ship-side.jpg",
   "jill_verdict": "",
   "cody_verdict": "",
   "jill_review": "",
   "cody_review": "",
   "gallery": [
+    "/img/cruises/carnival-inspiration-2015/ship-side.jpg",
     "/img/cruises/carnival-inspiration-2015/ship.jpg",
     "/img/cruises/carnival-inspiration-2015/cover.jpg"
   ],

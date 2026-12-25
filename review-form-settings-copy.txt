@@ -30,6 +30,9 @@ content:
       - name: vlog
         label: "YouTube vlog link (optional; adds a Watch the vlog bar to this movie's page. A link with a start time, like ?t=855, starts the video there)"
         type: string
+      - name: vlog_title
+        label: "Vlog bar wording (optional; for example: Watch the Azores Vlog. Leave empty for: Watch the vlog)"
+        type: string
       - name: website
         label: "Their website (optional; adds a Visit <company>'s website bar at the bottom of the page. Must start with https://)"
         type: string
@@ -138,6 +141,9 @@ content:
         list: true
       - name: vlog
         label: "YouTube vlog link (optional; adds a Watch the vlog bar to this restaurant's page. A link with a start time, like ?t=855, starts the video there)"
+        type: string
+      - name: vlog_title
+        label: "Vlog bar wording (optional; for example: Watch the Azores Vlog. Leave empty for: Watch the vlog)"
         type: string
       - name: website
         label: "Their website (optional; adds a Visit <company>'s website bar at the bottom of the page. Must start with https://)"
@@ -283,6 +289,9 @@ content:
         type: image
       - name: vlog
         label: "YouTube vlog link (optional; adds a Watch the vlog bar to this cruise's page)"
+        type: string
+      - name: vlog_title
+        label: "Vlog bar wording (optional; for example: Watch the Azores Vlog. Leave empty for: Watch the vlog)"
         type: string
       - name: website
         label: "Their website (optional; adds a Visit <company>'s website bar at the bottom of the page. Must start with https://)"

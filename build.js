@@ -64,6 +64,8 @@ for (const cat of Object.keys(CATEGORIES)) {
       websiteLogo: /^\/img\/[\w\-./]+\.(png|jpe?g|webp|svg)$/i.test(String(d.website_logo || '').trim()) ? String(d.website_logo).trim() :(cat === 'cruises' && LINE_LOGOS[String(d.line || '').trim()]) || '',
       website: /^https:\/\/[^\s"'<>]+$/.test(String(d.website || '').trim()) ? String(d.website).trim() : (cat === 'cruises' && LINE_SITES[String(d.line || '').trim()]) || '',
       vlog: /^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(String(d.vlog || '').trim()) ? String(d.vlog).trim() : '',
+      // Optional wording for the vlog bar (for example: Watch the Azores Vlog); 'Watch the vlog' when left empty.
+      vlogTitle: String(d.vlog_title || '').trim(),
       // Cruises only: length in days, cruise line and ship, used for the "days cruised" totals.
       days: Number.isFinite(Number(d.days)) ? Math.max(0, Math.round(Number(d.days))) : 0, line: String(d.line || ''), ship: String(d.ship || ''), part: /^\d{1,2} of \d{1,2}$/i.test(String(d.part || '').trim()) ? String(d.part).trim().toLowerCase() : ''
     });
@@ -167,7 +169,7 @@ const siteBar = (m, where) => {
   const name = m.websiteName || (m.cat === 'cruises' && m.line) || m.title, own = name + (/s$/i.test(name) ? '’' : '’s');
   return `<a class="vlog site ${where}" href="${esc(m.website)}" target="_blank" rel="noopener" aria-label="Visit ${esc(own)} website">${m.websiteLogo ? `<img class="vl" src="${esc(m.websiteLogo)}" alt="${esc(name)} logo" loading="lazy">` : '<span class="vd"></span>'}<span class="vx"><small>${esc(m.website.replace(/^https:\/\/(www\.)?/, '').replace(/\/.*$/, ''))}</small><b>Visit ${esc(own)} website</b></span><span class="vch" aria-hidden="true"><b>›</b><b>›</b><b>›</b></span></a>`;
 };
-const vlogBar = (m) => m.vlog ? `<a class="vlog" href="${esc(m.vlog)}" target="_blank" rel="noopener" aria-label="Watch our vlog of ${esc(m.title)} on YouTube"><span class="vd"></span><span class="vx"><small>On YouTube</small><b>Watch the vlog</b></span><span class="vch" aria-hidden="true"><b>›</b><b>›</b><b>›</b></span></a>` : '';
+const vlogBar = (m) => m.vlog ? `<a class="vlog${m.vlogTitle.length > 14 ? ' long' : ''}" href"${esc(m.vlog)}" target="_blank" rel="noopener" aria-label="Watch our vlog of ${esc(m.title)} on YouTube"><span class="vd"></span><span class="vx"><small>On YouTube</small><b>${esc(m.vlogTitle || 'Watch the vlog')}</b></span><span class="vch" aria-hidden="true"><b>›</b><b>›</b><b>›</b></span></a>` : '';
 // Plain-language facts about our cruising, for readers, search engines and AI assistants alike.
 function cruiseAbout(list) {
   if (!list.length) return null;

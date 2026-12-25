@@ -12,5 +12,18 @@
   "jill_review": "",
   "cody_review": "",
   "route": "/img/cruises/norwegian-breakaway-2025/route.mp4",
-  "sailed": "2025-02-07"
+  "sailed": "2025-02-07",
+  "gallery": [
+    "/img/cruises/norwegian-breakaway-2025/main.jpg",
+    "/img/cruises/norwegian-breakaway-2025/azores-dock.jpg",
+    "/img/cruises/norwegian-breakaway-2025/pool-deck.jpg",
+    "/img/cruises/norwegian-breakaway-2025/balcony.jpg",
+    "/img/cruises/norwegian-breakaway-2025/board-game.jpg",
+    "/img/cruises/norwegian-breakaway-2025/rainy-deck.jpg",
+    "/img/cruises/norwegian-breakaway-2025/donkey-walk.jpg",
+    "/img/cruises/norwegian-breakaway-2025/donkey-barn.jpg",
+    "/img/cruises/norwegian-breakaway-2025/coffee-truck.jpg"
+  ],
+  "vlog": "https://www.youtube.com/watch?v=tKuOpedGBZw",
+  "vlog_title": "Watch the Azores Vlog"
 }

@@ -51,7 +51,7 @@ for (const cat of Object.keys(CATEGORIES)) {
       cat, id: file.replace(/\.json$/, ''), title: String(d.title), kind: String(d.kind || ''), date, year: Number(date.slice(0, 4)),
       img: d.image ? String(d.image) : '', gallery: withRoute((Array.isArray(d.gallery) ? d.gallery : []).map((g) => String(g && typeof g === 'object' ? g.photo || '' : g)).filter(Boolean), d), j: J, c: Cd,
       rows,
-      jq: String(d.jill_verdict || ''), cq: String(d.cody_verdict || ''), jr: String(d.jill_review || ''), cr: String(d.cody_review || ''),
+      jq: String(d.jill_verdict || ''), cq: String(d.cody_verdict || ''), jr: String(d.jill_review || '').replace(/\*\*/g, ''), cr: String(d.cody_review || '').replace(/\*\*/g, ''), jrx: String(d.jill_review || ''), crx: String(d.cody_review || ''),
       sample: d.sample === true,
       // A review can rename a category for itself, e.g. "food_label": "Coffee" on a coffee shop.
       names: CATEGORIES[cat].rows.map(([key, name]) => String(d[key + '_label'] || '').trim() || name),
@@ -112,7 +112,7 @@ t.addEventListener('scroll',function(){var k=cur();c.textContent=(k+1)+' / '+n;[
 var last=-1;function auto(k){if(k===last)return;last=k;var v=t.children[k];if(v&&v.tagName==='VIDEO'&&v.classList.contains('auto')){try{v.currentTime=0}catch(e){}var p=v.play();if(p&&p.catch)p.catch(function(){})}}
 [].forEach.call(t.querySelectorAll('video.auto'),function(v){v.onclick=function(){v.currentTime=0;v.play()}});auto(cur());});</script>`;
 const sampleTag = (m) => m.sample ? '<span class="sample">SAMPLE</span>' : '';
-const paragraphs = (text, fallback) => (text.trim() ? text.trim().split(/\n\s*\n/) : [fallback]).map((p) => `<p>${esc(p)}</p>`).join('');
+const paragraphs = (text, fallback) => (text.trim() ? text.trim().split(/\n\s*\n/) : [fallback]).map((p) => `<p>${esc(p).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</p>`).join('');
 
 function tape(m) {
   // The breakdown: per category, Jill's bar then Cody's, both filling left to right, score at the bar's end.
@@ -404,8 +404,8 @@ for (const cat of Object.keys(CATEGORIES)) {
         <h1>${esc(m.title)}${sampleTag(m)}</h1>${m.part ? `<div class="ptd"><span>Back-to-back cruise</span><b>${esc(m.part)}</b></div>` : ''}${!m.sample && !m.draft && (m.j === 10 || m.c === 10) ? '<a class="p10b" href="/perfect-10s/"><b>★</b><span>Perfect 10</span></a>' : ''}
         <div class="big"><div class="bj"><img class="av" src="/img/people/jill.webp" alt="" width="600" height="600"><span>JILL</span><b>${fj(m)}</b></div><div class="bc"><img class="av" src="/img/people/cody.webp" alt="" width="600" height="600"><span>CODY</span><b>${fc(m)}</b></div><div class="bb${avg(m) === '10.0' && !m.sample && !m.draft ? ' star' : ''}"><span>JC SCORE</span><b>${avg(m)}</b></div></div>
         ${vlogBar(m)}<div class="head"><h2>The breakdown</h2></div>${tape(m)}</div></div>
-        <div class="rev"><article><h3>Jill's review</h3>${m.jq ? `<p><strong>“${esc(m.jq)}”</strong></p>` : ''}${paragraphs(m.jr, m.skipJ ? 'Jill sat this one out.' : 'Review coming soon.')}</article>
-          <article><h3>Cody's review</h3>${m.cq ? `<p><strong>“${esc(m.cq)}”</strong></p>` : ''}${paragraphs(m.cr, m.skipC ? 'Cody sat this one out.' : 'Review coming soon.')}</article></div>${siteBar(m, 'btm')}</article></div>` + (new Set(m.gallery).size > 1 ? GALLERY_JS : '') });
+        <div class="rev"><article><h3>Jill's review</h3>${m.jq ? `<p><strong>“${esc(m.jq)}”</strong></p>` : ''}${paragraphs(m.jrx, m.skipJ ? 'Jill sat this one out.' : 'Review coming soon.')}</article>
+          <article><h3>Cody's review</h3>${m.cq ? `<p><strong>“${esc(m.cq)}”</strong></p>` : ''}${paragraphs(m.crx, m.skipC ? 'Cody sat this one out.' : 'Review coming soon.')}</article></div>${siteBar(m, 'btm')}</article></div>` + (new Set(m.gallery).size > 1 ? GALLERY_JS : '') });
   }
 }
 

@@ -253,6 +253,8 @@ const HW = JSON.parse(fs.readFileSync(path.join('themes', 'halloween.json'), 'ut
 const HW_CSS_VERSION = require('crypto').createHash('md5').update(fs.readFileSync(path.join('public', 'assets', 'halloween.css'))).digest('hex').slice(0, 8);
 // List rows: a fire or ice clip plays only while its row is on screen (and not at all when the visitor asks for reduced motion).
 const FXLZ_JS = `<script>(function(){var v=document.querySelectorAll('video.lz');if(!v.length||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var o=new IntersectionObserver(function(es){es.forEach(function(e){var x=e.target;if(e.isIntersecting){var p=x.play();if(p&&p.catch)p.catch(function(){})}else x.pause()})},{rootMargin:'120px'});[].forEach.call(v,function(x){o.observe(x)})})();</script>`;
+// Google Analytics measurement ID (the JillandCody web stream). The tag goes on every page.
+const GA_ID = 'G-YN356VENNM';
 function page({ pathname, title, description, nav, body, image, jsonld, noindex, crumbs, theme }) {
   if (body.includes('class="fx lz"')) body += FXLZ_JS;
   const canonical = SITE.url + pathname;
@@ -265,6 +267,9 @@ function page({ pathname, title, description, nav, body, image, jsonld, noindex,
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Google tag (gtag.js): Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">${pathname === '/' ? '\n<meta name="impact-site-verification" value="d68950a8-266c-4a46-9035-8ee34cee5ec8" content="d68950a8-266c-4a46-9035-8ee34cee5ec8">' : ''}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">

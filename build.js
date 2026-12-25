@@ -169,7 +169,7 @@ const siteBar = (m, where) => {
   const name = m.websiteName || (m.cat === 'cruises' && m.line) || m.title, own = name + (/s$/i.test(name) ? '’' : '’s');
   return `<a class="vlog site ${where}" href="${esc(m.website)}" target="_blank" rel="noopener" aria-label="Visit ${esc(own)} website">${m.websiteLogo ? `<img class="vl" src="${esc(m.websiteLogo)}" alt="${esc(name)} logo" loading="lazy">` : '<span class="vd"></span>'}<span class="vx"><small>${esc(m.website.replace(/^https:\/\/(www\.)?/, '').replace(/\/.*$/, ''))}</small><b>Visit ${esc(own)} website</b></span><span class="vch" aria-hidden="true"><b>›</b><b>›</b><b>›</b></span></a>`;
 };
-const vlogBar = (m) => m.vlog ? `<a class="vlog${m.vlogTitle.length > 14 ? ' long' : ''}" href"${esc(m.vlog)}" target="_blank" rel="noopener" aria-label="Watch our vlog of ${esc(m.title)} on YouTube"><span class="vd"></span><span class="vx"><small>On YouTube</small><b>${esc(m.vlogTitle || 'Watch the vlog')}</b></span><span class="vch" aria-hidden="true"><b>›</b><b>›</b><b>›</b></span></a>` : '';
+const vlogBar = (m) => m.vlog ? `<a class="vlog${m.vlogTitle.length > 14 ? ' long' : ''}" href="${esc(m.vlog)}" target="_blank" rel="noopener" aria-label="Watch our vlog of ${esc(m.title)} on YouTube"><span class="vd"></span><span class="vx"><small>On YouTube</small><b>${esc(m.vlogTitle || 'Watch the vlog')}</b></span><span class="vch" aria-hidden="true"><b>›</b><b>›</b><b>›</b></span></a>` : '';
 // Plain-language facts about our cruising, for readers, search engines and AI assistants alike.
 function cruiseAbout(list) {
   if (!list.length) return null;

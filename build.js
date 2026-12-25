@@ -89,8 +89,10 @@ const pic = (m, cls = '', alt = '') => m.img ? `<img class="${cls}" src="${esc(m
 // Review photo: a click/swipe gallery when there are several photos, otherwise the single cover picture.
 // A gallery entry ending in .mp4 is shown as a video (tap to play, with sound); its still picture is the .jpg of the same name.
 function gallery(m, cls) {
-  const photos = [...new Set(m.gallery)];
+  let photos = [...new Set(m.gallery)];
   if (photos.length < 2) return pic(m, cls || '', m.title);
+  // On a cruise's own page the route map comes first (in the tilted frame on the main pages it stays second, after the cover photo).
+  if (!cls) photos = [...photos.filter((p) => /route\.mp4$/i.test(p)), ...photos.filter((p) => !/route\.mp4$/i.test(p))];
   // In the tilted poster frame the first slide is the cover picture, which is already cropped to that tall shape.
   if (cls === 'poster' && m.img) photos[0] = m.img;
   const n = photos.length;

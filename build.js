@@ -131,6 +131,8 @@ const row = (m) => `<a class="row" href="${url(m)}">${pic(m)}<span class="t"><b>
 const fireLv = (m, cat) => { const v = Number(avg(m)); return cat === 'movies' && !m.sample && !m.draft && v >= 8 && v < 10 ? 80 + Math.min(19, Math.round((v - 8) * 10)) : null; };
 // Movies with a JC score below 6.4 get an ice cube with falling snow behind the score: the ice starts at 6.3 and rises each tenth to 5.5; below 5.5 the box is fully frozen
 const iceLv = (m, cat) => { const t = avg(m), v = Number(t); return cat === 'movies' && !m.sample && !m.draft && t !== '–' && !Number.isNaN(v) && v < 6.4 ? (v >= 5.5 ? String(Math.round(v * 10)) : 'full') : null; };
+// The looping fire or ice clip that sits behind a movie's JC score (empty when the score is outside both ranges)
+const fxVideo = (m) => { const f = fireLv(m, m.cat), i = iceLv(m, m.cat), n = f !== null ? 'fire-' + f : i !== null ? 'ice-' + i : ''; return n ? `<video class="fx" muted loop playsinline autoplay preload="auto" onloadeddata="if(matchMedia('(prefers-reduced-motion:reduce)').matches)this.pause()" poster="/img/fx/${n}.jpg" aria-hidden="true"><source src="/img/fx/${n}.mp4" type="video/mp4"></video>` : ''; };
 // Movie cards: the score's colour shows the rating (white under 3, light blue 3 to 5.9, orange 6 to 7.9, red 8 and up, gold for a 10)
 const heat = (v) => { const n = Number(v); return n >= 10 ? 'ht h10' : n >= 8 ? 'ht h8' : n >= 6 ? 'ht h6' : n >= 3 ? 'ht h3' : 'ht h0'; };
 const card = (m) => `<a class="card" href="${url(m)}">${pic(m)}${m.cat === 'cruises' && m.websiteLogo ? `<span class="lb${/msc\.png$/.test(m.websiteLogo) ? ' dk' : ''}"><img src="${esc(m.websiteLogo)}" alt="" loading="lazy"></span>` : ''}<span class="yr">${m.year}</span>${m.part ? `<span class="pt">${esc(m.part)}</span>` : ''}<span class="cap"><b>${esc(m.title)}</b><i>${m.cat === 'movies' && (m.j ?? m.c) !== null ? `<span class="${heat(both(m) ? avg(m) : f1(m.j ?? m.c))}">${both(m) ? avg(m) : f1(m.j ?? m.c)}</span>` : both(m) ? avg(m) : `<span class="${m.j === null ? 'ct' : 'jt'}">${f1(m.j ?? m.c)}</span>`}</i></span></a>`;
@@ -226,7 +228,7 @@ function hero(m, tag) {
     <div class="tag">${tag}</div>
     <div class="hgrid">
     ${box('j', 'Jill', fj(m), m.jq)}
-    <div class="mid">${gallery(m, 'poster')}${!m.sample && !m.draft && (m.j === 10 || m.c === 10) ? '<a class="p10b" href="/perfect-10s/"><b>★</b><span>Perfect 10</span></a>' : ''}<h1>${esc(m.title)}</h1><div class="jc${avg(m) === '10.0' && !m.sample && !m.draft ? ' star' : ''}">JC SCORE <b>${avg(m)}</b></div><a class="btn" href="${url(m)}">Read both reviews →</a></div>
+    <div class="mid">${gallery(m, 'poster')}${!m.sample && !m.draft && (m.j === 10 || m.c === 10) ? '<a class="p10b" href="/perfect-10s/"><b>★</b><span>Perfect 10</span></a>' : ''}<h1>${esc(m.title)}</h1><div class="jc${avg(m) === '10.0' && !m.sample && !m.draft ? ' star' : ''}${fireLv(m, m.cat) !== null ? ' fire' : ''}${iceLv(m, m.cat) !== null ? ' ice' : ''}">${fxVideo(m)}<span>JC SCORE</span> <b>${avg(m)}</b></div><a class="btn" href="${url(m)}">Read both reviews →</a></div>
     ${box('c', 'Cody', fc(m), m.cq)}
     </div>
   </section>`;

@@ -395,3 +395,17 @@ body[data-sorted="j"] .tablewrap td.jt{background:#d9361f;box-shadow:0 0 0 2px #
 .big .bb.ice>span,.big .bb.ice>b{position:relative;z-index:1}
 .big .bb.ice>b{color:#fff!important;-webkit-text-stroke:2px #0b2a55;paint-order:stroke fill;text-shadow:0 2px 0 #06284d,0 0 12px rgba(0,20,50,.85)}
 .big .bb.ice>span{color:#fff;-webkit-text-stroke:3px #0b2a55;paint-order:stroke fill;text-shadow:0 0 8px rgba(0,20,50,.8)}
+
+/* Main pages: JC score as a stacked box (label over a large number), matching the Perfect 10 box's size and position */
+.mid .jc:not(.star){display:flex;flex-direction:column;align-items:center;padding:10px 34px 8px;font-size:20px;letter-spacing:4px;background:rgba(11,11,16,.88);border:2px solid var(--gold);box-shadow:0 0 22px rgba(0,0,0,.5)}
+.mid .jc:not(.star) b{color:var(--gold);font:italic 800 76px/.95 'Barlow Condensed',sans-serif;letter-spacing:0}
+@media (max-width:640px){.mid .jc:not(.star) b{font-size:62px}}
+/* ...with the same fire (8.0 to 9.9) and ice (below 6.4) clips as the movie review pages */
+.mid .jc.fire,.mid .jc.ice{position:relative;overflow:hidden;isolation:isolate}
+.mid .jc .fx{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);object-fit:cover;object-position:50% 100%;z-index:0;pointer-events:none}
+.mid .jc.fire>span,.mid .jc.fire>b,.mid .jc.ice>span,.mid .jc.ice>b{position:relative;z-index:1}
+.mid .jc.fire{border-color:#ffb02e;box-shadow:0 0 22px rgba(255,110,20,.45)}
+.mid .jc.fire>b{color:#fff;text-shadow:0 2px 0 #3a0a00,0 0 12px rgba(0,0,0,.8),0 0 3px #000}.mid .jc.fire>span{text-shadow:0 1px 3px #000,0 0 8px rgba(0,0,0,.7)}
+.mid .jc.ice{border-color:#9fdcff;box-shadow:0 0 22px rgba(90,190,255,.4)}
+.mid .jc.ice>b{color:#fff;-webkit-text-stroke:2px #0b2a55;paint-order:stroke fill;text-shadow:0 2px 0 #06284d,0 0 12px rgba(0,20,50,.85)}
+.mid .jc.ice>span{color:#fff;-webkit-text-stroke:3px #0b2a55;paint-order:stroke fill;text-shadow:0 0 8px rgba(0,20,50,.8)}

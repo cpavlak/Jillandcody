@@ -453,6 +453,8 @@ td.g.p10{color:var(--ink);background:linear-gradient(135deg,#fff3a6,#ffe14d 40%,
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .hero.v2{padding:54px clamp(16px,4vw,56px) 52px}
 .hero.v2.th{background:none}
+/* Red and blue reach right into the middle and meet in a soft plum, never black */
+.hero.v2:not(.th){background:linear-gradient(90deg,#c8202f 0,#a81e30 12%,#841c32 24%,#5e1a34 36%,#3c1a38 46%,#2a1c44 50%,#1f2258 56%,#182e7c 66%,#123aa2 78%,#0c46c4 90%,#0a50d8 100%)}
 .h2g{display:grid;grid-template-columns:clamp(250px,26vw,340px) minmax(0,660px);gap:clamp(96px,10vw,140px);align-items:center;justify-content:center;max-width:1280px;margin:0 auto}
 .hero.v2 .mid.h2p{position:relative;container-type:inline-size;width:100%;gap:0;grid-column:auto;order:0}
 .hero.v2 .mid .poster{width:100%;transform:none;border-width:4px}
@@ -462,7 +464,7 @@ td.g.p10{color:var(--ink);background:linear-gradient(135deg,#fff3a6,#ffe14d 40%,
 .hero.v2 .mid .jc:not(.star):not(.fire):not(.ice){border-color:#ffe14d}.hero.v2 .mid .jc:not(.star):not(.fire):not(.ice) b{color:#ffe14d}
 .hero.v2 .mid .jc b,.hero.v2 .mid .jc.star b{font-size:26cqw;line-height:.92;letter-spacing:0}
 .hero.v2 .mid .jc.fire,.hero.v2 .mid .jc.ice{overflow:hidden}
-.hero.v2 .mid .jc.star::after{left:84%;top:12%}
+.hero.v2 .mid .jc.star::after{display:none}
 .h2r{display:flex;flex-direction:column;gap:30px;min-width:0}
 .h2b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
 .hbtn{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:center;min-height:84px;padding:10px 20px;background:linear-gradient(135deg,#fff3a6,#ffe14d 40%,#ffc928);color:#0b0b10;font:700 clamp(22px,2.5vw,34px) 'Barlow Condensed',sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;text-align:center;box-shadow:0 0 34px rgba(255,225,77,.5)}
@@ -471,3 +473,5 @@ td.g.p10{color:var(--ink);background:linear-gradient(135deg,#fff3a6,#ffe14d 40%,
 @media (prefers-reduced-motion:reduce){.hbtn::after{animation:none;transform:translateX(120%) skewX(-18deg)}}
 @media (max-width:1000px){.h2g{grid-template-columns:minmax(0,1fr);gap:34px}.hero.v2 .mid.h2p{width:min(300px,58vw);justify-self:center;margin-right:8vw}.h2r{gap:24px}}
 @media (max-width:640px){.hero.v2{padding:40px 14px 40px}.h2b{gap:12px}.hero.v2 .side .quote{font-size:17px;padding:8px 12px;margin:10px 4px 0}.hbtn{min-height:68px;letter-spacing:.14em}}
+.h2l{display:flex;align-items:center;gap:18px;margin-bottom:-8px;font:700 20px 'Barlow Condensed',sans-serif;letter-spacing:7px;white-space:nowrap}.h2l i{flex:1;height:2px;background:rgba(255,255,255,.45)}
+@media (max-width:640px){.h2l{font-size:16px;letter-spacing:5px;gap:12px;margin-bottom:-4px}}

@@ -239,7 +239,7 @@ function hero(m, tag, themed) {
     <h1 class="vh">${esc(m.title)}</h1>
     <div class="h2g">
     <div class="mid h2p">${gallery(m, 'poster')}${!m.sample && !m.draft && (m.j === 10 || m.c === 10) ? '<a class="p10b" href="/perfect-10s/"><b>★</b><span>Perfect 10</span></a>' : ''}<div class="jc${avg(m) === '10.0' && !m.sample && !m.draft ? ' star' : ''}${fireLv(m, m.cat) !== null ? ' fire' : ''}${iceLv(m, m.cat) !== null ? ' ice' : ''}">${fxVideo(m)}<span>JC SCORE</span> <b>${avg(m)}</b></div></div>
-    <div class="h2r"><div class="h2b">${box('j', 'Jill', fj(m), m.jq)}${box('c', 'Cody', fc(m), m.cq)}</div><a class="hbtn" href="${url(m)}"><span>Read full review →</span></a></div>
+    <div class="h2r"><div class="h2l"><i></i><span>${esc(tag)}</span><i></i></div><div class="h2b">${box('j', 'Jill', fj(m), m.jq)}${box('c', 'Cody', fc(m), m.cq)}</div><a class="hbtn" href="${url(m)}"><span>Read full review →</span></a></div>
     </div>
   </section>`;
 }
@@ -333,7 +333,7 @@ fs.cpSync('public', OUT, { recursive: true });
     jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', '@id': abs('/#site'), name: SITE.name, alternateName: ['Jill and Cody', 'Jill & Cody'], url: abs('/'), description: SITE.description, inLanguage: 'en', publisher: { '@id': abs('/#org') } },
       Object.assign({ '@context': 'https://schema.org' }, ORG)],
     theme: latest && latest.theme,
-    body: (latest ? hero(latest, 'LATEST REVIEW · ' + CATEGORIES[latest.cat].label.toUpperCase(), !!latest.theme) : '') + `<div class="wrap">${sections}</div>` + (latest && new Set(latest.gallery).size > 1 ? GALLERY_JS : '') });
+    body: (latest ? hero(latest, 'LATEST REVIEW', !!latest.theme) : '') + `<div class="wrap">${sections}</div>` + (latest && new Set(latest.gallery).size > 1 ? GALLERY_JS : '') });
 }
 
 for (const cat of Object.keys(CATEGORIES)) {

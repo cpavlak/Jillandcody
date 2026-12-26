@@ -2,7 +2,7 @@
 body.xm{--gold:#ff8fa0;--ink:#170a0c;--panel:#281114;--line:#4a2026;background:radial-gradient(900px 520px at 78% -6%,rgba(255,143,160,.20),transparent 70%),linear-gradient(180deg,#3d1218 0,#281114 40%,#170a0c 78%) #170a0c}
 body.xm .top,body.xm .sub{background:rgba(23,10,12,.92)}
 body.xm .detail .head{position:relative}.xm-deco{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:237px;height:60px;pointer-events:none}.xm-deco svg{display:block;width:237px;height:60px;overflow:visible}
-.xm-scene{position:relative;width:100%;aspect-ratio:16/10;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 8%,#000 97%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 8%,#000 97%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.xm-scene{position:relative;width:100%;aspect-ratio:16/10;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 20%,#000 80%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 16%,#000 100%);mask-image:linear-gradient(to right,transparent 0,#000 20%,#000 80%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 16%,#000 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
 .xm-scene svg{position:absolute;inset:0;display:block;width:100%;height:100%}
 @media (max-width:1100px){.xm-deco{display:none}}
 body.xm .detail>.leftcol{align-self:flex-start}.xm-scene{flex:none;margin-top:-2px}@media (max-width:940px){.xm-scene{margin:8px 0 0;max-width:420px}}

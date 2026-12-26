@@ -206,12 +206,19 @@ rows.sort(function(a,b){var x=num(a,k),y=num(b,k);if(isNaN(x)&&isNaN(y))return a
 return (d==='d'?y-x:x-y)||a.getAttribute('data-i')-b.getAttribute('data-i')});
 rows.forEach(function(r,i){list.appendChild(r);var n=r.querySelector('[data-rk]');if(n)n.textContent=i+1})});
 document.querySelectorAll('.rkby').forEach(function(x){x.textContent=names[k]+(d==='d'?'best to worst':'worst to best')})})})();</script>`;
-// All movies: buttons that re-order each year's cards best to worst (JC score), by Jill's score or by Cody's score. Pressing the lit button goes back to newest first.
-const SORTALL_JS = `<script>(function(){var bs=[].slice.call(document.querySelectorAll('.sortall'));if(!bs.length)return;var g=[].slice.call(document.querySelectorAll('.grid'));
-g.forEach(function(x){[].forEach.call(x.children,function(c,i){c.setAttribute('data-o',i);var e=c.querySelector('.cap i'),n=e?parseFloat(e.textContent):NaN;c.setAttribute('data-s',isNaN(n)?'':n)})});
+// All movies: "best to worst" re-orders each year's cards by JC score. "Jill's favorites" and "Cody's favorites" drop the year breaks and rank every movie in one list by that person's score. Pressing the lit button goes back to newest first.
+const SORTALL_JS = `<script>(function(){var bs=[].slice.call(document.querySelectorAll('.sortall'));if(!bs.length)return;var g=[].slice.call(document.querySelectorAll('.grid')),hs=[].slice.call(document.querySelectorAll('h2.yearhead')),tl=document.querySelector('[data-tl]'),cards=[];
+g.forEach(function(x,gi){[].forEach.call(x.children,function(c,i){c.setAttribute('data-o',i);c.setAttribute('data-g',gi);var e=c.querySelector('.cap i'),n=e?parseFloat(e.textContent):NaN;c.setAttribute('data-s',isNaN(n)?'':n);cards.push(c)})});
+var fh=document.createElement('h2');fh.className='yearhead';fh.style.display='none';g[0].parentNode.insertBefore(fh,g[0]);
 function val(c,k){var v=c.getAttribute('data-'+k);return v===''||v===null?-1:parseFloat(v)}
-bs.forEach(function(b){b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true',k=b.getAttribute('data-k');bs.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed',on);
-g.forEach(function(x){[].slice.call(x.children).sort(function(p,q){return on?(val(q,k)-val(p,k)||p.getAttribute('data-o')-q.getAttribute('data-o')):p.getAttribute('data-o')-q.getAttribute('data-o')}).forEach(function(c){x.appendChild(c)})})})})})();</script>`;
+function orig(p,q){return p.getAttribute('data-g')-q.getAttribute('data-g')||p.getAttribute('data-o')-q.getAttribute('data-o')}
+bs.forEach(function(b){b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true',k=b.getAttribute('data-k'),all=on&&k!=='s';bs.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed',on);
+if(tl){tl.style.display=all?'none':'';[].forEach.call(tl.querySelectorAll('.tls'),function(x){x.setAttribute('aria-pressed','false')})}
+hs.forEach(function(h){h.style.display=all?'none':''});g.forEach(function(x,i){x.style.display=all&&i?'none':''});
+fh.style.display=all?'':'none';if(all)fh.textContent=(k==='j'?"Jill's":"Cody's")+' favorites · all '+cards.length+' movies';
+if(all){cards.slice().sort(function(p,q){return val(q,k)-val(p,k)||val(q,'s')-val(p,'s')||orig(p,q)}).forEach(function(c){g[0].appendChild(c)})}
+else{cards.slice().sort(orig).forEach(function(c){g[c.getAttribute('data-g')].appendChild(c)});
+if(on)g.forEach(function(x){[].slice.call(x.children).sort(function(p,q){return val(q,k)-val(p,k)||p.getAttribute('data-o')-q.getAttribute('data-o')}).forEach(function(c){x.appendChild(c)})})}})})})();</script>`;
 // Year navigation: plain year buttons, or (movies, many years) a timeline bar: the two newest years on their own, then decades.
 // Tapping a segment shows only that group; tapping it again shows everything.
 const TL_JS = `<script>(function(){var t=document.querySelector('[data-tl]');if(!t)return;

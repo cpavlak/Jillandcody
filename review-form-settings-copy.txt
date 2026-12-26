@@ -34,7 +34,7 @@ content:
         label: "Vlog bar wording (optional; for example: Watch the Azores Vlog. Leave empty for: Watch the vlog)"
         type: string
       - name: theme
-        label: "Page theme (optional; write halloween for the Halloween night look, or wedding for the champagne wedding look. Leave empty for the normal look)"
+        label: "Page theme (optional; write halloween for the Halloween night look, wedding for the champagne wedding look, or mexico for the blue Mexico look. Leave empty for the normal look)"
         type: string
       - name: website
         label: "Their website (optional; adds a Visit <company>'s website bar at the bottom of the page. Must start with https://)"
@@ -149,7 +149,7 @@ content:
         label: "Vlog bar wording (optional; for example: Watch the Azores Vlog. Leave empty for: Watch the vlog)"
         type: string
       - name: theme
-        label: "Page theme (optional; write halloween for the Halloween night look, or wedding for the champagne wedding look. Leave empty for the normal look)"
+        label: "Page theme (optional; write halloween for the Halloween night look, wedding for the champagne wedding look, or mexico for the blue Mexico look. Leave empty for the normal look)"
         type: string
       - name: website
         label: "Their website (optional; adds a Visit <company>'s website bar at the bottom of the page. Must start with https://)"
@@ -300,7 +300,7 @@ content:
         label: "Vlog bar wording (optional; for example: Watch the Azores Vlog. Leave empty for: Watch the vlog)"
         type: string
       - name: theme
-        label: "Page theme (optional; write halloween for the Halloween night look, or wedding for the champagne wedding look. Leave empty for the normal look)"
+        label: "Page theme (optional; write halloween for the Halloween night look, wedding for the champagne wedding look, or mexico for the blue Mexico look. Leave empty for the normal look)"
         type: string
       - name: website
         label: "Their website (optional; adds a Visit <company>'s website bar at the bottom of the page. Must start with https://)"

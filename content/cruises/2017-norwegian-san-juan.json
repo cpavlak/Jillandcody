@@ -6,11 +6,22 @@
   "days": 7,
   "number": 7,
   "date": "2017-01-03",
-  "image": "/img/cruises/art-sunset.jpg",
+  "image": "/img/cruises/norwegian-dawn-2017/ocean-selfie.jpg",
   "jill_verdict": "",
   "cody_verdict": "",
   "jill_review": "",
   "cody_review": "",
   "sailed": "2017-12-03",
-  "route": "/img/cruises/norwegian-dawn-2017/route.mp4"
+  "route": "/img/cruises/norwegian-dawn-2017/route.mp4",
+  "gallery": [
+    "/img/cruises/norwegian-dawn-2017/ocean-selfie.jpg",
+    "/img/cruises/norwegian-dawn-2017/sand-names.jpg",
+    "/img/cruises/norwegian-dawn-2017/beach-bar-drink.jpg",
+    "/img/cruises/norwegian-dawn-2017/magens-bay-selfie.jpg",
+    "/img/cruises/norwegian-dawn-2017/st-thomas-sign.jpg",
+    "/img/cruises/norwegian-dawn-2017/sun-deck.jpg",
+    "/img/cruises/norwegian-dawn-2017/night-out.jpg",
+    "/img/cruises/norwegian-dawn-2017/wine-bar.jpg",
+    "/img/cruises/norwegian-dawn-2017/pool-deck-night.jpg"
+  ]
 }

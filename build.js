@@ -228,7 +228,7 @@ function yearNav(cat, yrs, list) {
 const C_ONE = (cat, n) => n === 1 ? CATEGORIES[cat].one : CATEGORIES[cat].label.toLowerCase();
 function subnav(cat, view) {
   const link = (v, text) => `<a href="/${cat}/${v ? v + '/' : ''}"${view === v ? ' aria-current="page"' : ''}>${text}</a>`;
-  return `<div class="sub"><div class="wrap">${link('', 'Latest review')}${cat === 'movies' ? '' : link('scoreboard', 'Scoreboard')}${link('ranked', 'Ranked')}${cat === 'movies' ? link('christmas', 'Christmas') : ''}${cat === 'cruises' ? link('lines', 'Cruise lines') : ''}${link('all', 'All ' + CATEGORIES[cat].label.toLowerCase())}</div></div>`;
+  return `<div class="sub"><div class="wrap">${link('', 'Latest review')}${cat === 'movies' ? '' : link('scoreboard', 'Scoreboard')}${link('ranked', 'Ranked')}${cat === 'cruises' ? link('lines', 'Cruise lines') : ''}${link('all', 'All ' + CATEGORIES[cat].label.toLowerCase())}</div></div>`;
 }
 function hero(m, tag) {
   // Score boxes with our cut-out headshots popping out of the top (same look as the Instagram card).

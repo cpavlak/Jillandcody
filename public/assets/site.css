@@ -506,3 +506,4 @@ td.g.p10{color:var(--ink);background:linear-gradient(135deg,#fff3a6,#ffe14d 40%,
 .sortall.sc{border-color:#2f7bff;color:#5f9bff}.sortall.sc:hover,.sortall.sc[aria-pressed=true]{background:linear-gradient(135deg,#0a2bff,#00a6ff);border-color:#00a6ff;color:#fff}
 @media (max-width:600px){.sorts{justify-content:flex-start;gap:8px}}
 .card .cap i[hidden]{display:none}
+.yearhead .yc{white-space:nowrap}

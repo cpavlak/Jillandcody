@@ -6,11 +6,25 @@
   "days": 7,
   "number": 6,
   "date": "2017-01-02",
-  "image": "/img/cruises/art-sunset.jpg",
+  "image": "/img/cruises/norwegian-escape-2017/tortola-harbor.jpg",
   "jill_verdict": "",
   "cody_verdict": "",
   "jill_review": "",
   "cody_review": "",
   "sailed": "2017-03-04",
-  "route": "/img/cruises/norwegian-escape-2017/route.mp4"
+  "route": "/img/cruises/norwegian-escape-2017/route.mp4",
+  "gallery": [
+    "/img/cruises/norwegian-escape-2017/tortola-harbor.jpg",
+    "/img/cruises/norwegian-escape-2017/ship-pier.jpg",
+    "/img/cruises/norwegian-escape-2017/pier-selfie.jpg",
+    "/img/cruises/norwegian-escape-2017/nassau-ships.jpg",
+    "/img/cruises/norwegian-escape-2017/glass-bottom-boat.jpg",
+    "/img/cruises/norwegian-escape-2017/nassau-laughs.jpg",
+    "/img/cruises/norwegian-escape-2017/nassau-sunset.jpg",
+    "/img/cruises/norwegian-escape-2017/nassau-beach-view.jpg",
+    "/img/cruises/norwegian-escape-2017/beach-bar-drinks.jpg",
+    "/img/cruises/norwegian-escape-2017/beach-bar-selfie.jpg",
+    "/img/cruises/norwegian-escape-2017/friends-selfie.jpg",
+    "/img/cruises/norwegian-escape-2017/island-bus.jpg"
+  ]
 }

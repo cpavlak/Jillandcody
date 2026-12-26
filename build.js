@@ -232,16 +232,18 @@ function subnav(cat, view) {
 }
 // The picture on a review's own page, in a thin white frame. (The round JC badge is only for the newest review on the front pages; here the JC score stays in its box beside Jill and Cody.)
 const posterJC = (m) => `<div class="pw${new Set(m.gallery).size > 1 ? ' g' : ''}">${gallery(m)}</div>`;
-function hero(m, tag, themed) {
+function hero(m, tag, themed, bubble) {
   // Score boxes with our cut-out headshots popping out of the top (same look as the Instagram card).
   const box = (who, name, score, q) => `<div class="side ${who}"><div class="pbox"><img src="/img/people/${name.toLowerCase()}.webp" alt="${name}" width="600" height="600"><div class="ps"><span>${name.toUpperCase()}</span><b>${score}</b></div></div>${q ? `<div class="quote">“${esc(q)}”</div>` : ''}</div>`;
+  // The round JC badge on the poster's corner is only for the main homepage (bubble = true); the section front pages show the JC score in a square box beside Jill and Cody.
+  const JC = `<div class="jc${avg(m) === '10.0' && !m.sample && !m.draft ? ' star' : ''}${fireLv(m, m.cat) !== null ? ' fire' : ''}${iceLv(m, m.cat) !== null ? ' ice' : ''}">${fxVideo(m)}<span>JC SCORE</span> <b>${avg(m)}</b></div>`;
   // Poster (or cover photo) on the left with the round JC score on its top right corner; both score boxes, quotes and the gold button on the right.
   // The title is not shown (the poster carries it) but stays in the page for search engines and screen readers.
   return `<section class="hero v2${themed ? ' th' : ''}" aria-label="Latest review">
     <h1 class="vh">${esc(m.title)}</h1>
     <div class="h2g">
-    <div class="mid h2p">${gallery(m, 'poster')}${!m.sample && !m.draft && (m.j === 10 || m.c === 10) ? '<a class="p10b" href="/perfect-10s/"><b>★</b><span>Perfect 10</span></a>' : ''}<div class="jc${avg(m) === '10.0' && !m.sample && !m.draft ? ' star' : ''}${fireLv(m, m.cat) !== null ? ' fire' : ''}${iceLv(m, m.cat) !== null ? ' ice' : ''}">${fxVideo(m)}<span>JC SCORE</span> <b>${avg(m)}</b></div></div>
-    <div class="h2r"><div class="h2l"><i></i><span>${esc(tag)}</span><i></i></div><div class="h2b">${box('j', 'Jill', fj(m), m.jq)}${box('c', 'Cody', fc(m), m.cq)}</div><a class="hbtn" href="${url(m)}"><span>Read full review →</span></a></div>
+    <div class="mid h2p">${gallery(m, 'poster')}${!m.sample && !m.draft && (m.j === 10 || m.c === 10) ? '<a class="p10b" href="/perfect-10s/"><b>★</b><span>Perfect 10</span></a>' : ''}${bubble ? JC : ''}</div>
+    <div class="h2r"><div class="h2l"><i></i><span>${esc(tag)}</span><i></i></div><div class="h2b${bubble ? '' : ' sq'}">${box('j', 'Jill', fj(m), m.jq)}${box('c', 'Cody', fc(m), m.cq)}${bubble ? '' : `<div class="side jcw">${JC}</div>`}</div><a class="hbtn" href="${url(m)}"><span>Read full review →</span></a></div>
     </div>
   </section>`;
 }
@@ -335,7 +337,7 @@ fs.cpSync('public', OUT, { recursive: true });
     jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', '@id': abs('/#site'), name: SITE.name, alternateName: ['Jill and Cody', 'Jill & Cody'], url: abs('/'), description: SITE.description, inLanguage: 'en', publisher: { '@id': abs('/#org') } },
       Object.assign({ '@context': 'https://schema.org' }, ORG)],
     theme: latest && latest.theme,
-    body: (latest ? hero(latest, 'LATEST REVIEW', !!latest.theme) : '') + `<div class="wrap">${sections}</div>` + (latest && new Set(latest.gallery).size > 1 ? GALLERY_JS : '') });
+    body: (latest ? hero(latest, 'LATEST REVIEW', !!latest.theme, true) : '') + `<div class="wrap">${sections}</div>` + (latest && new Set(latest.gallery).size > 1 ? GALLERY_JS : '') });
 }
 
 for (const cat of Object.keys(CATEGORIES)) {

@@ -149,7 +149,7 @@ const iceLv = (m, cat) => { const t = avg(m), v = Number(t); return !m.sample &&
 const fxVideo = (m) => { const f = fireLv(m, m.cat), i = iceLv(m, m.cat), n = f !== null ? 'fire-' + f : i !== null ? 'ice-' + i : ''; return n ? `<video class="fx" muted loop playsinline autoplay preload="auto" onloadeddata="if(matchMedia('(prefers-reduced-motion:reduce)').matches)this.pause()" poster="/img/fx/${n}.jpg" aria-hidden="true"><source src="/img/fx/${n}.mp4" type="video/mp4"></video>` : ''; };
 // Movie cards: the score's colour shows the rating (white under 3, light blue 3 to 5.9, orange 6 to 7.9, red 8 and up, gold for a 10)
 const heat = (v) => { const n = Number(v); return n >= 10 ? 'ht h10' : n >= 8 ? 'ht h8' : n >= 6 ? 'ht h6' : n >= 3 ? 'ht h3' : 'ht h0'; };
-const card = (m) => `<a class="card" href="${url(m)}">${pic(m)}${m.cat === 'cruises' && m.websiteLogo ? `<span class="lb${/msc\.png$/.test(m.websiteLogo) ? ' dk' : ''}"><img src="${esc(m.websiteLogo)}" alt="" loading="lazy"></span>` : ''}<span class="yr">${m.year}</span>${m.part ? `<span class="pt">${esc(m.part)}</span>` : ''}<span class="cap"><b>${esc(m.title)}</b><i>${/fire|ice/.test(fxCls(m)) ? `<span class="cj${fxCls(m)}">${fxLazy(m)}<b>${avg(m)}</b></span>` : m.cat === 'movies' && (m.j ?? m.c) !== null ? `<span class="${heat(both(m) ? avg(m) : f1(m.j ?? m.c))}">${both(m) ? avg(m) : f1(m.j ?? m.c)}</span>` : both(m) ? avg(m) : `<span class="${m.j === null ? 'ct' : 'jt'}">${f1(m.j ?? m.c)}</span>`}</i></span></a>`;
+const card = (m) => `<a class="card" href="${url(m)}" data-j="${m.j === null ? '' : m.j}" data-c="${m.c === null ? '' : m.c}">${pic(m)}${m.cat === 'cruises' && m.websiteLogo ? `<span class="lb${/msc\.png$/.test(m.websiteLogo) ? ' dk' : ''}"><img src="${esc(m.websiteLogo)}" alt="" loading="lazy"></span>` : ''}<span class="yr">${m.year}</span>${m.part ? `<span class="pt">${esc(m.part)}</span>` : ''}<span class="cap"><b>${esc(m.title)}</b><i>${/fire|ice/.test(fxCls(m)) ? `<span class="cj${fxCls(m)}">${fxLazy(m)}<b>${avg(m)}</b></span>` : m.cat === 'movies' && (m.j ?? m.c) !== null ? `<span class="${heat(both(m) ? avg(m) : f1(m.j ?? m.c))}">${both(m) ? avg(m) : f1(m.j ?? m.c)}</span>` : both(m) ? avg(m) : `<span class="${m.j === null ? 'ct' : 'jt'}">${f1(m.j ?? m.c)}</span>`}</i></span></a>`;
 function tiles(list, noun) {
   return `<div class="tiles">
     <div class="tile"><b>${list.length}</b><span>${noun}</span></div>
@@ -206,11 +206,12 @@ rows.sort(function(a,b){var x=num(a,k),y=num(b,k);if(isNaN(x)&&isNaN(y))return a
 return (d==='d'?y-x:x-y)||a.getAttribute('data-i')-b.getAttribute('data-i')});
 rows.forEach(function(r,i){list.appendChild(r);var n=r.querySelector('[data-rk]');if(n)n.textContent=i+1})});
 document.querySelectorAll('.rkby').forEach(function(x){x.textContent=names[k]+(d==='d'?'best to worst':'worst to best')})})})();</script>`;
-// All movies: a button that re-orders each year's cards best to worst, and back to newest first
-const SORTALL_JS = `<script>(function(){var b=document.querySelector('.sortall');if(!b)return;var g=[].slice.call(document.querySelectorAll('.grid'));
-g.forEach(function(x){[].forEach.call(x.children,function(c,i){c.setAttribute('data-o',i);var e=c.querySelector('.cap i'),n=e?parseFloat(e.textContent):NaN;c.setAttribute('data-s',isNaN(n)?-1:n)})});
-b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'Sort: newest first':'Sort: best to worst';
-g.forEach(function(x){[].slice.call(x.children).sort(function(p,q){return on?(q.getAttribute('data-s')-p.getAttribute('data-s')||p.getAttribute('data-o')-q.getAttribute('data-o')):p.getAttribute('data-o')-q.getAttribute('data-o')}).forEach(function(c){x.appendChild(c)})})})})();</script>`;
+// All movies: buttons that re-order each year's cards best to worst (JC score), by Jill's score or by Cody's score. Pressing the lit button goes back to newest first.
+const SORTALL_JS = `<script>(function(){var bs=[].slice.call(document.querySelectorAll('.sortall'));if(!bs.length)return;var g=[].slice.call(document.querySelectorAll('.grid'));
+g.forEach(function(x){[].forEach.call(x.children,function(c,i){c.setAttribute('data-o',i);var e=c.querySelector('.cap i'),n=e?parseFloat(e.textContent):NaN;c.setAttribute('data-s',isNaN(n)?'':n)})});
+function val(c,k){var v=c.getAttribute('data-'+k);return v===''||v===null?-1:parseFloat(v)}
+bs.forEach(function(b){b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true',k=b.getAttribute('data-k');bs.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed',on);
+g.forEach(function(x){[].slice.call(x.children).sort(function(p,q){return on?(val(q,k)-val(p,k)||p.getAttribute('data-o')-q.getAttribute('data-o')):p.getAttribute('data-o')-q.getAttribute('data-o')}).forEach(function(c){x.appendChild(c)})})})})})();</script>`;
 // Year navigation: plain year buttons, or (movies, many years) a timeline bar: the two newest years on their own, then decades.
 // Tapping a segment shows only that group; tapping it again shows everything.
 const TL_JS = `<script>(function(){var t=document.querySelector('[data-tl]');if(!t)return;
@@ -421,7 +422,7 @@ for (const cat of Object.keys(CATEGORIES)) {
   emit({ pathname: `/${cat}/all/`, nav: cat, crumbs: [['Home', '/'], [C.label, `/${cat}/`], [`All ${lower}`, `/${cat}/all/`]],
     jsonld: !list.some((m) => !thin(m)) ? null : { '@context': 'https://schema.org', '@type': 'ItemList', name: `${C.label} reviewed by Jill and Cody`, numberOfItems: list.filter((m) => !thin(m)).length,
       itemListElement: list.filter((m) => !thin(m)).map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.title, url: abs(url(m)) })) }, title: `All ${lower} — ${SITE.name}`, description: `The full list of ${lower} reviewed by Jill and Cody, newest first, grouped by year.`,
-    body: subnav(cat, 'all') + `<div class="wrap"><section class="sec"><div class="head"><h1 style="font-size:44px">All ${lower}</h1>${cat === 'movies' && yrs.length ? '<div class="chips"><button class="sortall" type="button" aria-pressed="false">Sort: best to worst</button></div>' : ''}${yearNav(cat, yrs, list)}</div>
+    body: subnav(cat, 'all') + `<div class="wrap"><section class="sec"><div class="head"><h1 style="font-size:44px">All ${lower}</h1>${cat === 'movies' && yrs.length ? '<div class="chips sorts"><button class="sortall" type="button" data-k="s" aria-pressed="false">Sort: best to worst</button><button class="sortall sj" type="button" data-k="j" aria-pressed="false">Jill\'s favorites</button><button class="sortall sc" type="button" data-k="c" aria-pressed="false">Cody\'s favorites</button></div>' : ''}${yearNav(cat, yrs, list)}</div>
       ${yrs.length ? yrs.map((y) => `<h2 class="yearhead" id="y${y}">${y}</h2><div class="grid">${list.filter((m) => m.year === y).map(card).join('')}</div>`).join('') : `<p class="empty">No ${lower} reviewed yet.</p>`}</section></div>${cat === 'movies' ? SORTALL_JS : ''}` });
 
   // One page per review

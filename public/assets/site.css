@@ -475,3 +475,10 @@ td.g.p10{color:var(--ink);background:linear-gradient(135deg,#fff3a6,#ffe14d 40%,
 @media (max-width:640px){.hero.v2{padding:40px 14px 40px}.h2b{gap:12px}.hero.v2 .side .quote{font-size:17px;padding:8px 12px;margin:10px 4px 0}.hbtn{min-height:68px;letter-spacing:.14em}}
 .h2l{display:flex;align-items:center;gap:18px;margin-bottom:-8px;font:700 20px 'Barlow Condensed',sans-serif;letter-spacing:7px;white-space:nowrap}.h2l i{flex:1;height:2px;background:rgba(255,255,255,.45)}
 @media (max-width:640px){.h2l{font-size:16px;letter-spacing:5px;gap:12px;margin-bottom:-4px}}
+/* Review cards: our faces beside the names, and the one-line verdict as a big italic quote */
+.rev{gap:26px}.rev article{padding:28px 30px}
+.rev h3{display:flex;align-items:center;gap:16px;font-size:36px}
+.rev h3::before{content:'';flex:none;width:84px;height:84px;border-radius:50%;background:url(/img/people/jill.webp) center/cover,linear-gradient(135deg,#ff3b4e,#ff8a00)}
+.rev article+article h3::before{background-image:url(/img/people/cody.webp),linear-gradient(135deg,#0a2bff,#00a6ff)}
+.rev p.rq{margin:12px 0 18px;color:#fff;font:italic 800 42px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase;white-space:normal}.rev p.rq strong{font-weight:inherit}
+@media (max-width:640px){.rev article{padding:22px 18px}.rev h3{font-size:30px;gap:12px}.rev h3::before{width:64px;height:64px}.rev p.rq{font-size:31px;margin:10px 0 14px}}

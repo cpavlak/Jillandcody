@@ -69,7 +69,7 @@ for (const cat of Object.keys(CATEGORIES)) {
       // Optional page theme. 'halloween' gives that one review page the night-sky look with the haunted ship; 'wedding' gives the champagne-sunset look with the Norwegian Spirit; 'mexico' gives the Mexico look with the zip-line jungle scene; 'christmas' gives the candy-cane look with falling snow, for Christmas movies (files: themes/<name>.json, public/assets/<name>.css).
       theme: ['halloween', 'wedding', 'mexico', 'christmas'].includes(String(d.theme || '').trim().toLowerCase()) ? String(d.theme).trim().toLowerCase() : '',
       // Cruises only: length in days, cruise line and ship, used for the "days cruised" totals.
-      days: Number.isFinite(Number(d.days)) ? Math.max(0, Math.round(Number(d.days))) : 0, line: String(d.line || ''), ship: String(d.ship || ''), part: /^\d{1,2} of \d{1,2}$/i.test(String(d.part || '').trim()) ? String(d.part).trim().toLowerCase() : ''
+      counts: Math.max(1, Math.round(Number(d.counts)) || 1), days: Number.isFinite(Number(d.days)) ? Math.max(0, Math.round(Number(d.days))) : 0, line: String(d.line || ''), ship: String(d.ship || ''), part: /^\d{1,2} of \d{1,2}$/i.test(String(d.part || '').trim()) ? String(d.part).trim().toLowerCase() : ''
     });
   }
 }
@@ -152,10 +152,12 @@ const heat = (v) => { const n = Number(v); return n >= 10 ? 'ht h10' : n >= 8 ? 
 const cardScore = (m) => `${/fire|ice/.test(fxCls(m)) ? `<span class="cj${fxCls(m)}">${fxLazy(m)}<b>${avg(m)}</b></span>` : m.cat === 'movies' && (m.j ?? m.c) !== null ? `<span class="${heat(both(m) ? avg(m) : f1(m.j ?? m.c))}">${both(m) ? avg(m) : f1(m.j ?? m.c)}</span>` : both(m) ? avg(m) : `<span class="${m.j === null ? 'ct' : 'jt'}">${f1(m.j ?? m.c)}</span>`}`;
 // One person's own score, drawn like the card score (used by the Jill's / Cody's favorites sort).
 const solo1 = (m, k) => m[k] === null ? '<span class="ht h0">–</span>' : cardScore(k === 'j' ? { ...m, c: null, skipC: true, skipJ: false } : { ...m, j: null, skipJ: true, skipC: false });
+// How many cruises a list holds: a back-to-back written up as one review can count as more than one (its "counts" field).
+const cnt = (l) => l.reduce((s, m) => s + (m.counts || 1), 0);
 const card = (m) => `<a class="card" href="${url(m)}" data-j="${m.j === null ? '' : m.j}" data-c="${m.c === null ? '' : m.c}">${pic(m)}${m.cat === 'cruises' && m.websiteLogo ? `<span class="lb${/msc\.png$/.test(m.websiteLogo) ? ' dk' : ''}"><img src="${esc(m.websiteLogo)}" alt="" loading="lazy"></span>` : ''}<span class="yr">${m.year}</span>${m.part ? `<span class="pt">${esc(m.part)}</span>` : ''}<span class="cap"><b>${esc(m.title)}</b><i>${cardScore(m)}</i>${m.cat === 'movies' ? `<i hidden>${solo1(m, 'j')}</i><i hidden>${solo1(m, 'c')}</i>` : ''}</span></a>`;
 function tiles(list, noun) {
   return `<div class="tiles">
-    <div class="tile"><b>${list.length}</b><span>${noun}</span></div>
+    <div class="tile"><b>${cnt(list)}</b><span>${noun}</span></div>
     <div class="tile" style="border-color:var(--jill)"><b>${mean(list, 'j')}</b><span>Jill's average</span></div>
     <div class="tile" style="border-color:var(--cody)"><b>${mean(list, 'c')}</b><span>Cody's average</span></div></div>`;
 }
@@ -166,7 +168,7 @@ function cruiseTotals(list) {
   const uniq = (key) => new Set(list.map((m) => m[key]).filter(Boolean)).size;
   return `<section class="totals" aria-label="Cruise totals"><div class="wrap">
     <div class="tot main"><b>${days}</b><span>Total days cruised</span></div>
-    <div class="tot"><b>${list.length}</b><span>Cruises</span></div>
+    <div class="tot"><b>${cnt(list)}</b><span>Cruises</span></div>
     <div class="tot"><b>${uniq('line')}</b><span>Cruise lines</span></div>
     <div class="tot"><b>${uniq('ship')}</b><span>Ships</span></div>
     ${SITE.countries_visited ? `<div class="tot"><b>${esc(SITE.countries_visited)}</b><span>Countries</span></div>` : ''}</div></section>`;
@@ -186,7 +188,7 @@ function cruiseAbout(list) {
   const lines = count('line'), ships = count('ship'), days = list.reduce((s, m) => s + m.days, 0), first = Math.min(...list.map((m) => m.year)), last = Math.max(...list.map((m) => m.year));
   const longest = [...list].sort((a, b) => b.days - a.days)[0];
   const qa = [
-    ['How many cruises have Jill and Cody taken?', `${list.length} cruises between ${first} and ${last}, adding up to ${days} days at sea. Our longest so far was ${longest.days} days (${longest.title}, ${longest.year}).`],
+    ['How many cruises have Jill and Cody taken?', `${cnt(list)} cruises between ${first} and ${last}, adding up to ${days} days at sea. Our longest so far was ${longest.days} days (${longest.title}, ${longest.year}).`],
     ['Which cruise lines have you sailed with?', lines.map(([n, c]) => `${n} (${c})`).join(', ') + '.'],
     ['Which cruise ships have you been on?', ships.map(([n, c]) => c > 1 ? `${n} (${c} times)` : n).join(', ') + '.'],
     ['How do you score a cruise?', 'Jill and Cody each give every cruise their own final score out of ten, plus separate scores out of ten for the ship, the food, the ports and the value for money. The JC score is the average of our two final scores.'],
@@ -233,7 +235,7 @@ function yearNav(cat, yrs, list) {
   if (yrs.length <= 6) return chips;
   const sorted = [...yrs].sort((a, b) => b - a), groups = sorted.slice(0, 2).map((y) => ({ label: String(y), ys: [y] }));
   for (const y of sorted.slice(2)) { const label = Math.floor(y / 10) * 10 + 's'; const g = groups.find((x) => x.label === label); if (g) g.ys.push(y); else groups.push({ label, ys: [y] }); }
-  return `</div><div class="tl" data-tl style="grid-template-columns:repeat(${groups.length},1fr)">${groups.map((g) => { const n = list.filter((m) => g.ys.includes(m.year)).length;
+  return `</div><div class="tl" data-tl style="grid-template-columns:repeat(${groups.length},1fr)">${groups.map((g) => { const n = cnt(list.filter((m) => g.ys.includes(m.year)));
     return `<button class="tls" type="button" aria-pressed="false" data-y="${g.ys.join(',')}"><i></i><b>${g.label}</b><small>${n}<span> ${C_ONE(cat, n)}</span></small></button>`; }).join('')}</div><div>${TL_JS}`;
 }
 const C_ONE = (cat, n) => n === 1 ? CATEGORIES[cat].one : CATEGORIES[cat].label.toLowerCase();
@@ -359,8 +361,8 @@ for (const cat of Object.keys(CATEGORIES)) {
   const thisYear = latest ? list.filter((m) => m.year === latest.year) : [];
   const isCruise = cat === 'cruises', about = isCruise ? cruiseAbout(list) : null;
   emit({ pathname: `/${cat}/`, nav: cat, crumbs: [['Home', '/'], [C.label, `/${cat}/`]], image: latest && latest.img,
-    title: isCruise ? `Cruise reviews by Jill & Cody: ${list.length} cruises on ${new Set(list.map((m) => m.line).filter(Boolean)).size} cruise lines — ${SITE.name}` : `${C.label} reviews — ${SITE.name}`,
-    description: isCruise ? `Honest cruise reviews from a couple who have spent ${list.reduce((s, m) => s + m.days, 0)} days at sea on ${list.length} cruises. Jill and Cody each score the ship, food, ports and value out of ten.` : `Every ${C.one} Jill and Cody have reviewed, each scored out of ten by both of them.`,
+    title: isCruise ? `Cruise reviews by Jill & Cody: ${cnt(list)} cruises on ${new Set(list.map((m) => m.line).filter(Boolean)).size} cruise lines — ${SITE.name}` : `${C.label} reviews — ${SITE.name}`,
+    description: isCruise ? `Honest cruise reviews from a couple who have spent ${list.reduce((s, m) => s + m.days, 0)} days at sea on ${cnt(list)} cruises. Jill and Cody each score the ship, food, ports and value out of ten.` : `Every ${C.one} Jill and Cody have reviewed, each scored out of ten by both of them.`,
     jsonld: about && about.ld,
     body: subnav(cat, '') + (cat === 'cruises' ? cruiseTotals(list) : '') + (latest ? hero(latest, 'LATEST ' + C.one.toUpperCase() + ' REVIEW') + `<div class="wrap"><section class="sec"><div class="cols">
       <div class="a"><div class="head"><h2>The breakdown</h2><a href="${url(latest)}">Full review</a></div>${tape(latest)}
@@ -395,7 +397,7 @@ for (const cat of Object.keys(CATEGORIES)) {
       const ms = list.filter((m) => m.line === name), sc = ms.filter((m) => !none(m));
       const j = mean(sc.filter((m) => m.j !== null).map((m) => m.j)), c = mean(sc.filter((m) => m.c !== null).map((m) => m.c));
       const jc = j !== null && c !== null ? (j + c) / 2 : (j ?? c);
-      return { name, n: ms.length, r: sc.length, j, c, jc, logo: LINE_LOGOS[name] || '' };
+      return { name, n: cnt(ms), r: sc.length, j, c, jc, logo: LINE_LOGOS[name] || '' };
     }), U = all.filter((l) => !l.r).sort((x, y) => y.n - x.n || x.name.localeCompare(y.name)), L = all.filter((l) => l.r).sort((x, y) => Number(r1(y.jc)) - Number(r1(x.jc)) || (y.j !== null && y.c !== null) - (x.j !== null && x.c !== null) || y.r - x.r || x.name.localeCompare(y.name));
     if (!all.length) return '';
     const s1 = (v) => v === null ? '–' : r1(v);
@@ -415,7 +417,7 @@ for (const cat of Object.keys(CATEGORIES)) {
     body: subnav(cat, 'ranked') + `<div class="wrap"><section class="sec"><div class="head"><h1 style="font-size:44px">${C.label} ranked</h1>${yearNav(cat, yrs, list)}</div>
       ${yrs.length ? yrs.map((y) => {
         const yl = list.filter((m) => m.year === y).sort(byRank);
-        return `<h2 class="yearhead" id="y${y}">${y} · <span class="rkby">best to worst</span> · ${yl.length} ${yl.length === 1 ? C.one : lower}</h2>
+        return `<h2 class="yearhead" id="y${y}">${y} · <span class="rkby">best to worst</span> · ${cnt(yl)} ${cnt(yl) === 1 ? C.one : lower}</h2>
         <div class="rkhead"><span>#</span><span></span><span>${C.one.toUpperCase()}</span><span class="sl">Sort by</span><span class="sb">${sortBtn('j', 'JILL')}</span><span class="sb">${sortBtn('c', 'CODY')}</span><span class="sb">${sortBtn('jc', 'JC')}</span></div>
         <div class="rklist" data-sortlist>${yl.map(rline).join('')}</div>`;
       }).join('') : `<p class="empty">No ${lower} reviewed yet.</p>`}</section></div>` + SORT_JS });
@@ -433,7 +435,7 @@ for (const cat of Object.keys(CATEGORIES)) {
     jsonld: !list.some((m) => !thin(m)) ? null : { '@context': 'https://schema.org', '@type': 'ItemList', name: `${C.label} reviewed by Jill and Cody`, numberOfItems: list.filter((m) => !thin(m)).length,
       itemListElement: list.filter((m) => !thin(m)).map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.title, url: abs(url(m)) })) }, title: `All ${lower} — ${SITE.name}`, description: `The full list of ${lower} reviewed by Jill and Cody, newest first, grouped by year.`,
     body: subnav(cat, 'all') + `<div class="wrap"><section class="sec"><div class="head"><h1 style="font-size:44px">All ${lower}</h1>${cat === 'movies' && yrs.length ? '<div class="chips sorts"><button class="sortall" type="button" data-k="s" aria-pressed="false">Sort: best to worst</button><button class="sortall sj" type="button" data-k="j" aria-pressed="false">Jill\'s favorites</button><button class="sortall sc" type="button" data-k="c" aria-pressed="false">Cody\'s favorites</button></div>' : ''}${yearNav(cat, yrs, list)}</div>
-      ${yrs.length ? yrs.map((y) => `<h2 class="yearhead" id="y${y}">${y}${cat === 'cruises' ? ((n) => ` <span class="yc">– ${n} ${n === 1 ? C.one : lower}</span>`)(list.filter((m) => m.year === y).length) : ''}</h2><div class="grid">${list.filter((m) => m.year === y).map(card).join('')}</div>`).join('') : `<p class="empty">No ${lower} reviewed yet.</p>`}</section></div>${cat === 'movies' ? SORTALL_JS : ''}` });
+      ${yrs.length ? yrs.map((y) => `<h2 class="yearhead" id="y${y}">${y}${cat === 'cruises' ? ((n) => ` <span class="yc">– ${n} ${n === 1 ? C.one : lower}</span>`)(cnt(list.filter((m) => m.year === y))) : ''}</h2><div class="grid">${list.filter((m) => m.year === y).map(card).join('')}</div>`).join('') : `<p class="empty">No ${lower} reviewed yet.</p>`}</section></div>${cat === 'movies' ? SORTALL_JS : ''}` });
 
   // One page per review
   for (const m of list) {
@@ -493,7 +495,7 @@ fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallo
   const cr = inCat('cruises'), days = cr.reduce((s, m) => s + m.days, 0);
   const line = (m) => `- [${m.title}](${abs(url(m))}): ${[m.kind, String(m.year)].filter(Boolean).join(', ')}. ${[m.j !== null && 'Jill ' + fj(m) + '/10', m.c !== null && 'Cody ' + fc(m) + '/10', both(m) && 'JC score ' + avg(m) + '/10'].filter(Boolean).join(', ')}.`;
   const sec = (cat) => { const l = byDate(inCat(cat)).filter((m) => !thin(m)); return l.length ? `## ${CATEGORIES[cat].label} reviews\n\n${l.map(line).join('\n')}\n` : ''; };
-  fs.writeFileSync(path.join(OUT, 'llms.txt'), `# ${SITE.name}\n\n> ${SITE.description}\n\nJill and Cody are a married couple who review the cruises they have taken, the movies they have watched and the restaurants they have eaten at. Each of them gives every review their own score out of ten; the JC score is the average of the two.\n\n## Sections\n\n- [Cruise reviews](${abs('/cruises/')}): ${cr.length} cruises, ${days} days at sea, ${new Set(cr.map((m) => m.line).filter(Boolean)).size} cruise lines. Each cruise is scored on Ship, Food, Ports and Value.\n- [All cruises by year](${abs('/cruises/all/')})\n- [Cruises ranked](${abs('/cruises/ranked/')})\n- [Movie reviews](${abs('/movies/')})\n- [Restaurant reviews](${abs('/restaurants/')})\n\n## Cruises taken\n\n${byDate(cr).map((m) => `- ${m.year}: ${m.title}${m.kind ? ' (' + m.kind + ')' : ''}`).join('\n')}\n\n${sec('cruises')}\n${sec('restaurants')}\n${sec('movies')}`);
+  fs.writeFileSync(path.join(OUT, 'llms.txt'), `# ${SITE.name}\n\n> ${SITE.description}\n\nJill and Cody are a married couple who review the cruises they have taken, the movies they have watched and the restaurants they have eaten at. Each of them gives every review their own score out of ten; the JC score is the average of the two.\n\n## Sections\n\n- [Cruise reviews](${abs('/cruises/')}): ${cnt(cr)} cruises, ${days} days at sea, ${new Set(cr.map((m) => m.line).filter(Boolean)).size} cruise lines. Each cruise is scored on Ship, Food, Ports and Value.\n- [All cruises by year](${abs('/cruises/all/')})\n- [Cruises ranked](${abs('/cruises/ranked/')})\n- [Movie reviews](${abs('/movies/')})\n- [Restaurant reviews](${abs('/restaurants/')})\n\n## Cruises taken\n\n${byDate(cr).map((m) => `- ${m.year}: ${m.title}${m.kind ? ' (' + m.kind + ')' : ''}`).join('\n')}\n\n${sec('cruises')}\n${sec('restaurants')}\n${sec('movies')}`);
 }
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${built.map((p) => `  <url><loc>${SITE.url}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 console.log(`Built ${built.length} pages from ${items.length} reviews into ${OUT}/`);

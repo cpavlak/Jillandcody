@@ -300,7 +300,7 @@ ${lds.map((ld) => `<script type="application/ld+json">${JSON.stringify(ld).repla
 </head>
 <body${THEMES[theme] ? ` class="${THEMES[theme].cls}"` : ''}>
 <header class="top"><div class="wrap">
-  <a class="logo" href="/">Jill <span>&amp;</span> Cody <small>reviews</small></a>
+  <a class="logo" href="/">Jill <span>&amp;</span> Cody</a>
   <nav class="nav" aria-label="Main">${Object.keys(CATEGORIES).map(navLink).join('')}<a class="l p10" href="/perfect-10s/"${nav === 'perfect' ? ' aria-current="page"' : ''}>Perfect 10s</a></nav>
 </div></header>
 <main>${body}</main>

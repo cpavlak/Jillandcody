@@ -6,10 +6,30 @@
   "days": 7,
   "number": 8,
   "date": "2018-01-01",
-  "image": "/img/cruises/art-sunset.jpg",
+  "image": "/img/cruises/carnival-splendor-2018/beach-toast.jpg",
   "jill_verdict": "",
   "cody_verdict": "",
   "jill_review": "",
   "cody_review": "",
-  "route": "/img/cruises/carnival-splendor-2018/route.mp4"
+  "route": "/img/cruises/carnival-splendor-2018/route.mp4",
+  "gallery": [
+    "/img/cruises/carnival-splendor-2018/beach-toast.jpg",
+    "/img/cruises/carnival-splendor-2018/snorkeling.jpg",
+    "/img/cruises/carnival-splendor-2018/ship-at-cabo.jpg",
+    "/img/cruises/carnival-splendor-2018/boat-couple.jpg",
+    "/img/cruises/carnival-splendor-2018/marina-friends.jpg",
+    "/img/cruises/carnival-splendor-2018/boat-selfie.jpg",
+    "/img/cruises/carnival-splendor-2018/hot-tub.jpg",
+    "/img/cruises/carnival-splendor-2018/beach-group.jpg",
+    "/img/cruises/carnival-splendor-2018/cantina-drinks.jpg",
+    "/img/cruises/carnival-splendor-2018/beach-foursome.jpg",
+    "/img/cruises/carnival-splendor-2018/sea-lion-rock.jpg",
+    "/img/cruises/carnival-splendor-2018/cabo-arch.jpg",
+    "/img/cruises/carnival-splendor-2018/deck-drinks.jpg",
+    "/img/cruises/carnival-splendor-2018/iguana-kiss.jpg",
+    "/img/cruises/carnival-splendor-2018/do-not-enter.jpg",
+    "/img/cruises/carnival-splendor-2018/boat-friends.jpg",
+    "/img/cruises/carnival-splendor-2018/parrot.jpg",
+    "/img/cruises/carnival-splendor-2018/formal-night.jpg"
+  ]
 }

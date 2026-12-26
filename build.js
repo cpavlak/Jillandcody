@@ -228,7 +228,7 @@ function yearNav(cat, yrs, list) {
 const C_ONE = (cat, n) => n === 1 ? CATEGORIES[cat].one : CATEGORIES[cat].label.toLowerCase();
 function subnav(cat, view) {
   const link = (v, text) => `<a href="/${cat}/${v ? v + '/' : ''}"${view === v ? ' aria-current="page"' : ''}>${text}</a>`;
-  return `<div class="sub"><div class="wrap">${link('', 'Latest review')}${cat === 'movies' ? '' : link('scoreboard', 'Scoreboard')}${link('ranked', 'Ranked')}${cat === 'cruises' ? link('lines', 'Cruise lines') : ''}${link('all', 'All ' + CATEGORIES[cat].label.toLowerCase())}</div></div>`;
+  return `<div class="sub"><div class="wrap">${link('', 'Latest review')}${cat === 'movies' ? '' : link('scoreboard', 'Scoreboard')}${link('ranked', 'Ranked')}${cat === 'movies' ? link('christmas', 'Christmas') : ''}${cat === 'cruises' ? link('lines', 'Cruise lines') : ''}${link('all', 'All ' + CATEGORIES[cat].label.toLowerCase())}</div></div>`;
 }
 function hero(m, tag) {
   // Score boxes with our cut-out headshots popping out of the top (same look as the Instagram card).
@@ -369,7 +369,7 @@ for (const cat of Object.keys(CATEGORIES)) {
   const rline = (m, i) => `<a class="rk${none(m) ? ' ns' : ''}" href="${url(m)}" data-i="${i}" data-j="${m.j ?? ''}" data-c="${m.c ?? ''}" data-jc="${none(m) ? '' : rank(m)}"><span class="n" data-rk>${i + 1}</span>${pic(m, 'p', m.title + ' poster')}
     <span class="t"><b>${esc(m.title)}</b><span>${esc(m.kind)}${m.kind ? ' · ' : ''}${m.year}${both(m) || none(m) ? '' : ' · ' + status(m)}</span></span>
     <span class="s j${m.j === null ? ' dim' : ''}" aria-label="Jill ${fj(m)}">${fj(m)}</span><span class="s c${m.c === null ? ' dim' : ''}" aria-label="Cody ${fc(m)}">${fc(m)}</span>
-    <span class="s jc${avg(m) === '–' ? ' dim' : ''}${none(m) ? '' : fxCls(m)}" aria-label="JC ${none(m) ? 'not scored yet' : f1(rank(m))}">${none(m) ? '' : fxLazy(m)}<b>${none(m) ? '–' : f1(rank(m))}</b></span>${none(m) ? '<span class="pill nsp">Not scored yet</span>' : ''}</a>`;
+    <span class="s jc${avg(m) === '–' ? ' dim' : ''}${none(m) ? '' : fxCls(m)}" aria-label="JC ${none(m) ? 'not scored yet' : (avg(m) === '–' ? f1(rank(m)) : avg(m))}">${none(m) ? '' : fxLazy(m)}<b>${none(m) ? '–' : (avg(m) === '–' ? f1(rank(m)) : avg(m))}</b></span>${none(m) ? '<span class="pill nsp">Not scored yet</span>' : ''}</a>`;
   // Cruise lines ranked: each line's average across the cruises we have scored on it (podium for the top three)
   const linesRanked = () => {
     if (cat !== 'cruises') return '';
@@ -402,6 +402,14 @@ for (const cat of Object.keys(CATEGORIES)) {
         <div class="rkhead"><span>#</span><span></span><span>${C.one.toUpperCase()}</span><span class="sl">Sort by</span><span class="sb">${sortBtn('j', 'JILL')}</span><span class="sb">${sortBtn('c', 'CODY')}</span><span class="sb">${sortBtn('jc', 'JC')}</span></div>
         <div class="rklist" data-sortlist>${yl.map(rline).join('')}</div>`;
       }).join('') : `<p class="empty">No ${lower} reviewed yet.</p>`}</section></div>` + SORT_JS });
+
+  // Christmas movies ranked (movies marked theme: christmas); the gift-box tag on those pages links here
+  if (cat === 'movies') { const xl = list.filter((m) => m.theme === 'christmas').sort(byRank);
+    emit({ pathname: '/movies/christmas/', nav: cat, theme: 'christmas', crumbs: [['Home', '/'], [C.label, '/movies/'], ['Christmas movies', '/movies/christmas/']], title: `Christmas movies ranked — ${SITE.name}`, description: 'Every Christmas movie Jill and Cody have reviewed, ranked best to worst by their combined JC score.',
+      body: subnav(cat, 'christmas') + `<div class="wrap"><section class="sec"><div class="head"><h1 style="font-size:44px">Christmas movies ranked</h1></div>
+        ${xl.length ? `<h2 class="yearhead"><span class="rkby">best to worst</span> · ${xl.length} ${xl.length === 1 ? C.one : lower}</h2>
+        <div class="rkhead"><span>#</span><span></span><span>${C.one.toUpperCase()}</span><span class="sl">Sort by</span><span class="sb">${sortBtn('j', 'JILL')}</span><span class="sb">${sortBtn('c', 'CODY')}</span><span class="sb">${sortBtn('jc', 'JC')}</span></div>
+        <div class="rklist" data-sortlist>${xl.map(rline).join('')}</div>` : '<p class="empty">No Christmas movies reviewed yet.</p>'}${THEMES.christmas.after}</section></div>` + SORT_JS }); }
 
   // All, grouped by year
   emit({ pathname: `/${cat}/all/`, nav: cat, crumbs: [['Home', '/'], [C.label, `/${cat}/`], [`All ${lower}`, `/${cat}/all/`]],

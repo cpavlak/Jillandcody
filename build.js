@@ -230,15 +230,16 @@ function subnav(cat, view) {
   const link = (v, text) => `<a href="/${cat}/${v ? v + '/' : ''}"${view === v ? ' aria-current="page"' : ''}>${text}</a>`;
   return `<div class="sub"><div class="wrap">${link('', 'Latest review')}${cat === 'movies' ? '' : link('scoreboard', 'Scoreboard')}${link('ranked', 'Ranked')}${cat === 'cruises' ? link('lines', 'Cruise lines') : ''}${link('all', 'All ' + CATEGORIES[cat].label.toLowerCase())}</div></div>`;
 }
-function hero(m, tag) {
+function hero(m, tag, themed) {
   // Score boxes with our cut-out headshots popping out of the top (same look as the Instagram card).
   const box = (who, name, score, q) => `<div class="side ${who}"><div class="pbox"><img src="/img/people/${name.toLowerCase()}.webp" alt="${name}" width="600" height="600"><div class="ps"><span>${name.toUpperCase()}</span><b>${score}</b></div></div>${q ? `<div class="quote">“${esc(q)}”</div>` : ''}</div>`;
-  return `<section class="hero" aria-label="Latest review">
-    <div class="tag">${tag}</div>
-    <div class="hgrid">
-    ${box('j', 'Jill', fj(m), m.jq)}
-    <div class="mid">${gallery(m, 'poster')}${!m.sample && !m.draft && (m.j === 10 || m.c === 10) ? '<a class="p10b" href="/perfect-10s/"><b>★</b><span>Perfect 10</span></a>' : ''}<h1>${esc(m.title)}</h1><div class="jc${avg(m) === '10.0' && !m.sample && !m.draft ? ' star' : ''}${fireLv(m, m.cat) !== null ? ' fire' : ''}${iceLv(m, m.cat) !== null ? ' ice' : ''}">${fxVideo(m)}<span>JC SCORE</span> <b>${avg(m)}</b></div><a class="btn" href="${url(m)}">Read both reviews →</a></div>
-    ${box('c', 'Cody', fc(m), m.cq)}
+  // Poster (or cover photo) on the left with the round JC score on its top right corner; both score boxes, quotes and the gold button on the right.
+  // The title is not shown (the poster carries it) but stays in the page for search engines and screen readers.
+  return `<section class="hero v2${themed ? ' th' : ''}" aria-label="Latest review">
+    <h1 class="vh">${esc(m.title)}</h1>
+    <div class="h2g">
+    <div class="mid h2p">${gallery(m, 'poster')}${!m.sample && !m.draft && (m.j === 10 || m.c === 10) ? '<a class="p10b" href="/perfect-10s/"><b>★</b><span>Perfect 10</span></a>' : ''}<div class="jc${avg(m) === '10.0' && !m.sample && !m.draft ? ' star' : ''}${fireLv(m, m.cat) !== null ? ' fire' : ''}${iceLv(m, m.cat) !== null ? ' ice' : ''}">${fxVideo(m)}<span>JC SCORE</span> <b>${avg(m)}</b></div></div>
+    <div class="h2r"><div class="h2b">${box('j', 'Jill', fj(m), m.jq)}${box('c', 'Cody', fc(m), m.cq)}</div><a class="hbtn" href="${url(m)}"><span>Read full review →</span></a></div>
     </div>
   </section>`;
 }
@@ -331,7 +332,8 @@ fs.cpSync('public', OUT, { recursive: true });
   emit({ pathname: '/', nav: '', title: `${SITE.name} — movies, restaurants and cruises, scored out of ten`, description: SITE.description, image: latest && latest.img,
     jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', '@id': abs('/#site'), name: SITE.name, alternateName: ['Jill and Cody', 'Jill & Cody'], url: abs('/'), description: SITE.description, inLanguage: 'en', publisher: { '@id': abs('/#org') } },
       Object.assign({ '@context': 'https://schema.org' }, ORG)],
-    body: (latest ? hero(latest, 'LATEST REVIEW · ' + CATEGORIES[latest.cat].label.toUpperCase()) : '') + `<div class="wrap">${sections}</div>` + (latest && new Set(latest.gallery).size > 1 ? GALLERY_JS : '') });
+    theme: latest && latest.theme,
+    body: (latest ? hero(latest, 'LATEST REVIEW · ' + CATEGORIES[latest.cat].label.toUpperCase(), !!latest.theme) : '') + `<div class="wrap">${sections}</div>` + (latest && new Set(latest.gallery).size > 1 ? GALLERY_JS : '') });
 }
 
 for (const cat of Object.keys(CATEGORIES)) {

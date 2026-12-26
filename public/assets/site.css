@@ -448,3 +448,26 @@ body[data-sorted="j"] .tablewrap td.jt{background:#d9361f;box-shadow:0 0 0 2px #
 .cj.ice b,td.g.ice b,.lps.jc.ice b,.lpbig.ice b{-webkit-text-stroke:1.5px #0b2a55;paint-order:stroke fill}
 .lpbig.fire,.lpbig.ice{display:inline-block;padding:2px 18px;border:2px solid #ffb02e}.lpbig.ice{border-color:#9fdcff}
 td.g.p10{color:var(--ink);background:linear-gradient(135deg,#fff3a6,#ffe14d 40%,#ffc928)}
+
+/* Latest-review header, second design: poster on the left with the round JC score on its corner, scores, quotes and a gold button on the right */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hero.v2{padding:54px clamp(16px,4vw,56px) 52px}
+.hero.v2.th{background:none}
+.h2g{display:grid;grid-template-columns:clamp(250px,26vw,340px) minmax(0,660px);gap:clamp(96px,10vw,140px);align-items:center;justify-content:center;max-width:1280px;margin:0 auto}
+.hero.v2 .mid.h2p{position:relative;container-type:inline-size;width:100%;gap:0;grid-column:auto;order:0}
+.hero.v2 .mid .poster{width:100%;transform:none;border-width:4px}
+.hero.v2 .mid .p10b{margin-top:-22px}
+.hero.v2 .mid .jc,.hero.v2 .mid .jc.star{position:absolute;z-index:4;right:-23cqw;top:-7cqw;width:52cqw;height:52cqw;border-radius:50%;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:5.6cqw;letter-spacing:.12em;border-width:4px}
+.hero.v2 .mid .jc:not(.star){background:#16161f;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.hero.v2 .mid .jc:not(.star):not(.fire):not(.ice){border-color:#ffe14d}.hero.v2 .mid .jc:not(.star):not(.fire):not(.ice) b{color:#ffe14d}
+.hero.v2 .mid .jc b,.hero.v2 .mid .jc.star b{font-size:26cqw;line-height:.92;letter-spacing:0}
+.hero.v2 .mid .jc.fire,.hero.v2 .mid .jc.ice{overflow:hidden}
+.hero.v2 .mid .jc.star::after{left:84%;top:12%}
+.h2r{display:flex;flex-direction:column;gap:30px;min-width:0}
+.h2b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.hbtn{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:center;min-height:84px;padding:10px 20px;background:linear-gradient(135deg,#fff3a6,#ffe14d 40%,#ffc928);color:#0b0b10;font:700 clamp(22px,2.5vw,34px) 'Barlow Condensed',sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;text-align:center;box-shadow:0 0 34px rgba(255,225,77,.5)}
+.hbtn:hover{color:#0b0b10;filter:brightness(1.07)}.hbtn span{position:relative;z-index:3}
+.hbtn::after{content:'';position:absolute;z-index:2;top:-20%;bottom:-20%;left:0;width:30%;pointer-events:none;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.1) 30%,rgba(255,255,255,.85) 50%,rgba(255,255,255,.1) 70%,transparent 100%);animation:p10sweep 3.8s cubic-bezier(.4,0,.2,1) infinite}
+@media (prefers-reduced-motion:reduce){.hbtn::after{animation:none;transform:translateX(120%) skewX(-18deg)}}
+@media (max-width:1000px){.h2g{grid-template-columns:minmax(0,1fr);gap:34px}.hero.v2 .mid.h2p{width:min(300px,58vw);justify-self:center;margin-right:8vw}.h2r{gap:24px}}
+@media (max-width:640px){.hero.v2{padding:40px 14px 40px}.h2b{gap:12px}.hero.v2 .side .quote{font-size:17px;padding:8px 12px;margin:10px 4px 0}.hbtn{min-height:68px;letter-spacing:.14em}}

@@ -482,3 +482,24 @@ td.g.p10{color:var(--ink);background:linear-gradient(135deg,#fff3a6,#ffe14d 40%,
 .rev article+article h3::before{background-image:url(/img/people/cody.webp),linear-gradient(135deg,#0a2bff,#00a6ff)}
 .rev p.rq{margin:12px 0 18px;color:#fff;font:italic 800 42px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase;white-space:normal}.rev p.rq strong{font-weight:inherit}
 @media (max-width:640px){.rev article{padding:22px 18px}.rev h3{font-size:30px;gap:12px}.rev h3::before{width:64px;height:64px}.rev p.rq{font-size:31px;margin:10px 0 14px}}
+/* Review page: thin frame on the picture and the round JC score on its top right corner */
+.pw{position:relative;container-type:inline-size;flex:none;align-self:flex-start;width:320px;max-width:100%}.pw.g{width:400px}
+.pw>img,.pw>.ph{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border:4px solid #fff;box-shadow:0 26px 60px rgba(0,0,0,.6)}
+.pw>.gal{width:100%;border-width:4px;box-shadow:0 26px 60px rgba(0,0,0,.6)}
+.pw .jc{position:absolute;z-index:4;right:-23cqw;top:-7cqw;width:52cqw;height:52cqw;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 5.6cqw 'Barlow Condensed',sans-serif;letter-spacing:.12em;color:#fff;background:#16161f;border:4px solid #ffe14d;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.pw .jc b{font:italic 800 26cqw/.92 'Barlow Condensed',sans-serif;letter-spacing:0;color:#ffe14d}
+.pw.g .jc{right:-17cqw;top:-6cqw;width:42cqw;height:42cqw;font-size:4.5cqw}.pw.g .jc b{font-size:21cqw}
+.pw .jc.fire,.pw .jc.ice{overflow:hidden;isolation:isolate}
+.pw .jc .fx{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);object-fit:cover;object-position:50% 100%;z-index:0;pointer-events:none}
+.pw .jc.fire>span,.pw .jc.fire>b,.pw .jc.ice>span,.pw .jc.ice>b{position:relative;z-index:1}
+.pw .jc.fire{border-color:#ffb02e;box-shadow:0 0 22px rgba(255,110,20,.45),0 16px 40px rgba(0,0,0,.6)}
+.pw .jc.fire>b{color:#fff;text-shadow:0 2px 0 #3a0a00,0 0 12px rgba(0,0,0,.8),0 0 3px #000}.pw .jc.fire>span{text-shadow:0 1px 3px #000,0 0 8px rgba(0,0,0,.7)}
+.pw .jc.ice{border-color:#9fdcff;box-shadow:0 0 22px rgba(90,190,255,.4),0 16px 40px rgba(0,0,0,.6)}
+.pw .jc.ice>b{color:#fff;-webkit-text-stroke:2px #0b2a55;paint-order:stroke fill;text-shadow:0 2px 0 #06284d,0 0 12px rgba(0,20,50,.85)}
+.pw .jc.ice>span{color:#fff;-webkit-text-stroke:3px #0b2a55;paint-order:stroke fill;text-shadow:0 0 8px rgba(0,20,50,.8)}
+.pw .jc.star{color:#0b0b10;border-color:#fff3a6;box-shadow:0 0 34px rgba(255,225,77,.65);background:linear-gradient(100deg,transparent 38%,rgba(255,255,255,.9) 50%,transparent 62%) no-repeat,linear-gradient(135deg,#fff3a6,#ffe14d 40%,#ffc928);background-size:260% 100%,100% 100%;animation:p10box 3.8s cubic-bezier(.4,0,.2,1) infinite}.pw .jc.star b{color:#0b0b10}
+@media (prefers-reduced-motion:reduce){.pw .jc.star{animation:none;background-position:-60% 0,0 0}}
+.big .bj,.big .bc{flex:1 1 0}
+@media (min-width:941px){.detail>.info{margin-left:52px}}
+@media (max-width:940px){.leftcol>.pw,.detail>.pw{align-self:flex-start}.pw{margin-top:22px}}
+@media (max-width:640px){.pw .jc,.pw.g .jc{right:-14px;top:-22px;width:40cqw;height:40cqw;font-size:4.3cqw;border-width:3px}.pw .jc b,.pw.g .jc b{font-size:20cqw}.pw.g .jc{width:34cqw;height:34cqw;font-size:3.7cqw}.pw.g .jc b{font-size:17cqw}}

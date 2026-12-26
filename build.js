@@ -66,8 +66,8 @@ for (const cat of Object.keys(CATEGORIES)) {
       vlog: /^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(String(d.vlog || '').trim()) ? String(d.vlog).trim() : '',
       // Optional wording for the vlog bar (for example: Watch the Azores Vlog); 'Watch the vlog' when left empty.
       vlogTitle: String(d.vlog_title || '').trim(),
-      // Optional page theme. 'halloween' gives that one review page the night-sky look with the haunted ship; 'wedding' gives the champagne-sunset look with the Norwegian Spirit; 'mexico' gives the blue Talavera look with the zip-line jungle scene (files: themes/<name>.json, public/assets/<name>.css).
-      theme: ['halloween', 'wedding', 'mexico'].includes(String(d.theme || '').trim().toLowerCase()) ? String(d.theme).trim().toLowerCase() : '',
+      // Optional page theme. 'halloween' gives that one review page the night-sky look with the haunted ship; 'wedding' gives the champagne-sunset look with the Norwegian Spirit; 'mexico' gives the Mexico look with the zip-line jungle scene; 'christmas' gives the candy-cane look with falling snow, for Christmas movies (files: themes/<name>.json, public/assets/<name>.css).
+      theme: ['halloween', 'wedding', 'mexico', 'christmas'].includes(String(d.theme || '').trim().toLowerCase()) ? String(d.theme).trim().toLowerCase() : '',
       // Cruises only: length in days, cruise line and ship, used for the "days cruised" totals.
       days: Number.isFinite(Number(d.days)) ? Math.max(0, Math.round(Number(d.days))) : 0, line: String(d.line || ''), ship: String(d.ship || ''), part: /^\d{1,2} of \d{1,2}$/i.test(String(d.part || '').trim()) ? String(d.part).trim().toLowerCase() : ''
     });
@@ -251,9 +251,9 @@ const ORG = { '@type': 'Organization', '@id': abs('/#org'), name: SITE.name, alt
 // ---------- Page shell ----------
 // Changes whenever site.css changes, so phones never keep showing an old saved copy.
 const CSS_VERSION = require('crypto').createHash('md5').update(fs.readFileSync(path.join('public', 'assets', 'site.css'))).digest('hex').slice(0, 8);
-const THEMES = Object.fromEntries([['halloween', 'hw'], ['wedding', 'wd'], ['mexico', 'mx']].map(([name, cls]) => [name, { cls, ...JSON.parse(fs.readFileSync(path.join('themes', name + '.json'), 'utf8')),
+const THEMES = Object.fromEntries([['halloween', 'hw'], ['wedding', 'wd'], ['mexico', 'mx'], ['christmas', 'xm']].map(([name, cls]) => [name, { cls, ...JSON.parse(fs.readFileSync(path.join('themes', name + '.json'), 'utf8')),
   v: require('crypto').createHash('md5').update(fs.readFileSync(path.join('public', 'assets', name + '.css'))).digest('hex').slice(0, 8) }]));
-const TH = (m) => THEMES[m.theme] || { scene: '', head: '', pill: '' };
+const TH = (m) => ({ scene: '', head: '', pill: '', after: '', ...(THEMES[m.theme] || {}) });
 // List rows: a fire or ice clip plays only while its row is on screen (and not at all when the visitor asks for reduced motion).
 const FXLZ_JS = `<script>(function(){var v=document.querySelectorAll('video.lz');if(!v.length||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var o=new IntersectionObserver(function(es){es.forEach(function(e){var x=e.target;if(e.isIntersecting){var p=x.play();if(p&&p.catch)p.catch(function(){})}else x.pause()})},{rootMargin:'120px'});[].forEach.call(v,function(x){o.observe(x)})})();</script>`;
 // Google Analytics measurement ID (the JillandCody web stream). The tag goes on every page.
@@ -432,7 +432,7 @@ for (const cat of Object.keys(CATEGORIES)) {
         <div class="big"><div class="bj"><img class="av" src="/img/people/jill.webp" alt="" width="600" height="600"><span>JILL</span><b>${fj(m)}</b></div><div class="bc"><img class="av" src="/img/people/cody.webp" alt="" width="600" height="600"><span>CODY</span><b>${fc(m)}</b></div><div class="bb${avg(m) === '10.0' && !m.sample && !m.draft ? ' star' : ''}${fireLv(m, cat) !== null ? ' fire' : ''}${iceLv(m, cat) !== null ? ' ice' : ''}">${iceLv(m, cat) !== null ? `<video class="fx" muted loop playsinline autoplay preload="auto" onloadeddata="if(matchMedia('(prefers-reduced-motion:reduce)').matches)this.pause()" poster="/img/fx/ice-${iceLv(m, cat)}.jpg" aria-hidden="true"><source src="/img/fx/ice-${iceLv(m, cat)}.mp4" type="video/mp4"></video>` : ''}${fireLv(m, cat) !== null ? `<video class="fx" muted loop playsinline autoplay preload="auto" onloadeddata="if(matchMedia('(prefers-reduced-motion:reduce)').matches)this.pause()" poster="/img/fx/fire-${fireLv(m, cat)}.jpg" aria-hidden="true"><source src="/img/fx/fire-${fireLv(m, cat)}.mp4" type="video/mp4"></video>` : ''}<span>JC SCORE</span><b${cat === 'movies' && avg(m) !== '–' && avg(m) !== '10.0' ? ` class="${heat(avg(m)).replace('ht ', 'jch ')}"` : ''}>${avg(m)}</b></div></div>
         ${vlogBar(m)}<div class="head"><h2>The breakdown</h2>${TH(m).head}</div>${tape(m)}</div></div>
         <div class="rev"><article><h3>Jill's review</h3>${m.jq ? `<p><strong>“${esc(m.jq)}”</strong></p>` : ''}${paragraphs(m.jrx, m.skipJ ? 'Jill sat this one out.' : 'Review coming soon.')}</article>
-          <article><h3>Cody's review</h3>${m.cq ? `<p><strong>“${esc(m.cq)}”</strong></p>` : ''}${paragraphs(m.crx, m.skipC ? 'Cody sat this one out.' : 'Review coming soon.')}</article></div>${siteBar(m, 'btm')}</article></div>` + (new Set(m.gallery).size > 1 ? GALLERY_JS : ''), theme: m.theme });
+          <article><h3>Cody's review</h3>${m.cq ? `<p><strong>“${esc(m.cq)}”</strong></p>` : ''}${paragraphs(m.crx, m.skipC ? 'Cody sat this one out.' : 'Review coming soon.')}</article></div>${siteBar(m, 'btm')}${TH(m).after}</article></div>` + (new Set(m.gallery).size > 1 ? GALLERY_JS : ''), theme: m.theme });
   }
 }
 

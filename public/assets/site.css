@@ -459,7 +459,7 @@ td.g.p10{color:var(--ink);background:linear-gradient(135deg,#fff3a6,#ffe14d 40%,
 .hero.v2 .mid.h2p{position:relative;container-type:inline-size;width:100%;gap:0;grid-column:auto;order:0}
 .hero.v2 .mid .poster{width:100%;transform:none;border-width:4px}
 .hero.v2 .mid .p10b{margin-top:-22px}
-.hero.v2 .mid .jc,.hero.v2 .mid .jc.star{position:absolute;z-index:4;right:-23cqw;top:-7cqw;width:52cqw;height:52cqw;border-radius:50%;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:5.6cqw;letter-spacing:.12em;border-width:4px}
+.hero.v2 .mid .jc,.hero.v2 .mid .jc.star{position:absolute;z-index:4;right:-26cqw;top:-26cqw;width:52cqw;height:52cqw;border-radius:50%;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:5.6cqw;letter-spacing:.12em;border-width:4px}
 .hero.v2 .mid .jc:not(.star){background:#16161f;box-shadow:0 16px 40px rgba(0,0,0,.6)}
 .hero.v2 .mid .jc:not(.star):not(.fire):not(.ice){border-color:#ffe14d}.hero.v2 .mid .jc:not(.star):not(.fire):not(.ice) b{color:#ffe14d}
 .hero.v2 .mid .jc b,.hero.v2 .mid .jc.star b{font-size:26cqw;line-height:.92;letter-spacing:0}
@@ -507,3 +507,7 @@ td.g.p10{color:var(--ink);background:linear-gradient(135deg,#fff3a6,#ffe14d 40%,
 @media (max-width:600px){.sorts{justify-content:flex-start;gap:8px}}
 .card .cap i[hidden]{display:none}
 .yearhead .yc{white-space:nowrap}
+
+/* Homepage JC bubble: its centre sits on the photo's top-right corner, and the photo drops to make room above it. */
+.hero.v2 .mid.h2p:has(.jc){margin-top:calc(clamp(250px,26vw,340px)*.2)}
+@media (max-width:1000px){.hero.v2 .mid.h2p:has(.jc){margin-top:calc(min(300px,58vw)*.2)}}

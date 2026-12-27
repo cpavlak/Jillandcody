@@ -4,6 +4,9 @@
   "date": "2026-12-26",
   "image": "/img/restaurants/ocean-44/cover.jpg",
   "gallery": [
+    "/img/restaurants/ocean-44/couple-neon-sign.jpg",
+    "/img/restaurants/ocean-44/stone-sign.jpg",
+    "/img/restaurants/ocean-44/raw-bar.jpg",
     "/img/restaurants/ocean-44/jill-red-dress.jpg",
     "/img/restaurants/ocean-44/toast.jpg",
     "/img/restaurants/ocean-44/sorbet.jpg",
@@ -25,11 +28,8 @@
     "/img/restaurants/ocean-44/menu.jpg",
     "/img/restaurants/ocean-44/couple-at-table.jpg",
     "/img/restaurants/ocean-44/dining-room.jpg",
-    "/img/restaurants/ocean-44/stone-sign.jpg",
     "/img/restaurants/ocean-44/raw-bar-lobster.jpg",
-    "/img/restaurants/ocean-44/raw-bar-caviar.jpg",
-    "/img/restaurants/ocean-44/raw-bar.jpg",
-    "/img/restaurants/ocean-44/couple-neon-sign.jpg"
+    "/img/restaurants/ocean-44/raw-bar-caviar.jpg"
   ],
   "jill_verdict": "",
   "cody_verdict": "",

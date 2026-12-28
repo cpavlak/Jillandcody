@@ -276,6 +276,21 @@ const TH = (m) => ({ scene: '', head: '', pill: '', after: '', ...(THEMES[m.them
 const FXLZ_JS = `<script>(function(){var v=document.querySelectorAll('video.lz');if(!v.length||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var o=new IntersectionObserver(function(es){es.forEach(function(e){var x=e.target;if(e.isIntersecting){var p=x.play();if(p&&p.catch)p.catch(function(){})}else x.pause()})},{rootMargin:'120px'});[].forEach.call(v,function(x){o.observe(x)})})();</script>`;
 // Google Analytics measurement ID (the JillandCody web stream). The tag goes on every page.
 const GA_ID = 'G-YN356VENNM';
+// Site search: the yellow round button in the header opens a field over the menu; results come from /search.json as you type.
+const SEARCH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>';
+const SEARCH_JS = `(function(){var top=document.querySelector('header.top');if(!top)return;var wrap=top.querySelector('.wrap'),sb=top.querySelector('.sb'),sf=top.querySelector('.sf'),inp=sf.querySelector('input'),sr=sf.querySelector('.sr'),D=null,sel=-1,hits=[];
+function norm(t){return (t||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim()}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function place(){var cs=getComputedStyle(wrap),pr=parseFloat(cs.paddingRight),pl=parseFloat(cs.paddingLeft),inner=wrap.clientWidth-pl-pr,w=Math.min(inner,innerWidth>760?560:inner);sf.style.width=w+'px';sf.style.right=pr+'px';sf.style.top=(sb.offsetTop+sb.offsetHeight/2-23)+'px'}
+function open(){sf.hidden=false;top.classList.add('so');sb.setAttribute('aria-expanded','true');place();inp.focus();if(!D){D=[];fetch('/search.json').then(function(r){return r.json()}).then(function(d){D=d.map(function(x){x.n=norm(x.t);x.h=x.n+' '+norm(x.k);return x});run()}).catch(function(){})}}
+function close(){sf.hidden=true;top.classList.remove('so');sb.setAttribute('aria-expanded','false');inp.value='';sr.innerHTML='';hits=[];sel=-1}
+function run(){var q=norm(inp.value);sel=-1;if(!q||!D){sr.innerHTML='';hits=[];return}var ws=q.split(' ');
+hits=D.filter(function(x){return ws.every(function(w){return x.h.indexOf(w)>-1})}).map(function(x){var r=x.n.indexOf(q)===0?0:(' '+x.n).indexOf(' '+q)>-1?1:x.n.indexOf(q)>-1?2:3;return [r,x]}).sort(function(a,b){return a[0]-b[0]||(a[1].d<b[1].d?1:-1)}).slice(0,8).map(function(a){return a[1]});
+sr.innerHTML=hits.length?hits.map(function(x,i){return '<a role="option" href="'+x.u+'">'+(x.i?'<img src="'+esc(x.i)+'" alt="" loading="lazy">':'<i></i>')+'<span><b>'+esc(x.t)+'</b><small>'+esc(x.c)+' · '+x.y+'</small></span>'+(x.s?'<em>'+x.s+'</em>':'')+'</a>'}).join(''):'<p>No matches. Try a title, a place, a ship or a cruise line.</p>'}
+function mark(){[].forEach.call(sr.querySelectorAll('a'),function(a,i){a.classList.toggle('on',i===sel)})}
+sb.addEventListener('click',open);sf.querySelector('.sx').addEventListener('click',function(){close();sb.focus()});inp.addEventListener('input',run);
+inp.addEventListener('keydown',function(e){if(e.key==='Escape'){close();sb.focus()}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!hits.length)return;e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+hits.length)%hits.length;mark()}else if(e.key==='Enter'){var h=hits[sel<0?0:sel];if(h)location.href=h.u}});
+document.addEventListener('click',function(e){if(!sf.hidden&&!sf.contains(e.target)&&!sb.contains(e.target))close()});addEventListener('resize',function(){if(!sf.hidden)place()});})();`;
 function page({ pathname, title, description, nav, body, image, jsonld, noindex, crumbs, theme }) {
   if (body.includes('class="fx lz"')) body += FXLZ_JS;
   const canonical = SITE.url + pathname;
@@ -319,9 +334,12 @@ ${lds.map((ld) => `<script type="application/ld+json">${JSON.stringify(ld).repla
 <header class="top"><div class="wrap">
   <a class="logo" href="/">Jill <span>&amp;</span> Cody</a>
   <nav class="nav" aria-label="Main">${Object.keys(CATEGORIES).map(navLink).join('')}<a class="l p10" href="/perfect-10s/"${nav === 'perfect' ? ' aria-current="page"' : ''}>Perfect 10s</a></nav>
+  <button class="sb" type="button" aria-label="Search the site" aria-expanded="false">${SEARCH_ICON}</button>
+  <div class="sf" role="search" hidden>${SEARCH_ICON}<input type="search" aria-label="Search movies, restaurants and cruises" placeholder="Search movies, restaurants, cruises…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button class="sx" type="button" aria-label="Close search">✕</button><div class="sr" role="listbox" aria-label="Search results"></div></div>
 </div></header>
 <main>${body}</main>
 <footer class="foot"><div class="wrap">© ${new Date().getFullYear()} ${esc(SITE.name)}. Every score is out of ten. <a href="https://www.instagram.com/jillandcody" target="_blank" rel="noopener">Contact us via Instagram</a></div></footer>
+<script>${SEARCH_JS}</script>
 </body>
 </html>`;
 }
@@ -489,6 +507,8 @@ write('/404.html', page({ pathname: '/404.html', nav: '', noindex: true, title: 
 
 // Search engines and AI assistants are all welcome; only the admin page is off limits.
 const BOTS = ['Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot', 'Applebot-Extended', 'CCBot', 'meta-externalagent'];
+// What the header search looks through: every review's title, place, year, and for cruises the line and ship.
+fs.writeFileSync(path.join(OUT, 'search.json'), JSON.stringify(items.filter((m) => !m.sample).map((m) => ({ t: m.title, u: url(m), c: CATEGORIES[m.cat].one, y: m.year, d: m.date, s: avg(m) === '–' ? '' : avg(m), i: m.img, k: [m.kind, m.line, m.ship, CATEGORIES[m.cat].one, m.year, m.theme].filter(Boolean).join(' ') }))));
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin/\n\n${BOTS.map((b) => `User-agent: ${b}`).join('\n')}\nAllow: /\nDisallow: /admin/\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
 // llms.txt: a plain-text guide to the site for AI assistants.
 {

@@ -511,3 +511,27 @@ td.g.p10{color:var(--ink);background:linear-gradient(135deg,#fff3a6,#ffe14d 40%,
 /* Homepage JC bubble: its centre sits on the photo's top-right corner, and the photo drops to make room above it. */
 .hero.v2 .mid.h2p:has(.jc){margin-top:calc(clamp(250px,26vw,340px)*.2)}
 @media (max-width:1000px){.hero.v2 .mid.h2p:has(.jc){margin-top:calc(min(300px,58vw)*.2)}}
+
+/* Header search: yellow round button; the field opens over the menu (computers) or over the logo row (phones). */
+.top .wrap{position:relative}.nav{margin-left:auto}
+.sb{flex:none;width:42px;height:42px;border-radius:50%;border:0;padding:0;cursor:pointer;background:linear-gradient(135deg,#fff3a6,#ffe14d 40%,#ffc928);color:#0b0b10;display:flex;align-items:center;justify-content:center;box-shadow:0 0 14px rgba(255,225,77,.5);transition:transform .15s}
+.sb svg{width:22px;height:22px}.sb:hover{transform:scale(1.08)}.sb:focus-visible,.sx:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sf{position:absolute;z-index:60;height:46px;box-sizing:border-box;display:flex;align-items:center;gap:10px;background:#14141c;border:2px solid #ffe14d;border-radius:23px;padding:0 8px 0 16px;box-shadow:0 0 18px rgba(255,225,77,.35);animation:sfin .18s ease-out}
+.sf[hidden]{display:none}@keyframes sfin{from{opacity:0;transform:scaleX(.6);transform-origin:right center}to{opacity:1;transform:none}}
+.sf>svg{flex:none;width:20px;height:20px;color:#ffe14d}
+.sf input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:600 19px 'Barlow Condensed',sans-serif;letter-spacing:1px;-webkit-appearance:none;appearance:none}
+.sf input::placeholder{color:#9a9aa8}.sf input::-webkit-search-cancel-button{display:none}
+.sx{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:none;color:#fff;font:700 20px 'Barlow Condensed',sans-serif;cursor:pointer}
+.sr{position:absolute;left:0;right:0;top:calc(100% + 8px);background:#14141c;border:1px solid #3a3a4a;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.7);overflow:hidden;max-height:70vh;overflow-y:auto}
+.sr:empty{display:none}
+.sr a{display:flex;align-items:center;gap:12px;padding:8px 12px;color:#fff;text-decoration:none;border-bottom:1px solid #26263200}
+.sr a+a{border-top:1px solid #262632}.sr a:hover,.sr a.on{background:#22222e}
+.sr img,.sr a>i{flex:none;width:38px;height:54px;object-fit:cover;background:#22222e;border-radius:3px}
+.sr span{flex:1;min-width:0}.sr b{display:block;font:italic 800 20px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr small{font:600 14px 'Barlow Condensed',sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#9a9aa8}
+.sr em{flex:none;font:italic 800 22px 'Barlow Condensed',sans-serif;color:#ffe14d}
+.sr p{margin:0;padding:14px 16px;font:600 17px 'Barlow Condensed',sans-serif;letter-spacing:.5px;color:#cfcfda}
+.top.so .nav,.top.so .sb{visibility:hidden}
+@media (max-width:600px){.sb{order:1;margin-left:auto;width:38px;height:38px}.sb svg{width:20px;height:20px}.nav{order:2;margin-left:0}.top.so .nav{visibility:visible}.top.so .logo{visibility:hidden}@keyframes sfin{from{opacity:0}to{opacity:1}}}
+@media (prefers-reduced-motion:reduce){.sf{animation:none}.sb{transition:none}}
+@media (min-width:601px) and (max-width:760px){.sb{order:1;margin-left:auto}.nav{order:2;width:100%;margin-left:0;justify-content:space-between}.top.so .nav{visibility:visible}.top.so .logo{visibility:hidden}}

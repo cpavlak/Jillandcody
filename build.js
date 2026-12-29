@@ -214,7 +214,7 @@ document.querySelectorAll('.rkby').forEach(function(x){x.textContent=names[k]+(d
 // All movies: "best to worst" re-orders each year's cards by JC score. "Jill's favorites" and "Cody's favorites" drop the year breaks and rank every movie in one list by that person's score. Pressing the lit button goes back to newest first.
 const SORTALL_JS = `<script>(function(){var bs=[].slice.call(document.querySelectorAll('.sortall'));if(!bs.length)return;var g=[].slice.call(document.querySelectorAll('.grid')),hs=[].slice.call(document.querySelectorAll('h2.yearhead')),tl=document.querySelector('[data-tl]'),cards=[];
 g.forEach(function(x,gi){[].forEach.call(x.children,function(c,i){c.setAttribute('data-o',i);c.setAttribute('data-g',gi);var e=c.querySelector('.cap i'),n=e?parseFloat(e.textContent):NaN;c.setAttribute('data-s',isNaN(n)?'':n);cards.push(c)})});
-var fh=document.createElement('h2');fh.className='yearhead';fh.style.display='none';g[0].parentNode.insertBefore(fh,g[0]);
+var fh=document.createElement('h2');fh.className='yearhead';fh.style.display='none';hs[0].parentNode.insertBefore(fh,hs[0]);
 var yt=document.createElement('div'),cur='';yt.className='ytabs';yt.style.display='none';yt.setAttribute('role','group');yt.setAttribute('aria-label','Show one year');
 [['All','']].concat(tl?[].map.call(tl.querySelectorAll('.tls'),function(x){return[x.querySelector('b').textContent,x.getAttribute('data-y')]}):[]).forEach(function(a,i){var b=document.createElement('button');b.type='button';b.textContent=a[0];b.setAttribute('data-y',a[1]);b.setAttribute('aria-pressed',i?'false':'true');yt.appendChild(b)});
 fh.parentNode.insertBefore(yt,fh);

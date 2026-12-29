@@ -284,7 +284,7 @@ const FXLZ_JS = `<script>(function(){var v=document.querySelectorAll('video.lz')
 const GA_ID = 'G-YN356VENNM';
 // Site search: the yellow round button in the header opens a field over the menu; results come from /search.json as you type.
 const SEARCH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>';
-const SEARCH_JS = `(function(){var top=document.querySelector('header.top');if(!top)return;var wrap=top.querySelector('.wrap'),sb=top.querySelector('.sb'),sf=top.querySelector('.sf'),inp=sf.querySelector('input'),sr=sf.querySelector('.sr'),D=null,sel=-1,hits=[];
+const SEARCH_JS = `(function(){var top=document.querySelector('header.top');if(!top)return;var wrap=top.querySelector('.wrap'),sb=top.querySelector('.srch'),sf=top.querySelector('.sf'),inp=sf.querySelector('input'),sr=sf.querySelector('.sr'),D=null,sel=-1,hits=[];
 function norm(t){return (t||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim()}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function place(){var cs=getComputedStyle(wrap),pr=parseFloat(cs.paddingRight),pl=parseFloat(cs.paddingLeft),inner=wrap.clientWidth-pl-pr,w=Math.min(inner,innerWidth>760?560:inner);sf.style.width=w+'px';sf.style.right=pr+'px';sf.style.top=(sb.offsetTop+sb.offsetHeight/2-23)+'px'}
@@ -340,7 +340,7 @@ ${lds.map((ld) => `<script type="application/ld+json">${JSON.stringify(ld).repla
 <header class="top"><div class="wrap">
   <a class="logo" href="/">Jill <span>&amp;</span> Cody</a>
   <nav class="nav" aria-label="Main">${Object.keys(CATEGORIES).map(navLink).join('')}<a class="l p10" href="/perfect-10s/"${nav === 'perfect' ? ' aria-current="page"' : ''}>Perfect 10s</a></nav>
-  <button class="sb" type="button" aria-label="Search the site" aria-expanded="false">${SEARCH_ICON}</button>
+  <button class="srch" type="button" aria-label="Search the site" aria-expanded="false">${SEARCH_ICON}</button>
   <div class="sf" role="search" hidden>${SEARCH_ICON}<input type="search" aria-label="Search movies, restaurants and cruises" placeholder="Search movies, restaurants, cruises…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button class="sx" type="button" aria-label="Close search">✕</button><div class="sr" role="listbox" aria-label="Search results"></div></div>
 </div></header>
 <main>${body}</main>

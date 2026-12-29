@@ -543,3 +543,14 @@ td.g.p10{color:var(--ink);background:linear-gradient(135deg,#fff3a6,#ffe14d 40%,
 .ytabs button[aria-pressed=true]{color:#fff;border-bottom-color:#00a6ff}
 .ytabs.yj button[aria-pressed=true]{border-bottom-color:#ff8a00}
 @media (max-width:600px){.ytabs{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-bottom:0}.ytabs button{margin:0;padding:6px 0;font-size:17px;letter-spacing:1px;text-align:center;border-bottom:3px solid #23263a}}
+
+/* Ranked pages: Jill / Cody / JC sort buttons are square outlines in each colour; the one in use fills in */
+.rkhead{align-items:end;padding-bottom:10px}
+.rkhead .sortb{display:flex;align-items:center;justify-content:center;width:100%;height:38px;padding:0;border:2px solid var(--gold);color:var(--gold);font:700 16px 'Barlow Condensed',sans-serif;letter-spacing:2px}
+.rkhead .sortb[data-sort="j"]{border-color:#ff5a3c;color:#ff7a5c}
+.rkhead .sortb[data-sort="c"]{border-color:#2f7bff;color:#5f9bff}
+.rkhead .sortb:hover{color:#fff}
+body[data-sorted="jc"] .rkhead .sortb[data-sort="jc"]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+body[data-sorted="j"] .rkhead .sortb[data-sort="j"]{background:linear-gradient(135deg,#ff3b4e,#ff8a00);border-color:#ff8a00;color:#fff}
+body[data-sorted="c"] .rkhead .sortb[data-sort="c"]{background:linear-gradient(135deg,#0a2bff,#00a6ff);border-color:#00a6ff;color:#fff}
+@media (max-width:700px){.rkhead .sortb{width:auto;height:36px;padding:0 12px;font-size:14px;letter-spacing:1.5px}}

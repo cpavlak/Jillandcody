@@ -487,6 +487,10 @@ for (const cat of Object.keys(CATEGORIES)) {
   }
 }
 
+const PYEAR_JS = `<script>(function(){var t=document.querySelector('.pyt');if(!t)return;var secs=[].slice.call(document.querySelectorAll('.psec')),none=document.querySelector('.pnone');
+t.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(t.children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+var set=b.getAttribute('data-y'),tot=0;set=set?set.split(','):null;secs.forEach(function(s){var n=0;[].forEach.call(s.querySelectorAll('.card'),function(c){var ok=!set||set.indexOf(c.querySelector('.yr').textContent)>-1;c.style.display=ok?'':'none';if(ok)n++});
+s.style.display=n?'':'none';s.querySelector('.pn').textContent=n+' reviewed';tot+=n});if(none)none.hidden=tot>0})})();</script>`;
 // Jill's reviews and Cody's reviews: everything that person has scored, best to worst, with their own score on each card.
 // Reached by clicking either face (the score boxes on the front pages and review pages, and the review headings).
 for (const [k, name, other] of [['j', 'Jill', 'Cody'], ['c', 'Cody', 'Jill']]) {
@@ -495,12 +499,16 @@ for (const [k, name, other] of [['j', 'Jill', 'Cody'], ['c', 'Cody', 'Jill']]) {
   const of = (cat) => mine.filter((m) => m.cat === cat).sort((a, b) => b[k] - a[k] || b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
   const sec = (cat) => { const l = of(cat); return l.length ? `<section class="sec psec" id="${cat}"><div class="head"><h2>${CATEGORIES[cat].label}</h2><span class="pn">${l.length} reviewed</span></div><div class="grid">${l.map(pcard).join('')}</div></section>` : ''; };
   const cats = Object.keys(CATEGORIES).filter((c) => of(c).length), tens = mine.filter((m) => m[k] === 10).length;
+  // Year tabs (same look as the favorites tabs on All Movies): the two newest years on their own, then decades.
+  const ysorted = [...new Set(mine.map((m) => m.year))].sort((x, y) => y - x), ygroups = ysorted.slice(0, 2).map((y) => ({ label: String(y), ys: [y] }));
+  for (const y of ysorted.slice(2)) { const label = Math.floor(y / 10) * 10 + 's'; const g = ygroups.find((x) => x.label === label); if (g) g.ys.push(y); else ygroups.push({ label, ys: [y] }); }
   emit({ pathname: `/${name.toLowerCase()}/`, nav: '', crumbs: [['Home', '/'], [`${name}'s reviews`, `/${name.toLowerCase()}/`]], image: '/img/people/' + name.toLowerCase() + '.webp',
     title: `${name}'s reviews: every score ${name} has given — ${SITE.name}`,
     description: `All ${mine.length} movies, restaurants and cruises ${name} has scored on ${SITE.name}, ranked from ${name}'s best to worst.`,
     body: `<div class="wrap"><div class="phead p${k}"><img src="/img/people/${name.toLowerCase()}.webp" alt="${name}" width="600" height="600"><div class="pt2"><h1>${name}'s reviews</h1><p>Everything ${name} has scored, best to worst.</p></div><a class="pswitch" href="/${other.toLowerCase()}/">${other}'s reviews →</a></div>
       <div class="ptiles">${cats.map((c) => `<a href="#${c}"><b>${of(c).length}</b><span>${CATEGORIES[c].label}</span></a>`).join('')}<a href="/perfect-10s/"><b>${tens}</b><span>Perfect 10s</span></a></div>
-      ${cats.map(sec).join('')}</div>` });
+      ${ygroups.length > 1 ? `<div class="ytabs y${k} pyt" role="group" aria-label="Show one year"><button type="button" data-y="" aria-pressed="true">All</button>${ygroups.map((g) => `<button type="button" data-y="${g.ys.join(',')}" aria-pressed="false">${g.label}</button>`).join('')}</div>` : ''}
+      ${cats.map(sec).join('')}<p class="empty pnone" hidden>Nothing scored in those years yet.</p></div>${ygroups.length > 1 ? PYEAR_JS : ''}` });
 }
 
 // 404, robots and sitemap

@@ -573,3 +573,5 @@ body[data-sorted="c"] .rkhead .sortb[data-sort="c"]{background:linear-gradient(1
 .ptiles b{display:block;font:italic 800 44px/1 'Barlow Condensed',sans-serif;color:var(--gold)}.ptiles span{font:700 15px 'Barlow Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;color:#b9bdd0}
 .psec{scroll-margin-top:90px}.psec .pn{font:700 16px 'Barlow Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;color:#8b90a8}
 @media (max-width:600px){.phead{flex-wrap:wrap;gap:0 14px;padding-right:14px;margin-top:44px}.phead img{width:120px;height:120px;margin-top:-30px}.phead h1{font-size:38px}.phead p{font-size:15px}.phead .pt2{padding:12px 0}.pswitch{margin:-4px 0 14px 134px;padding:8px 14px;font-size:15px}.ptiles a{min-width:calc(50% - 6px);padding:10px 14px}.ptiles b{font-size:34px}}
+
+.ytabs.pyt{margin:22px 0 0}

@@ -554,3 +554,22 @@ body[data-sorted="jc"] .rkhead .sortb[data-sort="jc"]{background:var(--gold);bor
 body[data-sorted="j"] .rkhead .sortb[data-sort="j"]{background:linear-gradient(135deg,#ff3b4e,#ff8a00);border-color:#ff8a00;color:#fff}
 body[data-sorted="c"] .rkhead .sortb[data-sort="c"]{background:linear-gradient(135deg,#0a2bff,#00a6ff);border-color:#00a6ff;color:#fff}
 @media (max-width:700px){.rkhead .sortb{width:auto;height:36px;padding:0 12px;font-size:14px;letter-spacing:1.5px}}
+
+/* Clicking Jill's or Cody's face goes to that person's reviews */
+.big .bj,.big .bc,.pbox{position:relative}
+.pl{position:absolute;left:0;right:0;bottom:0;top:-36px;z-index:4;cursor:pointer}
+.pbox .pl{top:-9cqw}
+.big .bj,.big .bc,.pbox{transition:filter .15s}
+.big .bj:has(.pl:hover),.big .bc:has(.pl:hover),.pbox:has(.pl:hover){filter:brightness(1.15)}
+.pl:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.rev h3{position:relative}.rev h3 a{color:inherit;text-decoration:none}.rev h3 a::after{content:'';position:absolute;inset:0}.rev h3 a:hover{color:var(--gold)}
+/* Jill's reviews / Cody's reviews pages */
+.phead{display:flex;align-items:flex-end;gap:22px;margin:54px 0 0;padding:0 26px 0 0;min-height:150px;color:#fff;position:relative}
+.phead.pj{background:linear-gradient(135deg,var(--jill2),#ff8a00)}.phead.pc{background:linear-gradient(135deg,#0a2bff,var(--cody2))}
+.phead img{width:190px;height:190px;margin-top:-40px;object-fit:contain;object-position:bottom;display:block;flex:none}
+.phead .pt2{flex:1;padding:18px 0}.phead h1{font-size:60px;line-height:1;margin:0;text-shadow:3px 3px 0 rgba(0,0,0,.3)}.phead p{margin:6px 0 0;font:700 20px 'Barlow Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;opacity:.92}
+.pswitch{align-self:center;flex:none;border:2px solid #fff;color:#fff;text-decoration:none;padding:10px 18px;font:700 17px 'Barlow Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;white-space:nowrap}.pswitch:hover{background:#fff;color:var(--ink)}
+.ptiles{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 6px}.ptiles a{flex:1;min-width:130px;background:#14151f;border:1px solid var(--line);padding:14px 18px;text-decoration:none;color:#fff}.ptiles a:hover{border-color:var(--gold)}
+.ptiles b{display:block;font:italic 800 44px/1 'Barlow Condensed',sans-serif;color:var(--gold)}.ptiles span{font:700 15px 'Barlow Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;color:#b9bdd0}
+.psec{scroll-margin-top:90px}.psec .pn{font:700 16px 'Barlow Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;color:#8b90a8}
+@media (max-width:600px){.phead{flex-wrap:wrap;gap:0 14px;padding-right:14px;margin-top:44px}.phead img{width:120px;height:120px;margin-top:-30px}.phead h1{font-size:38px}.phead p{font-size:15px}.phead .pt2{padding:12px 0}.pswitch{margin:-4px 0 14px 134px;padding:8px 14px;font-size:15px}.ptiles a{min-width:calc(50% - 6px);padding:10px 14px}.ptiles b{font-size:34px}}
